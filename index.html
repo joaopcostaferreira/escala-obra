@@ -4,11 +4,15 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f2c48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <script>
   /* tema: escolha salva no aparelho; sem escolha, segue o modo do celular/PC (roda antes de desenhar, sem piscar) */
   (function(){ var t=null; try{ t=localStorage.getItem('escala_tema'); }catch(e){}
     if(t!=='dark'&&t!=='light') t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
     document.documentElement.setAttribute('data-theme',t);
+    document.documentElement.classList.add('travado'); // nasce fechado: só abre com o login do dono
     if(t==='dark'){ var m=document.querySelector('meta[name=theme-color]'); if(m) m.content='#0e1320'; } })();
 </script>
 <style>
@@ -237,16 +241,203 @@
   @media (max-width:640px){ .prod-func{padding-left:0} .irow{grid-template-columns:1fr} }
   .hidden{display:none!important}
   @media (max-width:640px){ .trow{grid-template-columns:1fr 1fr} .trow .tdel{grid-column:1/-1} .slots-pick,.checklist{grid-template-columns:1fr} }
+
+  /* ===== Visual novo (dez/2026): barra da marca, abas em pílula, cartões mais encorpados, celular =====
+     Fica no fim de propósito: o que está aqui vale por cima das regras de cima. */
+  :root{
+    --btn:#22335a; --btn-hover:#2f4478; --accent:#4a62a8; --ring:rgba(74,98,168,.3);
+    --bg:#eef1f6; --line:#dde3ee; --line-hover:#bcc6da;
+    --bar:#162240; --bar2:#2c4071;
+    --shadow:0 1px 2px rgba(20,29,49,.05),0 6px 18px rgba(20,29,49,.06);
+    --shadow-lg:0 2px 6px rgba(20,29,49,.07),0 18px 40px rgba(20,29,49,.13);
+    --r:16px;
+  }
+  :root[data-theme="dark"]{
+    --btn:#4f69b5; --btn-hover:#6079c6; --accent:#8ea3e6; --ring:rgba(142,163,230,.35);
+    --bg:#0c111c; --card:#161d30; --line:#262f4a; --line-hover:#3b4870;
+    --bar:#0b1020; --bar2:#1b2850;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.22);
+    --shadow-lg:0 2px 6px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.4);
+  }
+  body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+  button,input,select,textarea{font-family:inherit}
+  :focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+  input:focus,select:focus,textarea:focus{outline:none; border-color:var(--accent)!important; box-shadow:0 0 0 3px var(--ring)}
+  a.btn{text-decoration:none}
+
+  /* barra do topo */
+  .appbar{background:linear-gradient(115deg,var(--bar),var(--bar2)); color:#fff}
+  .appbar-in{max-width:1240px; margin:0 auto; padding:18px 22px; display:flex; align-items:center; gap:14px 26px; flex-wrap:wrap}
+  .logo{width:54px; height:54px; border-radius:50%; background:#fff; display:grid; place-items:center; flex:none; box-shadow:0 0 0 4px rgba(255,255,255,.13)}
+  .mark{width:48px; height:48px} :root[data-theme="dark"] .mark{filter:none}
+  .appbar h1{font-size:1.34rem; font-weight:800; letter-spacing:-.02em; color:#fff; line-height:1.2}
+  .appbar .sub{color:rgba(255,255,255,.72); font-size:.84rem; margin-top:2px}
+  .appbar .areaseg{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.16); padding:4px; border-radius:13px}
+  .appbar .areaseg .avopt{color:rgba(255,255,255,.82); padding:8px 18px; font-size:.9rem; font-weight:700; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:.15s}
+  .appbar .areaseg .avopt svg{width:17px; height:17px}
+  .appbar .areaseg .avopt:hover{color:#fff}
+  .appbar .areaseg .avopt.on{background:#fff; color:#162240; box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .appbar .btn.ghost{color:rgba(255,255,255,.86)} .appbar .btn.ghost:hover{background:rgba(255,255,255,.13); color:#fff}
+  .appbar .btn.primary{background:#fff; border-color:#fff; color:#162240; box-shadow:0 6px 16px rgba(0,0,0,.22)} .appbar .btn.primary:hover{background:#e6ecfb; border-color:#e6ecfb}
+  .appbar .savepill{color:rgba(255,255,255,.8)} .appbar .savepill.cloud .d{background:#5fe0c8} .appbar .savepill.saving .d{background:#ffd27a} .appbar .savepill.err{color:#ffb3bb}
+  .appbar .viewbadge{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.18); color:rgba(255,255,255,.88)}
+  .appbar :focus-visible{outline-color:rgba(255,255,255,.6)}
+  .acc-mail{font-weight:600; opacity:.72; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+  /* abas */
+  .tabbar{position:sticky; top:0; z-index:30; background:var(--bg); border-bottom:1px solid var(--line)}
+  @supports (backdrop-filter:blur(8px)){ .tabbar{background:color-mix(in srgb,var(--bg) 84%,transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)} }
+  .tabs{max-width:1240px; margin:0 auto; padding:10px 22px; border:0; gap:4px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; position:relative}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{border-radius:999px; padding:9px 16px; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; flex:none; font-size:.9rem; font-weight:700; transition:background .15s,color .15s}
+  .tab svg{width:17px; height:17px; flex:none}
+  .tab:hover{background:var(--ghost-hover)}
+  .tab.active,.tab.active:hover{background:var(--btn); color:#fff; box-shadow:0 4px 12px rgba(31,44,72,.24)}
+  .tab.active::after{content:none}
+  .tab .pill{margin-left:0}
+  .tab.active .pill{background:rgba(255,255,255,.22); color:#fff}
+
+  /* corpo */
+  .wrap{max-width:1240px; padding:26px 22px 90px}
+  .pagehead{margin:0 0 20px}
+  .pagehead h2{margin:0; font-size:1.55rem; font-weight:800; letter-spacing:-.025em; line-height:1.2}
+  .pagehead p{margin:5px 0 0; color:var(--muted); font-size:.95rem}
+  .btn{border-radius:11px; padding:10px 16px; font-size:.9rem; font-weight:700; min-height:40px; justify-content:center}
+  .btn:active{transform:translateY(1px)}
+  .btn.sm{padding:6px 12px; font-size:.82rem; min-height:34px; border-radius:9px}
+  .btn.primary{box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 14px rgba(31,44,72,.18)}
+  .btn:disabled{opacity:.55; cursor:default; box-shadow:none}
+  .search input{padding:12px 14px 12px 42px; border-radius:12px; font-size:.95rem}
+  .search svg{left:14px; top:14px; width:17px; height:17px}
+  .chip-toggle{padding:8px 15px; font-size:.84rem; font-weight:700; transition:.15s}
+  .chip-toggle:hover{border-color:var(--line-hover); color:var(--ink)}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px}
+  .pcard{padding:18px; gap:12px; transition:transform .15s,box-shadow .15s,border-color .15s}
+  .pcard:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg); border-color:var(--line-hover)}
+  .pcard.learning{border-color:var(--line); box-shadow:inset 4px 0 0 var(--amber),var(--shadow)}
+  .pcard.learning:hover{box-shadow:inset 4px 0 0 var(--amber),var(--shadow-lg)}
+  .pcard .head{justify-content:flex-start; gap:13px}
+  .av{width:44px; height:44px; border-radius:50%; flex:none; display:grid; place-items:center; font-weight:800; font-size:.9rem; letter-spacing:.02em; background:hsl(var(--h) 62% 91%); color:hsl(var(--h) 48% 30%)}
+  .av.sm{width:32px; height:32px; font-size:.72rem}
+  :root[data-theme="dark"] .av{background:hsl(var(--h) 30% 25%); color:hsl(var(--h) 75% 84%)}
+  .mhead2{display:flex; gap:9px; align-items:center; min-width:0}
+  .pname{font-weight:800; font-size:1.05rem; letter-spacing:-.015em}
+  .tg,.dtag{font-size:.74rem; padding:4px 10px}
+  .dtag{border-radius:8px}
+  .obs{border:0; padding:10px 12px; font-size:.85rem}
+  .pcard .foot,.mcard .foot{gap:6px; padding-top:10px}
+  .slot,.gen-config,.cfg-card,.esc-turno{padding:20px}
+  .slot h4,.esc-turno h4,.cfg-card h4{font-weight:800; font-size:1.03rem; letter-spacing:-.01em}
+  .esc-turno h4{padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--line)}
+  .who-row,.esc-row{padding:8px 10px; border-radius:10px}
+  .esc-sel,.trow input,.trow select,.irow input,.irow select,.prod-func-in,.ighead input,.ighead select,.vrow input,.vrow select,.frow select{padding:9px 10px; border-radius:10px; font-size:.9rem}
+  label.field input,label.field textarea,label.field select{padding:11px 13px; border-radius:11px}
+  .gen-config .hint,.cfg-card p,.cfg-note{font-size:.9rem}
+  .empty{background:var(--card); border:1px dashed var(--line-hover); border-radius:var(--r); padding:54px 20px}
+  .toast{border-radius:14px; padding:13px 20px; font-size:.9rem; font-weight:700}
+
+  /* janelas */
+  .overlay{backdrop-filter:blur(3px)}
+  .modal{border-radius:20px; display:flex; flex-direction:column; max-height:calc(100vh - 60px); max-height:calc(100dvh - 60px)}
+  .modal .mhead{padding:18px 22px; gap:12px; flex:none} .modal .mhead h3{font-size:1.15rem; font-weight:800; letter-spacing:-.015em}
+  .modal .mbody{overflow-y:auto; overscroll-behavior:contain} .modal .mbody > *{flex-shrink:0}
+  .modal .mfoot{flex:none; flex-wrap:wrap}
+  @keyframes sheet{from{transform:translateY(34px); opacity:0} to{transform:none; opacity:1}}
+
+  /* documentos */
+  .docs-acoes{display:flex; gap:8px; margin-left:auto}
+  .docs-load{display:flex; gap:12px; align-items:center; justify-content:center; padding:60px 20px; color:var(--muted); font-weight:600}
+  .gira{width:20px; height:20px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--accent); animation:gira .8s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .dcard{cursor:pointer}
+  .dhead{display:flex; gap:13px; align-items:center; min-width:0}
+  .dico{width:46px; height:46px; border-radius:13px; flex:none; display:grid; place-items:center; font-size:.68rem; font-weight:800; letter-spacing:.04em; background:var(--plum-soft); color:var(--plum)}
+  .dico svg{width:22px; height:22px}
+  .dico.nota{background:var(--gold-soft); color:var(--gold)} .dico.pdf{background:var(--rose-soft); color:var(--rose)} .dico.img,.dico.xls{background:var(--teal-soft); color:var(--teal)}
+  .dico.ppt{background:var(--amber-soft); color:var(--amber)} .dico.doc{background:var(--reu-bg); color:var(--reu-ink)} .dico.out{background:var(--bg); color:var(--muted)}
+  .dmeta{min-width:0; flex:1} .dmeta .pname{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .dsub{font-size:.8rem; color:var(--muted); font-weight:500}
+  .dprev{font-size:.88rem; color:var(--muted); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-wrap; word-break:break-word}
+  .drop{border:2px dashed var(--line-hover); border-radius:14px; padding:24px 16px; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; cursor:pointer; background:var(--bg); transition:.15s}
+  .drop:hover,.drop.sobre{border-color:var(--accent); background:var(--plum-soft)}
+  .drop.tem{border-style:solid; border-color:var(--teal); background:var(--teal-soft)}
+  .drop svg{width:28px; height:28px; color:var(--accent); margin-bottom:4px}
+  .drop-t{font-weight:700; word-break:break-word} .drop-s{font-size:.82rem; color:var(--muted)}
+  .prog{display:flex; align-items:center; gap:12px; font-size:.84rem; font-weight:700; color:var(--muted)}
+  .prog-b{flex:1; height:8px; border-radius:99px; background:var(--plum-soft); overflow:hidden} .prog-b i{display:block; height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .2s}
+  #docTexto.nota-alta{min-height:260px; line-height:1.55}
+  .nota-txt{white-space:pre-wrap; word-break:break-word; font-size:.97rem; line-height:1.65; color:var(--ink)}
+  .nota-txt a{color:var(--accent); font-weight:600}
+  .dv-obs{background:var(--bg); border-radius:12px; padding:10px 12px; font-size:.9rem; color:var(--muted)}
+  .dv-texto{background:var(--code-bg); border-radius:12px; padding:14px; font-size:.86rem}
+  .dv-img{max-width:100%; max-height:65vh; display:block; margin:0 auto; border-radius:12px}
+  .dv-frame{width:100%; height:65vh; border:1px solid var(--line); border-radius:12px; background:#fff}
+  .dv-pronto{display:flex; gap:14px; align-items:center; color:var(--muted); padding:14px 0; font-size:.92rem} .dv-pronto strong{color:var(--ink); word-break:break-word}
+  .aviso{background:var(--amber-soft); color:var(--amber); border-radius:12px; padding:12px 14px; font-size:.9rem; font-weight:600; margin-bottom:16px}
+
+  @media (max-width:980px){ .acc-mail{display:none} }
+  @media (max-width:760px){
+    .appbar-in{padding:12px 14px 14px; gap:12px}
+    .logo{width:42px; height:42px; box-shadow:0 0 0 3px rgba(255,255,255,.13)} .mark{width:37px; height:37px}
+    .appbar h1{font-size:1.14rem} .appbar .sub{font-size:.76rem}
+    .brand{flex:1; min-width:0}
+    .top-actions{gap:2px; flex-wrap:nowrap; margin-left:0}
+    .appbar .areaseg{order:3; width:100%; display:flex} .appbar .areaseg .avopt{flex:1}
+    #saveTxt{display:none} .appbar .savepill .d{width:9px; height:9px}
+    .appbar .viewbadge{font-size:0; padding:7px; gap:0; border-radius:50%} .appbar .viewbadge svg{width:15px; height:15px}
+    .appbar #btnAdd{position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:40; border-radius:999px; padding:14px 20px; background:var(--btn); border-color:var(--btn); color:#fff; box-shadow:0 10px 26px rgba(20,29,49,.38)}
+    body:not([data-tab="pessoas"]) .appbar #btnAdd{display:none} /* no celular o botão flutuante só aparece na aba Pessoas */
+    .tabs{padding:8px 14px}
+    .tab{padding:9px 14px; font-size:.87rem}
+    .wrap{padding:18px 14px 110px}
+    .pagehead{margin-bottom:16px} .pagehead h2{font-size:1.32rem} .pagehead p{font-size:.9rem}
+    .search{min-width:100%}
+    .toolbar .filters{flex-wrap:nowrap; overflow-x:auto; width:100%; scrollbar-width:none; padding-bottom:2px} .toolbar .filters::-webkit-scrollbar{display:none} .chip-toggle{flex:none}
+    .docs-acoes{width:100%; margin-left:0; gap:8px} .docs-acoes .btn{flex:1; white-space:nowrap; padding-left:8px; padding-right:8px; font-size:.86rem}
+    .grid{grid-template-columns:1fr; gap:12px}
+    .slot,.gen-config,.cfg-card,.esc-turno{padding:16px}
+    .overlay{padding:0; align-items:flex-end}
+    .modal{max-width:none!important; border-radius:22px 22px 0 0; max-height:92vh; max-height:92dvh; animation:sheet .22s ease}
+    .modal .mhead,.modal .mbody{padding-left:18px; padding-right:18px}
+    .modal .mfoot{padding:14px 18px calc(14px + env(safe-area-inset-bottom))} .modal .mfoot .btn{flex:1}
+    input,select,textarea{font-size:16px!important} /* letra de 16px evita o zoom sozinho do iPhone ao tocar no campo */
+    #docTexto.nota-alta{min-height:200px}
+    .esc-ant .trow2{justify-content:space-between} .esc-ant .trow2 span{flex:1 1 140px}
+    .dv-frame{height:55vh}
+  }
+
+  /* ===== Trava: sem o login do dono, a única coisa na tela é o botão de entrar ===== */
+  .travado .appbar, .travado .tabbar, .travado .wrap, .travado .overlay{display:none!important}
+  .gate{position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; padding:24px; background:linear-gradient(140deg,var(--bar),var(--bar2)); overflow:auto}
+  .travado .gate{display:flex}
+  .gate-card{width:100%; max-width:380px; background:var(--card); color:var(--ink); border-radius:24px; padding:34px 28px 30px; text-align:center; box-shadow:0 30px 70px rgba(0,0,0,.35); display:flex; flex-direction:column; align-items:center; gap:14px}
+  .gate-logo{width:84px; height:84px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 0 0 1px var(--line), 0 8px 22px rgba(22,34,64,.16)}
+  .gate-logo img{width:74px; height:74px; filter:none}
+  .gate-card h1{margin:4px 0 0; font-size:1.5rem; font-weight:800; letter-spacing:-.02em}
+  .gate-card p{margin:0; color:var(--muted); font-size:.93rem; line-height:1.45}
+  .gate-card .btn{width:100%; justify-content:center; padding:14px 18px; font-size:1rem; margin-top:8px; gap:10px}
+  .gate-card .btn svg{width:20px; height:20px; flex:none}
+  .gate-card .loginerr{min-height:1.2em}
 </style>
 
-<div class="wrap">
-  <div class="top">
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <span class="gate-logo"><img src="favicon.png" alt=""></span>
+    <h1>Mídia FJU</h1>
+    <p id="gateMsg">Carregando…</p>
+    <button type="button" class="btn primary hidden" id="gateBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><span id="gateBtnTxt">Entrar com Google</span></button>
+    <div class="loginerr" id="gateErr"></div>
+  </div>
+</div>
+
+<header class="appbar">
+  <div class="appbar-in">
     <div class="brand">
-      <img class="mark" src="favicon.png" alt="Mídia FJU">
+      <span class="logo"><img class="mark" src="favicon.png" alt=""></span>
       <div><h1>Mídia FJU</h1><div class="sub">Escala da equipe e das igrejas</div></div>
     </div>
+    <div class="avseg areaseg" id="areaSeg"><button type="button" class="avopt" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>Escala</button><button type="button" class="avopt" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M10 4h4M6 21V11l6-4 6 4v10M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg>Igrejas</button></div>
     <div class="top-actions">
-      <div class="avseg areaseg" id="areaSeg"><button type="button" class="avopt" data-area="escala">📋 Escala</button><button type="button" class="avopt" data-area="igrejas">⛪ Igrejas</button></div>
       <span class="savepill cloud hidden" id="savePill"><span class="d"></span><span id="saveTxt">salvo na nuvem</span></span>
       <span class="viewbadge hidden" id="viewBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>modo visualização</span>
       <button class="btn ghost sm themebtn" id="themeBtn" title="Modo noturno / claro" aria-label="Alternar modo noturno"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -254,17 +445,22 @@
       <button class="btn primary hidden" id="btnAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nova pessoa</button>
     </div>
   </div>
+</header>
 
-  <div class="tabs" id="tabs">
-    <button class="tab active" data-tab="pessoas" data-area="escala">Pessoas <span class="pill" id="cntPessoas">0</span></button>
-    <button class="tab" data-tab="dias" data-area="escala">Dias de Reunião/FJU</button>
-    <button class="tab hidden" data-tab="preparar" data-area="escala">🗓️ Preparar mês</button>
-    <button class="tab" data-tab="gerar" data-area="escala">Escala do mês</button>
-    <button class="tab hidden" id="tabConfig" data-tab="config" data-area="escala">Configurações</button>
-    <button class="tab hidden" data-tab="igrejas" data-area="igrejas">⛪ Igrejas <span class="pill" id="cntIgrejas">0</span></button>
-    <button class="tab hidden" data-tab="semana" data-area="igrejas">📅 Missões da semana</button>
-    <button class="tab hidden" data-tab="vigilia" data-area="igrejas">🌙 Vigília</button>
-  </div>
+<nav class="tabbar"><div class="tabs" id="tabs">
+    <button class="tab active" data-tab="pessoas" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="9" r="2.5"/><path d="M17 14c3 .3 5 2.4 5 6"/></svg><span>Pessoas</span><span class="pill" id="cntPessoas">0</span></button>
+    <button class="tab" data-tab="dias" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Dias de Reunião/FJU</span></button>
+    <button class="tab hidden" data-tab="preparar" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg><span>Preparar mês</span></button>
+    <button class="tab" data-tab="gerar" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Escala do mês</span></button>
+    <button class="tab hidden" id="tabConfig" data-tab="config" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>Configurações</span></button>
+    <button class="tab hidden" data-tab="igrejas" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M10 4h4M6 21V11l6-4 6 4v10M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Igrejas</span><span class="pill" id="cntIgrejas">0</span></button>
+    <button class="tab hidden" data-tab="semana" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h4M12.5 17h4"/></svg><span>Missões da semana</span></button>
+    <button class="tab hidden" data-tab="vigilia" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span>Vigília</span></button>
+    <button class="tab hidden" data-tab="documentos" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Documentos</span><span class="pill hidden" id="cntDocs"></span></button>
+</div></nav>
+
+<div class="wrap">
+  <div class="pagehead"><h2 id="pgTitulo"></h2><p id="pgDesc"></p></div>
 
   <div id="view-pessoas">
     <div class="toolbar">
@@ -383,6 +579,29 @@
   </div>
 </div>
 
+<div class="overlay" id="docOverlay">
+  <div class="modal" style="max-width:620px">
+    <div class="mhead"><h3 id="docTit">Nova nota</h3><button class="btn ghost sm" id="docClose">✕</button></div>
+    <div class="mbody">
+      <label class="drop" id="docDrop"><input type="file" id="docFile" class="hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+        <span class="drop-t" id="docDropT">Clique para escolher o arquivo</span>
+        <span class="drop-s" id="docDropS"></span></label>
+      <label class="field">Título<input type="text" id="docTitulo" maxlength="120" placeholder="Ex: Orientações da vigília"></label>
+      <label class="field"><span id="docTextoLbl">Anotação</span><textarea id="docTexto" maxlength="200000"></textarea></label>
+      <div class="prog hidden" id="docProg"><div class="prog-b"><i id="docProgB"></i></div><span id="docProgT">Enviando…</span></div>
+    </div>
+    <div class="mfoot"><button class="btn ghost" id="docCancel">Cancelar</button><button class="btn primary" id="docSave">Salvar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="docVerOverlay">
+  <div class="modal" style="max-width:780px">
+    <div class="mhead"><div style="min-width:0"><h3 id="dvTit"></h3><div class="dsub" id="dvSub"></div></div><button class="btn ghost sm" id="dvClose">✕</button></div>
+    <div class="mbody" id="dvBody"></div>
+    <div class="mfoot" id="dvFoot"></div>
+  </div>
+</div>
+
 <div class="overlay" id="loginOverlay">
   <div class="modal" style="max-width:420px">
     <div class="mhead"><h3>Entrar como administrador</h3><button class="btn ghost sm" id="loginClose">✕</button></div>
@@ -416,7 +635,7 @@ const AV_OPTS = [['nao','Não'],['gravar','Gravar'],['editar','Editar'],['ambos'
 const AV_LABEL = {gravar:'gravar', editar:'editar', ambos:'gravar e editar'};
 
 const SEED_TURNOS = [{"id": "t_fju_sab", "dow": 6, "hora": "16h", "mark": "◻", "nome": "Encontro Jovem – Sábado"}, {"id": "t_reu_dom", "dow": 0, "hora": "07h", "mark": "⬛", "nome": "Domingo"}, {"id": "t_fju_seg", "dow": 1, "hora": "19h", "mark": "⬛", "nome": "Algo a Mais – Segunda"}, {"id": "t_reu_qui", "dow": 3, "hora": "19h", "mark": "🟥", "nome": "Quarta-feira"}, {"id": "tmrm3sthqb8h", "dow": 4, "hora": "19h", "mark": "🟥", "nome": "Quinta-feira"}];
-const SEED_PESSOAS = [{"id": "pmrm3u3uzk1p4", "nome": "João Pedro", "local": "Catedral", "obs": "Líder do projeto Mídia e responsável do bloco", "aprendizado": false, "areas": {"av": "ambos", "redes": false, "design": true, "fotografia": true, "jornalismo": false}, "disp": {"t_fju_sab": true, "t_fju_seg": true, "t_reu_dom": true, "t_reu_qui": true, "tmrm3sthqb8h": true}}, {"id": "pmrm3ux7f5hdd", "nome": "Daniel", "local": "Catedral", "obs": "Principal editor de vídeos", "aprendizado": false, "areas": {"av": "ambos", "redes": false, "design": true, "fotografia": true, "jornalismo": false}, "disp": {"t_fju_sab": true, "t_fju_seg": true, "t_reu_dom": true, "t_reu_qui": true, "tmrm3sthqb8h": true}}, {"id": "pmrm3vnbf74rx", "nome": "Gabriel", "local": "Catedral", "obs": "Ainda não foi atendido por BH para trabalhar nas outras reuniões", "aprendizado": false, "areas": {"av": "ambos", "redes": false, "design": true, "fotografia": true, "jornalismo": false}, "disp": {"t_fju_sab": true, "t_fju_seg": true}}, {"id": "pmrm3wjztgfy6", "nome": "Janaína", "local": "Catedral", "obs": "Já foi atendida mas ainda está sendo observado pelo pastor pra liberação\nPrecisa praticar mais", "aprendizado": false, "areas": {"av": "gravar", "redes": false, "design": false, "fotografia": true, "jornalismo": false}, "disp": {"t_fju_sab": true, "t_fju_seg": true}}, {"id": "pmrm3x7l3h5hx", "nome": "Carolyne", "local": "Catedral", "obs": "Auxiliar da Catedral\nFalta ser atendida por BH", "aprendizado": false, "areas": {"av": "gravar", "redes": false, "design": false, "fotografia": true, "jornalismo": true}, "disp": {"t_fju_sab": true, "t_fju_seg": true}}, {"id": "pmrm3xzi4lbby", "nome": "Pablo", "local": "Catedral", "obs": "Já foi atendido mas ainda está sendo observado pelo pastor pra liberação", "aprendizado": false, "areas": {"av": "gravar", "redes": false, "design": true, "fotografia": true, "jornalismo": false}, "disp": {"t_fju_sab": true, "t_fju_seg": true}}, {"id": "pmrm3yl8aikt9", "nome": "Laiz", "local": "Catedral", "obs": "Falta ser atendida ainda para liberação das próximas reuniões e praticar mais", "aprendizado": false, "areas": {"av": "gravar", "redes": false, "design": false, "fotografia": true, "jornalismo": false}, "disp": {"t_fju_sab": true, "t_fju_seg": true}}, {"id": "pmrm43d8n891n", "nome": "Kátia FTU", "local": "Catedral", "obs": "Precisa aprender ainda como realizar o trabalho até liberação para trabalhar solo", "aprendizado": true, "areas": {"av": "gravar", "redes": false, "design": false, "fotografia": true, "jornalismo": false}, "disp": {"t_reu_dom": true, "t_reu_qui": true}}, {"id": "pmrm442e7sf9c", "nome": "Obreira Fernanda", "local": "Catedral", "obs": "Grupo Calebe", "aprendizado": false, "areas": {"av": "gravar", "redes": false, "design": false, "fotografia": true, "jornalismo": false}, "disp": {"tmrm3sthqb8h": true}}, {"id": "pmrm453wfjasd", "nome": "Obreira Lidiane", "local": "Catedral", "obs": "Precisa aprender ainda como realizar o trabalho até liberação para trabalhar solo", "aprendizado": true, "areas": {"av": "gravar", "redes": false, "design": false, "fotografia": true, "jornalismo": false}, "disp": {"t_reu_dom": true}}, {"id": "pmrm45jp6f2ov", "nome": "Obreira Patrícia", "local": "Catedral", "obs": "Precisa aprender ainda como realizar o trabalho até liberação para trabalhar solo", "aprendizado": true, "areas": {"av": "gravar", "redes": false, "design": false, "fotografia": true, "jornalismo": false}, "disp": {"t_reu_dom": true}}, {"id": "pmrm46vqtgone", "nome": "Talita", "local": "Catedral", "obs": "Precisa aprender ainda como realizar o trabalho até liberação para trabalhar solo", "aprendizado": true, "areas": {"av": "gravar", "redes": false, "design": false, "fotografia": true, "jornalismo": false}, "disp": {"tmrm3sthqb8h": true}}, {"id": "pmrm48o0i4k6e", "nome": "Ulisses", "local": "Catedral", "obs": "Ajuda em edições no geral mas não consegue ajudar diretamente nas reuniões", "aprendizado": false, "areas": {"av": "ambos", "redes": false, "design": true, "fotografia": true, "jornalismo": false}, "disp": {}}];
+const SEED_PESSOAS = []; // sem lista inicial: os dados só existem na nuvem, atrás do login
 function defaultTurnos(){ return JSON.parse(JSON.stringify(SEED_TURNOS)); }
 function newAreas(){ return {jornalismo:false,fotografia:false,design:false,redes:false,av:'nao'}; }
 
@@ -452,7 +671,7 @@ const Auth = {
 
 /* Banco (Firestore: documento escala/main com o JSON inteiro no campo "dados") */
 const DB = {
-  async load(){ const r=await fetch(FB_DOC+'?key='+FB_API_KEY); if(r.status===404) return null; if(!r.ok) throw new Error('HTTP '+r.status); const doc=await r.json(); const s=doc.fields&&doc.fields.dados&&doc.fields.dados.stringValue; return s?JSON.parse(s):null; },
+  async load(){ const tk=await Auth.token(); const r=await fetch(FB_DOC+'?key='+FB_API_KEY,{headers:{'Authorization':'Bearer '+tk}}); if(r.status===404) return null; if(!r.ok) throw new Error('HTTP '+r.status); const doc=await r.json(); const s=doc.fields&&doc.fields.dados&&doc.fields.dados.stringValue; return s?JSON.parse(s):null; },
   async save(dados){ if(!Auth.logged()) throw new Error('É preciso estar logado para salvar.'); const tk=await Auth.token(); const body=JSON.stringify({fields:{dados:{stringValue:JSON.stringify(dados)},atualizado_em:{timestampValue:new Date().toISOString()}}}); const r=await fetch(FB_DOC+'?key='+FB_API_KEY,{method:'PATCH',headers:{'Authorization':'Bearer '+tk,'Content-Type':'application/json'},body}); if(!r.ok){ const t=await r.text(); throw new Error('HTTP '+r.status+' '+t); } }
 };
 
@@ -477,17 +696,24 @@ function dayTags(p){ return turnos.filter(t=>p.disp?.[t.id]).map(t=>({t:SHORT[t.
 
 async function boot(){
   await Auth.restore();
-  await loadData();
+  if(Auth.logged() && !canEdit()) Auth.signOut(); // conta que não é a do dono não fica logada
+  await loadData(); iniciou=true;
   buildModalStatics(); buildMembroModal(); bindEvents();
   const d=new Date(); if(d.getDate()>=20) d.setMonth(d.getMonth()+1,1); // a partir do dia 20 já abre o mês seguinte
   $('#genMonth').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   applyMode(); renderAll(); updatePrompts(); setArea(areaApp);
 }
+let iniciou=false, cargaErro=false;
 async function loadData(){
-  let data=null;
-  try{ data=await DB.load(); if(data) LS.set('escala_dados', JSON.stringify(data)); setSave('cloud'); }
-  catch(e){}
-  if(!data){ const raw=LS.get('escala_dados'); if(raw){ try{ data=JSON.parse(raw); }catch(_){} } } // nuvem vazia ou fora do ar: usa o cache
+  let data=null; cargaErro=false;
+  if(!canEdit()) LS.del('escala_dados'); // sem o login do dono: não carrega nada e apaga a cópia do aparelho
+  else{
+    let falhou=false;
+    try{ data=await DB.load(); if(data) LS.set('escala_dados', JSON.stringify(data)); setSave('cloud'); }
+    catch(e){ falhou=true; }
+    if(!data){ const raw=LS.get('escala_dados'); if(raw){ try{ data=JSON.parse(raw); }catch(_){} } } // nuvem vazia ou fora do ar: usa o cache
+    if(!data && falhou) cargaErro=true; // nuvem fora do ar e sem cópia: não abre (um app vazio salvaria por cima dos dados)
+  }
   if(data){ pessoas=(data.pessoas||[]).map(normalizePerson); turnos=normalizeTurnos(data.turnos); escalas=(data.escalas&&typeof data.escalas==='object')?data.escalas:{}; }
   else { pessoas=JSON.parse(JSON.stringify(SEED_PESSOAS)); turnos=defaultTurnos(); escalas={}; }
   igrejas=((data&&data.igrejas)||[]).map(normalizeIgreja); producao=normalizeProducao(data&&data.producao);
@@ -504,25 +730,61 @@ function normalizeTurnos(t){
 }
 function normalizePerson(p){ return { id:p.id||uid(), nome:p.nome||'', local:p.local||'', obs:p.obs||'', aprendizado:!!p.aprendizado, areas:p.areas||{jornalismo:false,fotografia:!!p.foto,design:false,redes:false,av:(p.video?'gravar':'nao')}, disp:p.disp||{} }; }
 async function persist(){
-  const data={pessoas,turnos,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia,impedimentos}; LS.set('escala_dados', JSON.stringify(data));
-  if(!canEdit()){ return; }
+  const data={pessoas,turnos,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia,impedimentos};
+  if(!canEdit() || cargaErro){ return; }
+  LS.set('escala_dados', JSON.stringify(data));
   setSave('saving');
   try{ await DB.save(data); setSave('cloud'); }
   catch(e){ setSave('err'); toast('Erro ao salvar: '+e.message); }
 }
 function setSave(state){ const p=$('#savePill'); p.className='savepill '+state+(canEdit()?'':' hidden'); $('#saveTxt').textContent={saving:'salvando…',cloud:'salvo na nuvem',err:'erro ao salvar'}[state]||'salvo na nuvem'; }
 
+/* Trava: o app só aparece com o login do dono e com os dados carregados */
+function pintarGate(){
+  const dentro = iniciou && canEdit() && !cargaErro;
+  document.documentElement.classList.toggle('travado', !dentro);
+  if(dentro) return;
+  const btn=$('#gateBtn');
+  if(!iniciou){ $('#gateMsg').textContent='Carregando…'; btn.classList.add('hidden'); return; }
+  btn.classList.remove('hidden');
+  if(canEdit()){ $('#gateMsg').textContent='Não foi possível carregar os dados. Confira a internet e tente de novo.'; $('#gateBtnTxt').textContent='Tentar de novo'; }
+  else { $('#gateMsg').textContent='Área restrita. Entre com a sua conta Google para continuar.'; $('#gateBtnTxt').textContent='Entrar com Google'; }
+}
+let gateOcupado=false;
+async function entrarGate(){
+  if(gateOcupado) return; gateOcupado=true;
+  const btn=$('#gateBtn'); btn.disabled=true; $('#gateErr').textContent='';
+  try{
+    if(!canEdit()){
+      $('#gateBtnTxt').textContent='Entrando…';
+      await Auth.signIn();
+      if(!canEdit()){ Auth.signOut(); $('#gateErr').textContent='Esta conta não tem acesso a este app.'; return; }
+    } else $('#gateBtnTxt').textContent='Carregando…';
+    docsLista=null; await loadData(); applyMode(); renderAll(); updatePrompts(); setArea(areaApp);
+    if(!cargaErro) toast('Bem-vindo!');
+  }catch(e){ $('#gateErr').textContent = (e&&e.code==='auth/popup-closed-by-user') ? 'Login cancelado.' : 'Não foi possível entrar ('+((e&&e.code)||'erro')+').'; }
+  finally{ gateOcupado=false; btn.disabled=false; pintarGate(); }
+}
+/* Sair: apaga a cópia do aparelho, encerra o login e recarrega a página (nada fica na memória nem na tela) */
+async function sair(){
+  LS.del('escala_dados');
+  try{ if(FB) await FB.mod.signOut(FB.auth); }catch(e){}
+  Auth.user=null; location.reload();
+}
 function applyMode(){
   const can=canEdit();
+  pintarGate();
   atualizarAbas();
   $('#savePill').classList.toggle('hidden',!can);
   $('#viewBadge').classList.toggle('hidden',can);
-  $('#authBtn').textContent = can ? ('Sair'+(Auth.email()?' · '+Auth.email():'')) : 'Entrar';
+  $('#authBtn').innerHTML = can ? ('<span class="acc-mail">'+esc(Auth.email())+'</span><span>Sair</span>') : 'Entrar';
+  $('#authBtn').title = can ? Auth.email() : 'Entrar para editar';
   if(!can && (!$('#view-config').classList.contains('hidden') || !$('#view-preparar').classList.contains('hidden'))) switchTab('pessoas');
   if(can && !$('#view-preparar').classList.contains('hidden')) renderPreparar();
   renderPeople();
   if(!$('#view-gerar').classList.contains('hidden')) renderEscala();
-  if(!$('#view-igrejas').classList.contains('hidden')) renderIgrejas();
+  if(!$('#view-igrejas').classList.contains('hidden')){ if(subIgreja==='documentos'&&!podeVerDocs()) switchTab('igrejas'); else renderIgrejas(); }
+  atualizarCntDocs();
 }
 
 function buildModalStatics(){
@@ -546,11 +808,13 @@ function bindEvents(){
   $('#copyPrompt').onclick=()=>copyText($('#promptOut').textContent,'Prompt copiado');
   $('#fileImport').onchange=importData;
   // login
-  $('#authBtn').onclick=()=>{ if(canEdit()){ if(confirm('Sair da conta? O app volta para o modo visualização.')){ Auth.signOut(); applyMode(); toast('Você saiu'); } } else openLogin(); };
+  $('#authBtn').onclick=()=>{ if(canEdit()){ if(confirm('Sair da conta? O app fica bloqueado até você entrar de novo.')) sair(); } else openLogin(); };
   $('#loginClose').onclick=$('#loginCancel').onclick=()=>$('#loginOverlay').classList.remove('show');
   $('#loginOverlay').onclick=e=>{ if(e.target.id==='loginOverlay') $('#loginOverlay').classList.remove('show'); };
   $('#loginBtn').onclick=doLogin;
   $('#themeBtn').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+  bindDocs();
+  $('#gateBtn').onclick=entrarGate;
 }
 function setTheme(t){ document.documentElement.setAttribute('data-theme',t); LS.set('escala_tema',t); const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=t==='dark'?'#0e1320':'#1f2c48'; }
 function openLogin(){ $('#loginErr').textContent=''; $('#loginOverlay').classList.add('show'); }
@@ -559,7 +823,7 @@ async function doLogin(){
   try{
     await Auth.signIn();
     $('#loginOverlay').classList.remove('show');
-    await loadData(); applyMode(); renderAll(); updatePrompts();
+    docsLista=null; await loadData(); applyMode(); renderAll(); updatePrompts();
     toast('Bem-vindo! Modo de edição ativado.');
   }catch(e){ $('#loginErr').textContent = (e&&e.code==='auth/popup-closed-by-user') ? 'Login cancelado.' : 'Não foi possível entrar ('+((e&&e.code)||'erro')+').'; }
   finally{ $('#loginBtn').textContent='Entrar com Google'; }
@@ -567,17 +831,17 @@ async function doLogin(){
 
 /* O app tem duas partes, trocadas pela chave do topo:
    Escala (Pessoas, Dias, Escala do mês, Configurações) e Igrejas (Igrejas, Missões da semana, Vigília). */
-const ABAS_IGREJA=['igrejas','semana','vigilia'];
+const ABAS_IGREJA=['igrejas','semana','vigilia','documentos'];
 let areaApp = LS.get('escala_area')==='igrejas' ? 'igrejas' : 'escala';
 let ultimaEscala = 'pessoas';
 function atualizarAbas(){
   const can=canEdit();
-  $$('.tab').forEach(t=>t.classList.toggle('hidden', t.dataset.area!==areaApp || ((t.dataset.tab==='config'||t.dataset.tab==='preparar')&&!can)));
+  $$('.tab').forEach(t=>t.classList.toggle('hidden', t.dataset.area!==areaApp || ((t.dataset.tab==='config'||t.dataset.tab==='preparar')&&!can) || (t.dataset.tab==='documentos'&&!podeVerDocs())));
   $('#btnAdd').classList.toggle('hidden', !can || areaApp!=='escala');
   $$('#areaSeg .avopt').forEach(b=>b.classList.toggle('on',b.dataset.area===areaApp));
-  $('.sub').textContent = areaApp==='igrejas' ? 'Igrejas, missões da semana e vigília' : 'Escala da equipe de mídia';
+  $('.sub').textContent = areaApp==='igrejas' ? 'Igrejas, missões, vigília e documentos' : 'Escala da equipe de mídia';
 }
-function setArea(a){ areaApp=a; LS.set('escala_area',a); atualizarAbas(); switchTab(a==='igrejas'?subIgreja:ultimaEscala); }
+function setArea(a){ areaApp=a; LS.set('escala_area',a); atualizarAbas(); switchTab(a==='igrejas'?(subIgreja==='documentos'&&!podeVerDocs()?'igrejas':subIgreja):ultimaEscala); }
 function switchTab(name){
   const ig=ABAS_IGREJA.includes(name);
   if(ig){ subIgreja=name; LS.set('escala_subigreja',name); } else ultimaEscala=name;
@@ -588,6 +852,9 @@ function switchTab(name){
   if(name==='gerar'){ updatePrompts(); renderEscala(); }
   if(name==='preparar'){ $('#prepMonth').value=$('#genMonth').value; renderPreparar(); }
   if(name==='config') renderConfig();
+  document.body.dataset.tab=name;
+  const pg=PAGINAS[name]; if(pg){ $('#pgTitulo').textContent=pg[0]; $('#pgDesc').textContent=pg[1]; }
+  const tb=$('#tabs'), at=$('.tab.active'); if(tb&&at) tb.scrollLeft=at.offsetLeft-(tb.clientWidth-at.offsetWidth)/2; // no celular, traz a aba para o meio
 }
 
 function buildPickers(){
@@ -630,7 +897,7 @@ function renderPeople(){
   if(list.length===0){ box.innerHTML=emptyState('Nada encontrado','Ajuste a busca ou os filtros.'); return; }
   box.innerHTML=list.map(p=>{
     const dts=dayTags(p); const areas=areasText(p);
-    return '<div class="pcard'+(p.aprendizado?' learning':'')+'"><div class="head"><div style="min-width:0"><div class="pname">'+esc(p.nome)+'</div>'+
+    return '<div class="pcard'+(p.aprendizado?' learning':'')+'"><div class="head">'+avatar(p.nome)+'<div style="min-width:0"><div class="pname">'+esc(p.nome)+'</div>'+
       '<div class="daytags">'+(dts.length? dts.map(d=>'<span class="dtag'+(d.c?' reu':'')+'">'+esc(d.t)+'</span>').join('') : '<span class="dtag none">sem dia marcado</span>')+'</div>'+
       '</div></div>'+
       (p.aprendizado||areas.length?'<div class="tags">'+(p.aprendizado?learnTag:'')+areas.map(a=>'<span class="tg">'+esc(a)+'</span>').join('')+'</div>':'')+
@@ -644,7 +911,7 @@ window.deletePerson=id=>{ if(canEdit()) doDelete(id); };
 
 function renderDayView(){
   const view=$('#view-dias');
-  let html='<div class="section-label">Quem pode ajudar em cada dia</div>';
+  let html='';
   if(turnos.length===0){ view.innerHTML=html+emptyState('Nenhum dia configurado', canEdit()?'Vá em Configurações e adicione os dias.':'Sem dias configurados.'); return; }
   html+='<div class="slot-grid">';
   turnos.forEach(t=>{ const people=pessoas.filter(p=>p.disp?.[t.id]); const ativos=people.filter(p=>!p.aprendizado).length;
@@ -1155,19 +1422,19 @@ function todosMembros(){ // só as pessoas cadastradas dentro das igrejas (a aba
 }
 const nomeMembro = id => { const m=todosMembros().find(x=>x.id===id); return m?m.nome:'(pessoa removida)'; };
 
-let subIgreja = ['igrejas','semana','vigilia'].includes(LS.get('escala_subigreja')) ? LS.get('escala_subigreja') : 'igrejas';
+let subIgreja = ['igrejas','semana','vigilia','documentos'].includes(LS.get('escala_subigreja')) ? LS.get('escala_subigreja') : 'igrejas';
 const igAbertas = new Set();
 let semDom=null, rascSem=null, semCfgAberto=null, vigRasc=null, vigVer=null, vigFuncAberto=false;
 
 function renderIgrejas(){
-  if(subIgreja==='semana') renderSemana(); else if(subIgreja==='vigilia') renderVigilia(); else renderListaIgrejas();
+  if(subIgreja==='semana') renderSemana(); else if(subIgreja==='vigilia') renderVigilia(); else if(subIgreja==='documentos') renderDocs(); else renderListaIgrejas();
 }
 
 /* ---------- Igrejas e pessoas ---------- */
 function membroCard(i,m,can){
   const ar=areasText(m,AREAS_IG);
   const datas=[m.dataCpm?'CPM desde '+fmtData(m.dataCpm):'', (m.papel!=='cpm'&&m.dataMidia)?'Mídia desde '+fmtData(m.dataMidia):''].filter(Boolean).join(' · ');
-  return '<div class="mcard'+(m.papel==='cpm'?' cpm':'')+'"><div class="pname" style="font-size:.95rem">'+esc(m.nome)+'</div>'+
+  return '<div class="mcard'+(m.papel==='cpm'?' cpm':'')+'"><div class="mhead2">'+avatar(m.nome,'sm')+'<div class="pname" style="font-size:.95rem">'+esc(m.nome)+'</div></div>'+
     '<div class="tags"><span class="tg '+(m.papel==='cpm'?'cpm':'midia')+'">'+(m.papel==='cpm'?'CPM':'Mídia')+'</span>'+ar.map(a=>'<span class="tg">'+esc(a)+'</span>').join('')+'</div>'+
     (datas?'<div class="mdates">'+datas+'</div>':'')+(m.obs?'<div class="obs">'+esc(m.obs)+'</div>':'')+
     (can?'<div class="foot"><button class="btn ghost sm" onclick="editMembro(\''+i.id+'\',\''+m.id+'\')">Editar</button><button class="btn danger sm" onclick="removeMembro(\''+i.id+'\',\''+m.id+'\')">Remover</button></div>':'')+'</div>';
@@ -1290,7 +1557,7 @@ function renderSemana(){
   if(r.slots && can) html+=statusHtml(r,'semStatus');
   html+='</div>';
   if(!r.slots){
-    const falta = !igrejas.length ? (can?'Cadastre as igrejas em “⛪ Igrejas” e depois gere aqui.':'Quando a escala for salva, ela aparece aqui.')
+    const falta = !igrejas.length ? (can?'Cadastre as igrejas na aba “Igrejas” e depois gere aqui.':'Quando a escala for salva, ela aparece aqui.')
       : !ds.length ? 'Marque os dias que têm missão em “Dias e missão de cada dia”.' : (can?'Clique em “Gerar escala da semana”.':'Quando a escala for salva, ela aparece aqui.');
     box.innerHTML=html+'<div class="esc-grid">'+emptyState('Escala desta semana ainda não feita', falta)+'</div>'; bindSemana(); return;
   }
@@ -1395,7 +1662,7 @@ function renderVigilia(){
     '<div class="vig-form"><label class="field">Dia<input type="date" id="vigData" value="'+esc(v.data)+'"></label><label class="field">Tema / nome da vigília<input id="vigTema" value="'+esc(v.tema)+'" placeholder="Ex: da Virada"></label><label class="field">Mídias se reúnem às<input type="time" id="vigHora" value="'+esc(v.hora)+'"></label></div>';
   const grupos=[]; todosMembros().forEach(m=>{ let g=grupos.find(x=>x.id===m.grupo); if(!g){ g={id:m.grupo, nome:m.grupoNome, ms:[]}; grupos.push(g); } g.ms.push(m); });
   html+='<div class="blk-t" style="margin-top:18px">Quem pode ir <span style="font-weight:500" id="vigCont">('+v.presentes.length+' marcada'+(v.presentes.length===1?'':'s')+')</span></div>';
-  if(!grupos.length) html+='<p class="hint">Cadastre as pessoas dentro das igrejas (aba “⛪ Igrejas” → Ver pessoas) para elas aparecerem aqui.</p>';
+  if(!grupos.length) html+='<p class="hint">Cadastre as pessoas dentro das igrejas (aba “Igrejas” → Ver pessoas) para elas aparecerem aqui.</p>';
   grupos.forEach(g=>{ html+='<div class="pres-grupo"><h5>'+esc(g.nome)+'<button type="button" class="btn ghost sm pres-todos" data-g="'+g.id+'">Marcar todos</button></h5><div class="prod-pick pres-pick">'+
     g.ms.map(m=>'<div class="pick'+(v.presentes.includes(m.id)?' on':'')+'" data-m="'+m.id+'" data-g="'+g.id+'">'+CBOX+'<span class="pnome">'+esc(m.nome)+'</span>'+(m.papel==='cpm'?'<small>CPM</small>':'')+'</div>').join('')+'</div></div>'; });
   html+='</div>';
@@ -1478,6 +1745,237 @@ window.removerVig=async(id)=>{ if(!canEdit()) return; const x=vigilia.salvas.fin
   vigilia.salvas=vigilia.salvas.filter(s=>s.id!==id); if(vigRasc&&vigRasc.id===id) vigRasc=null; await persist(); renderVigilia(); toast('Vigília removida'); };
 window.novaVigilia=()=>{ if(vigRasc && vigRasc.lista && !vigRasc.salvo && !confirm('Começar uma nova? A escala que ainda não foi salva vai sumir.')) return; vigRasc=novaVig(); renderVigilia(); };
 /* ====== FIM IGREJAS, MISSÕES E VIGÍLIA ====== */
+/* ---------- Visual: iniciais no cartão e título de cada tela ---------- */
+const TONS=[215,198,168,262,332,24,44,292];
+function avatar(nome,cls){
+  let p=String(nome||'').trim().split(/\s+/).filter(Boolean);
+  if(p.length>1 && /^(obr\.?|obreir[oa]|pr\.?|pastora?)$/i.test(p[0])) p=p.slice(1); // "Obr Ester" vira "E"
+  const ini=((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();
+  let h=0; for(const c of String(nome||'')) h=(h*31+c.codePointAt(0))>>>0;
+  return '<span class="av'+(cls?' '+cls:'')+'" style="--h:'+TONS[h%TONS.length]+'" aria-hidden="true">'+esc(ini)+'</span>';
+}
+const PAGINAS={
+  pessoas:['Pessoas','A equipe de mídia: os dias em que cada um ajuda e o que sabe fazer.'],
+  dias:['Dias de Reunião/FJU','Quem pode ajudar em cada dia.'],
+  preparar:['Preparar mês','O que conferir antes de gerar a escala.'],
+  gerar:['Escala do mês','Gere, ajuste, salve e copie a escala.'],
+  config:['Configurações','Dias, horários e backup.'],
+  igrejas:['Igrejas','As igrejas do bloco e as pessoas de cada uma.'],
+  semana:['Missões da semana','Qual igreja faz a missão de cada dia.'],
+  vigilia:['Vigília','A divisão das funções entre quem vai ajudar.'],
+  documentos:['Documentos','Anotações e arquivos de orientação, guardados no app.']
+};
+
+/* ---------- Documentos (notas e arquivos) ----------
+   Ficam fora do documento principal, na coleção escala_docs. Cada arquivo é cortado em partes
+   (subcoleção "partes"), porque o Firestore aceita no máximo 1 MiB por documento.
+   Quem pode ler e gravar é decidido pelas regras do Firestore; DOCS_PUBLICO só mostra ou esconde a aba. */
+const DOCS_PUBLICO=false; // false: só quem edita vê a aba Documentos
+const FB_RAIZ='https://firestore.googleapis.com/v1/projects/'+FB_PROJECT_ID+'/databases/(default)/documents/';
+const DOCS_COL='escala_docs', DOC_PARTE=700*1024, DOC_MAX=15*1024*1024;
+const podeVerDocs=()=>DOCS_PUBLICO||canEdit();
+const did=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const svgI=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const IC={
+  nota:svgI('<path d="M6 3h9l4 4v14H6Z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>'),
+  subir:svgI('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'),
+  pasta:svgI('<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>'),
+  busca:svgI('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>'),
+  mais:svgI('<path d="M12 5v14M5 12h14"/>')
+};
+const Docs={
+  async req(caminho,opt){ opt=opt||{}; const h={}; if(opt.body) h['Content-Type']='application/json';
+    if(Auth.logged()) h.Authorization='Bearer '+await Auth.token();
+    const r=await fetch(FB_RAIZ+caminho+(caminho.includes('?')?'&':'?')+'key='+FB_API_KEY,{method:opt.method||'GET',headers:h,body:opt.body});
+    if(!r.ok){ const e=new Error('HTTP '+r.status); e.status=r.status; throw e; }
+    return r.json(); },
+  ler(d){ const f=d.fields||{}, s=k=>f[k]?(f[k].stringValue||''):'', n=k=>f[k]?Number(f[k].integerValue||0):0, t=k=>f[k]?(f[k].timestampValue||''):'';
+    return {id:d.name.split('/').pop(), tipo:s('tipo')==='arquivo'?'arquivo':'nota', titulo:s('titulo'), texto:s('texto'), nome:s('nome'), mime:s('mime'), tamanho:n('tamanho'), partes:n('partes'), criado:t('criado_em'), atualizado:t('atualizado_em')}; },
+  campos(x){ return {fields:{tipo:{stringValue:x.tipo}, titulo:{stringValue:x.titulo||''}, texto:{stringValue:x.texto||''}, nome:{stringValue:x.nome||''}, mime:{stringValue:x.mime||''},
+    tamanho:{integerValue:String(x.tamanho||0)}, partes:{integerValue:String(x.partes||0)}, criado_em:{timestampValue:x.criado}, atualizado_em:{timestampValue:x.atualizado}}}; },
+  async listar(){ const out=[]; let tk='';
+    do{ const r=await this.req(DOCS_COL+'?pageSize=300'+(tk?'&pageToken='+encodeURIComponent(tk):'')); (r.documents||[]).forEach(d=>out.push(this.ler(d))); tk=r.nextPageToken||''; }while(tk);
+    return out; },
+  async salvar(x){ await this.req(DOCS_COL+'/'+x.id,{method:'PATCH',body:JSON.stringify(this.campos(x))}); },
+  async enviarParte(id,n,b64){ await this.req(DOCS_COL+'/'+id+'/partes/'+n,{method:'PATCH',body:JSON.stringify({fields:{b:{bytesValue:b64}}})}); },
+  async lerParte(id,n){ const r=await this.req(DOCS_COL+'/'+id+'/partes/'+n); return (r.fields&&r.fields.b&&r.fields.b.bytesValue)||''; },
+  async apagarParte(id,n){ await this.req(DOCS_COL+'/'+id+'/partes/'+n,{method:'DELETE'}); },
+  async apagar(x){ for(let n=0;n<(x.partes||0);n++){ try{ await this.apagarParte(x.id,n); }catch(e){ if(e.status!==404) throw e; } }
+    await this.req(DOCS_COL+'/'+x.id,{method:'DELETE'}); }
+};
+const b64DeBlob=blob=>new Promise((ok,err)=>{ const rd=new FileReader(); rd.onload=()=>ok(String(rd.result).split(',')[1]||''); rd.onerror=()=>err(rd.error); rd.readAsDataURL(blob); });
+const bytesDeB64=b=>{ const s=atob(String(b).replace(/-/g,'+').replace(/_/g,'/')), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; };
+async function emFila(n,limite,fn){ let i=0; const roda=async()=>{ while(i<n){ const k=i++; await fn(k); } }; await Promise.all(Array.from({length:Math.min(limite,n)},roda)); }
+async function tentar(fn,vezes){ for(let i=0;;i++){ try{ return await fn(); }catch(e){ if(i>=vezes-1 || (e.status && e.status<500 && e.status!==429)) throw e; await new Promise(r=>setTimeout(r,800*(i+1))); } } }
+async function enviarArquivo(file,titulo,obs,aoProgresso){ // as partes sobem primeiro; a ficha do documento só no fim (se cair no meio, não fica documento quebrado na lista)
+  const id=did(), n=Math.max(1,Math.ceil(file.size/DOC_PARTE)); let feitas=0;
+  try{
+    await emFila(n,3,async k=>{ const b=await b64DeBlob(file.slice(k*DOC_PARTE,(k+1)*DOC_PARTE)); await tentar(()=>Docs.enviarParte(id,k,b),3); aoProgresso(++feitas/n); });
+    const agora=new Date().toISOString(), x={id, tipo:'arquivo', titulo, texto:obs, nome:file.name, mime:file.type||'application/octet-stream', tamanho:file.size, partes:n, criado:agora, atualizado:agora};
+    await tentar(()=>Docs.salvar(x),3); return x;
+  }catch(e){ for(let k=0;k<n;k++) Docs.apagarParte(id,k).catch(()=>{}); throw e; }
+}
+function mimeSeguro(x){ const m=(x.mime||'').toLowerCase(); // só abre no navegador o que não roda código; o resto vira download
+  if(/^text\/plain/.test(m)) return 'text/plain;charset=utf-8';
+  return /^(image\/(png|jpeg|gif|webp|bmp)$|application\/pdf$|video\/|audio\/)/.test(m) ? m : 'application/octet-stream'; }
+let docBlob=null; // último arquivo baixado: {id, blob}
+async function baixarBlob(x,aoProgresso){
+  if(docBlob && docBlob.id===x.id) return docBlob.blob;
+  const partes=new Array(x.partes); let f=0;
+  await emFila(x.partes,4,async k=>{ partes[k]=bytesDeB64(await tentar(()=>Docs.lerParte(x.id,k),3)); if(aoProgresso) aoProgresso(++f/x.partes); });
+  const blob=new Blob(partes,{type:mimeSeguro(x)}); docBlob={id:x.id, blob}; return blob;
+}
+function tamanhoTxt(n){ if(n<1024) return n+' B'; if(n<1048576) return Math.round(n/1024)+' KB'; return (n/1048576).toFixed(1).replace('.',',')+' MB'; }
+const dataBr=s=>{ const d=new Date(s); return isNaN(d)?'':d.toLocaleDateString('pt-BR'); };
+function tipoArq(x){ const ext=((x.nome||'').includes('.')?x.nome.split('.').pop():'').toLowerCase(), m=(x.mime||'').toLowerCase(), E=(ext||'arq').toUpperCase().slice(0,4);
+  if(m==='application/pdf'||ext==='pdf') return ['pdf','PDF'];
+  if(/^image\//.test(m)) return ['img',E]; if(/^video\//.test(m)) return ['vid',E]; if(/^audio\//.test(m)) return ['vid',E];
+  if(['doc','docx','odt','rtf','txt','md'].includes(ext)) return ['doc',E];
+  if(['xls','xlsx','csv','ods'].includes(ext)) return ['xls',E];
+  if(['ppt','pptx','odp','key'].includes(ext)) return ['ppt',E];
+  return ['out',E]; }
+function subDoc(x){ return x.tipo==='nota' ? 'Nota · '+dataBr(x.atualizado) : tipoArq(x)[1]+' · '+tamanhoTxt(x.tamanho)+' · '+dataBr(x.atualizado); }
+function linkar(t){ return esc(t).replace(/https?:\/\/[^\s<]+/g,u=>{ const m=u.match(/[.,;:!?)]+$/), fim=m?m[0]:'', url=fim?u.slice(0,-fim.length):u; return '<a href="'+url+'" target="_blank" rel="noopener">'+url+'</a>'+fim; }); }
+function erroDocs(e){ return (e&&(e.status===403||e.status===401)) ? 'A nuvem recusou: a área Documentos ainda não está liberada nas regras do Firebase.' : 'Não deu para falar com a nuvem. Confira a internet e tente de novo.'; }
+
+let docsLista=null, docsErro='', docsCarregando=false, docsBusca='', docsFiltro='tudo';
+let docEdit=null, docArq=null, docOcupado=false, dvAtual=null, dvUrl=null;
+function atualizarCntDocs(){ const el=$('#cntDocs'); if(!el) return; el.classList.toggle('hidden', docsLista===null || !podeVerDocs()); el.textContent=docsLista?docsLista.length:''; }
+async function carregarDocs(){
+  docsCarregando=true; docsErro='';
+  try{ docsLista=await tentar(()=>Docs.listar(),2); }
+  catch(e){ docsLista=[]; docsErro=(e.status===403||e.status===401)?'negado':'rede'; }
+  docsCarregando=false; atualizarCntDocs();
+  if(subIgreja==='documentos' && !$('#view-igrejas').classList.contains('hidden')) renderDocs();
+}
+window.recarregarDocs=()=>{ docsLista=null; renderDocs(); };
+function renderDocs(){
+  const box=$('#subBox'), can=canEdit();
+  if(!podeVerDocs()){ box.innerHTML=emptyState('Entre para ver os documentos','Esta área aparece para quem está logado.'); return; }
+  if(docsLista===null){ box.innerHTML='<div class="docs-load"><span class="gira"></span>Carregando documentos…</div>'; if(!docsCarregando) carregarDocs(); return; }
+  let html='<div class="toolbar docs-bar"><div class="search">'+IC.busca+'<input id="docQ" placeholder="Buscar nos documentos…" value="'+esc(docsBusca)+'"></div>'+
+    '<div class="filters" id="docFiltros">'+[['tudo','Tudo'],['nota','Notas'],['arquivo','Arquivos']].map(f=>'<button class="chip-toggle'+(docsFiltro===f[0]?' on':'')+'" data-f="'+f[0]+'">'+f[1]+'</button>').join('')+'</div>'+
+    (can?'<div class="docs-acoes"><button class="btn" onclick="novaNota()">'+IC.nota+'Nova nota</button><button class="btn primary" onclick="novoDocumento()">'+IC.subir+'Novo documento</button></div>':'')+'</div>';
+  if(docsErro==='negado') html+='<div class="aviso">A área Documentos ainda não está liberada na nuvem (regras do Firebase). Enquanto isso, nada é salvo aqui.</div>';
+  if(docsErro==='rede') html+='<div class="aviso">Não foi possível carregar os documentos. <button class="btn sm" onclick="recarregarDocs()">Tentar de novo</button></div>';
+  box.innerHTML=html+'<div class="grid docs-grid" id="docsGrid"></div>';
+  pintarDocs();
+  $('#docQ').oninput=e=>{ docsBusca=e.target.value; pintarDocs(); };
+  $$('#docFiltros .chip-toggle').forEach(c=>c.onclick=()=>{ docsFiltro=c.dataset.f; $$('#docFiltros .chip-toggle').forEach(b=>b.classList.toggle('on',b===c)); pintarDocs(); });
+}
+function docCard(x){
+  const can=canEdit(), k=x.tipo==='nota'?['nota','']:tipoArq(x);
+  return '<div class="pcard dcard" onclick="abrirDoc(\''+x.id+'\')"><div class="dhead"><span class="dico '+k[0]+'">'+(x.tipo==='nota'?IC.nota:esc(k[1]))+'</span>'+
+    '<div class="dmeta"><div class="pname">'+esc(x.titulo||x.nome||'Sem título')+'</div><div class="dsub">'+esc(subDoc(x))+'</div></div></div>'+
+    (x.tipo==='nota' ? (x.texto?'<div class="dprev">'+esc(x.texto.slice(0,400))+'</div>':'') : '<div class="dprev">'+esc(x.nome)+(x.texto?'\n'+esc(x.texto.slice(0,300)):'')+'</div>')+
+    '<div class="foot" onclick="event.stopPropagation()"><button class="btn ghost sm" onclick="abrirDoc(\''+x.id+'\')">Abrir</button>'+
+    (can?'<button class="btn ghost sm" onclick="editarDoc(\''+x.id+'\')">Editar</button><button class="btn danger sm" onclick="removerDoc(\''+x.id+'\')">Remover</button>':'')+'</div></div>';
+}
+function pintarDocs(){
+  const g=$('#docsGrid'); if(!g) return; const q=normTxt(docsBusca);
+  const l=docsLista.filter(x=>(docsFiltro==='tudo'||x.tipo===docsFiltro) && (!q || normTxt(x.titulo+' '+x.texto+' '+x.nome).includes(q))).sort((a,b)=>(b.atualizado||'').localeCompare(a.atualizado||''));
+  if(l.length){ g.innerHTML=l.map(docCard).join(''); return; }
+  g.innerHTML='<div class="empty" style="grid-column:1/-1">'+IC.pasta+'<h3>'+(docsLista.length?'Nada encontrado':'Nenhum documento ainda')+'</h3><div>'+
+    (docsLista.length?'Ajuste a busca ou o filtro.':(canEdit()?'Use “Nova nota” para escrever uma anotação ou “Novo documento” para guardar um arquivo.':'Quando houver documentos, eles aparecem aqui.'))+'</div></div>';
+}
+
+/* janela de escrever a nota / enviar o arquivo */
+function abrirEditorDoc(modo,x){ // modo: 'nota' ou 'arquivo'; x: o documento que está sendo editado (ou null)
+  docEdit={modo, x:x||null, t0:x?x.titulo:'', x0:x?x.texto:''}; docArq=null; docOcupado=false;
+  const novoArq=modo==='arquivo'&&!x;
+  $('#docTit').textContent = x ? (modo==='nota'?'Editar nota':'Editar documento') : (modo==='nota'?'Nova nota':'Novo documento');
+  $('#docDrop').classList.toggle('hidden',!novoArq); $('#docFile').value='';
+  $('#docTitulo').value=docEdit.t0; $('#docTexto').value=docEdit.x0;
+  $('#docTitulo').placeholder = modo==='nota'?'Ex: Orientações da vigília':'Ex: Manual de identidade visual';
+  $('#docTextoLbl').textContent = modo==='nota'?'Anotação':'Observação (opcional)';
+  $('#docTexto').placeholder = modo==='nota'?'Escreva aqui. Links (Drive, Meet, YouTube) ficam clicáveis.':'Ex: versão enviada na reunião de dezembro';
+  $('#docTexto').classList.toggle('nota-alta',modo==='nota');
+  $('#docSave').textContent=novoArq?'Enviar':'Salvar'; $('#docSave').disabled=false;
+  $('#docProg').classList.add('hidden'); pintarArq();
+  $('#docOverlay').classList.add('show'); if(!novoArq) setTimeout(()=>$(modo==='nota'&&x?'#docTexto':'#docTitulo').focus(),50);
+}
+function pintarArq(){ const f=docArq; $('#docDrop').classList.toggle('tem',!!f);
+  $('#docDropT').textContent=f?f.name:'Clique para escolher o arquivo';
+  $('#docDropS').textContent=f?tamanhoTxt(f.size)+' · clique para trocar':'ou arraste para cá · até '+tamanhoTxt(DOC_MAX); }
+function escolherArq(f){ if(!f||docOcupado) return;
+  if(f.size>DOC_MAX){ toast('Arquivo grande demais ('+tamanhoTxt(f.size)+'). O limite é '+tamanhoTxt(DOC_MAX)+'.'); return; }
+  if(!f.size){ toast('Esse arquivo está vazio'); return; }
+  docArq=f; if(!$('#docTitulo').value.trim()) $('#docTitulo').value=f.name.replace(/\.[^.]+$/,''); pintarArq(); }
+const docSujo=()=> !!docEdit && ($('#docTitulo').value!==docEdit.t0 || $('#docTexto').value!==docEdit.x0 || !!docArq);
+function fecharEditorDoc(perguntar){ if(docOcupado) return;
+  if(perguntar && docSujo() && !confirm('Fechar sem salvar? O que você escreveu será perdido.')) return;
+  $('#docOverlay').classList.remove('show'); }
+function progressoDoc(p){ $('#docProg').classList.remove('hidden'); $('#docProgB').style.width=Math.round(p*100)+'%'; $('#docProgT').textContent='Enviando… '+Math.round(p*100)+'%'; }
+async function salvarDoc(){
+  if(docOcupado||!canEdit()) return; const e=docEdit, agora=new Date().toISOString(), novoArq=e.modo==='arquivo'&&!e.x;
+  let titulo=$('#docTitulo').value.trim(); const texto=$('#docTexto').value.trim();
+  if(novoArq && !docArq){ toast('Escolha o arquivo primeiro'); return; }
+  if(e.modo==='nota' && !titulo && !texto){ toast('Escreva a anotação'); $('#docTexto').focus(); return; }
+  if(!titulo) titulo = e.modo==='nota' ? texto.split('\n')[0].slice(0,60) : (e.x?e.x.nome:docArq.name);
+  docOcupado=true; $('#docSave').disabled=true;
+  try{
+    if(novoArq){ progressoDoc(0); docsLista.push(await enviarArquivo(docArq,titulo,texto,progressoDoc)); }
+    else if(e.x){ const x=Object.assign({},e.x,{titulo,texto,atualizado:agora}); await Docs.salvar(x); Object.assign(e.x,x); }
+    else { const x={id:did(), tipo:'nota', titulo, texto, nome:'', mime:'', tamanho:0, partes:0, criado:agora, atualizado:agora}; await Docs.salvar(x); docsLista.push(x); }
+    docOcupado=false; $('#docOverlay').classList.remove('show'); atualizarCntDocs(); renderDocs();
+    toast(novoArq?'Documento guardado':e.x?'Alteração salva':'Nota salva');
+  }catch(err){ docOcupado=false; $('#docSave').disabled=false; $('#docProg').classList.add('hidden'); toast(erroDocs(err)); }
+}
+
+/* janela de ler a nota / ver o arquivo */
+function fecharVer(){ dvAtual=null; $('#docVerOverlay').classList.remove('show'); $('#dvBody').innerHTML=''; if(dvUrl){ URL.revokeObjectURL(dvUrl); dvUrl=null; } }
+window.abrirDoc=async id=>{
+  const x=docsLista&&docsLista.find(d=>d.id===id); if(!x) return;
+  fecharVer(); dvAtual=id;
+  $('#dvTit').textContent=x.titulo||x.nome||'Sem título'; $('#dvSub').textContent=subDoc(x)+(x.tipo==='arquivo'?' · '+x.nome:'');
+  const editar=canEdit()?'<button class="btn ghost" onclick="editarDoc(\''+x.id+'\')">Editar</button>':'';
+  const obs=x.tipo==='arquivo'&&x.texto?'<div class="nota-txt dv-obs">'+linkar(x.texto)+'</div>':'';
+  if(x.tipo==='nota'){
+    $('#dvBody').innerHTML='<div class="nota-txt">'+(x.texto?linkar(x.texto):'<span style="color:var(--muted)">Nota sem texto.</span>')+'</div>';
+    $('#dvFoot').innerHTML=editar+'<button class="btn" id="dvCopiar">Copiar texto</button><button class="btn primary" onclick="fecharVer()">Fechar</button>';
+    $('#dvCopiar').onclick=()=>copyText(x.texto,'Texto copiado');
+    $('#docVerOverlay').classList.add('show'); return;
+  }
+  $('#dvBody').innerHTML=obs+'<div class="prog"><div class="prog-b"><i id="dvProgB"></i></div><span id="dvProgT">Abrindo… 0%</span></div>';
+  $('#dvFoot').innerHTML=editar+'<button class="btn primary" onclick="fecharVer()">Fechar</button>';
+  $('#docVerOverlay').classList.add('show');
+  let blob;
+  try{ blob=await baixarBlob(x,p=>{ if(dvAtual!==id) return; const b=$('#dvProgB'); if(b){ b.style.width=Math.round(p*100)+'%'; $('#dvProgT').textContent='Abrindo… '+Math.round(p*100)+'%'; } }); }
+  catch(e){ if(dvAtual===id) $('#dvBody').innerHTML=obs+'<div class="aviso" style="margin:0">'+esc(erroDocs(e))+'</div>'; return; }
+  if(dvAtual!==id) return; // fechou ou abriu outro enquanto baixava
+  dvUrl=URL.createObjectURL(blob);
+  const t=blob.type, abre=t!=='application/octet-stream'; let prev;
+  if(/^image\//.test(t)) prev='<img class="dv-img" src="'+dvUrl+'" alt="">';
+  else if(t==='application/pdf' && navigator.pdfViewerEnabled && innerWidth>760) prev='<iframe class="dv-frame" src="'+dvUrl+'" title="Documento"></iframe>';
+  else if(/^video\//.test(t)) prev='<video class="dv-img" src="'+dvUrl+'" controls></video>';
+  else if(/^audio\//.test(t)) prev='<audio src="'+dvUrl+'" controls style="width:100%"></audio>';
+  else if(/^text\//.test(t) && blob.size<300000) prev='<div class="nota-txt dv-texto">'+esc(await blob.text())+'</div>';
+  else prev='<div class="dv-pronto"><span class="dico '+tipoArq(x)[0]+'">'+esc(tipoArq(x)[1])+'</span><div><strong>'+esc(x.nome)+'</strong><br>Arquivo pronto. Use os botões abaixo.</div></div>';
+  if(dvAtual!==id) return;
+  $('#dvBody').innerHTML=obs+prev;
+  $('#dvFoot').innerHTML=editar+(abre?'<a class="btn" href="'+dvUrl+'" target="_blank" rel="noopener">Abrir em nova aba</a>':'')+'<a class="btn primary" href="'+dvUrl+'" download="'+esc(x.nome||'documento')+'">Baixar</a>';
+};
+window.fecharVer=fecharVer;
+window.novaNota=()=>{ if(canEdit()) abrirEditorDoc('nota',null); };
+window.novoDocumento=()=>{ if(canEdit()) abrirEditorDoc('arquivo',null); };
+window.editarDoc=id=>{ if(!canEdit()) return; const x=docsLista&&docsLista.find(d=>d.id===id); if(!x) return; fecharVer(); abrirEditorDoc(x.tipo,x); };
+window.removerDoc=async id=>{ if(!canEdit()) return; const x=docsLista&&docsLista.find(d=>d.id===id); if(!x) return;
+  if(!confirm('Remover "'+(x.titulo||x.nome)+'"? Não dá para desfazer.')) return;
+  try{ await Docs.apagar(x); docsLista=docsLista.filter(d=>d.id!==id); if(docBlob&&docBlob.id===id) docBlob=null; atualizarCntDocs(); renderDocs(); toast(x.tipo==='nota'?'Nota removida':'Documento removido'); }
+  catch(e){ toast(erroDocs(e)); } };
+function bindDocs(){
+  $('#docClose').onclick=$('#docCancel').onclick=()=>fecharEditorDoc(true);
+  $('#docOverlay').onclick=e=>{ if(e.target.id==='docOverlay' && !docSujo()) fecharEditorDoc(false); }; // com texto escrito, clicar fora não fecha
+  $('#docSave').onclick=salvarDoc;
+  $('#docFile').onchange=e=>escolherArq(e.target.files[0]);
+  const dz=$('#docDrop');
+  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.add('sobre'); }));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.remove('sobre'); }));
+  dz.addEventListener('drop',e=>escolherArq(e.dataTransfer.files[0]));
+  $('#dvClose').onclick=fecharVer;
+  $('#docVerOverlay').onclick=e=>{ if(e.target.id==='docVerOverlay') fecharVer(); };
+}
+
 async function copyText(txt,msg){ try{ await navigator.clipboard.writeText(txt); toast(msg); }catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast(msg); }catch(_){ toast('Selecione o texto e copie'); } ta.remove(); } }
 
 function renderConfig(){
