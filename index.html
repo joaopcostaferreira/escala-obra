@@ -174,6 +174,26 @@
   .esc-flag{font-size:.74rem; font-weight:700; width:100%; padding-left:84px}
   .esc-row.warn{background:var(--amber-soft)} .esc-row.warn .esc-flag{color:var(--amber)}
   .esc-row.bad{background:var(--rose-soft)} .esc-row.bad .esc-flag{color:var(--rose)}
+  .prep-head{display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .stpill{font-size:.78rem; font-weight:700; padding:4px 10px; border-radius:20px; background:var(--plum-soft); color:var(--plum); white-space:nowrap}
+  .stpill.ok{background:var(--teal-soft); color:var(--teal)} .stpill.pend{background:var(--amber-soft); color:var(--amber)}
+  .prep-resumo{display:flex; gap:10px 22px; align-items:center; flex-wrap:wrap; font-size:.9rem}
+  .prep-resumo .btn{margin-left:auto}
+  .cal{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin-top:14px}
+  .cal-w{font-size:.72rem; font-weight:700; color:var(--muted); text-align:center; text-transform:uppercase}
+  .cal-d{min-height:72px; border:1px solid var(--line); border-radius:10px; padding:6px; display:flex; flex-direction:column; gap:3px; align-items:stretch; text-align:left; background:var(--bg); font-family:inherit; color:var(--ink); min-width:0}
+  .cal-d.vazio{border:0; background:none} .cal-d.off{opacity:.35}
+  .cal-d.on{cursor:pointer; background:var(--card)} .cal-d.on:hover{border-color:var(--plum)}
+  .cal-d.tem{border-color:var(--rose)} .cal-d.sel{background:var(--rose-soft)}
+  .cal-n{font-weight:700; font-size:.86rem} .cal-t{font-size:.66rem; font-weight:400}
+  .cal-x{font-size:.68rem; font-weight:700; color:var(--rose); background:var(--rose-soft); border-radius:6px; padding:1px 5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cal-leg{font-size:.76rem; color:var(--muted); margin-top:10px; display:flex; gap:6px 14px; flex-wrap:wrap}
+  .cal-dica{margin:8px 0 0; font-size:.84rem; color:var(--rose)}
+  .prep-lista{margin-top:14px; padding-top:10px; border-top:1px solid var(--line)}
+  .prep-lista .trow2{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px; font-size:.88rem}
+  #colaOverlay .cola-ant{margin-top:12px; min-height:220px}
+  @media (max-width:640px){ .cal{gap:3px} .cal-d{min-height:56px; padding:4px 3px} .cal-x{font-size:.58rem; padding:1px 2px} .cal-t{display:none} .prep-resumo .btn{margin-left:0} }
+  .cola-ant{width:100%; min-height:150px; font-family:inherit; font-size:.86rem; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); resize:vertical}
   .esc-ant{margin-bottom:16px} .esc-ant summary{cursor:pointer; font-weight:700; font-size:.92rem}
   .esc-ant .trow2{display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap} .esc-ant .trow2 span{flex:0 0 220px; font-size:.86rem; font-weight:600}
   .prompt-details{margin-top:8px} .prompt-details > summary{cursor:pointer; font-weight:700; color:var(--muted); font-size:.88rem; margin-bottom:12px}
@@ -238,6 +258,7 @@
   <div class="tabs" id="tabs">
     <button class="tab active" data-tab="pessoas" data-area="escala">Pessoas <span class="pill" id="cntPessoas">0</span></button>
     <button class="tab" data-tab="dias" data-area="escala">Dias de Reunião/FJU</button>
+    <button class="tab hidden" data-tab="preparar" data-area="escala">🗓️ Preparar mês</button>
     <button class="tab" data-tab="gerar" data-area="escala">Escala do mês</button>
     <button class="tab hidden" id="tabConfig" data-tab="config" data-area="escala">Configurações</button>
     <button class="tab hidden" data-tab="igrejas" data-area="igrejas">⛪ Igrejas <span class="pill" id="cntIgrejas">0</span></button>
@@ -260,6 +281,14 @@
   </div>
 
   <div id="view-dias" class="hidden"></div>
+
+  <div id="view-preparar" class="hidden">
+    <div class="gen-config">
+      <label class="field" style="max-width:220px">Mês / Ano da escala<input type="month" id="prepMonth"></label>
+      <p class="hint">Antes de gerar a escala do mês: confira se a escala do mês anterior está no app e marque quem não pode em algum dia. O gerador segue isso.</p>
+    </div>
+    <div id="prepBox"></div>
+  </div>
 
   <div id="view-igrejas" class="hidden"><div id="subBox"></div></div>
 
@@ -332,6 +361,25 @@
       <div><button class="btn sm" id="fxAdd" type="button">+ Pessoa com função fixa</button></div>
     </div>
     <div class="mfoot"><button class="btn ghost" id="fxNao">Não, só gerar</button><button class="btn primary" id="fxSim">Sim, escolher</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="colaOverlay">
+  <div class="modal" style="max-width:560px">
+    <div class="mhead"><h3 id="colaTitulo">Colar escala</h3><button class="btn ghost sm" id="colaClose">✕</button></div>
+    <div class="mbody">
+      <p class="hint" style="margin:0" id="colaHint"></p>
+      <textarea id="colaAnt" class="cola-ant" placeholder="Escala Mês …&#10;⚠ Domingo (07h):&#10;🟥 01/11: 07h - Nome"></textarea>
+    </div>
+    <div class="mfoot"><button class="btn ghost" id="colaCancel">Cancelar</button><button class="btn primary" id="colaLer">Ler e guardar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="diaOverlay">
+  <div class="modal" style="max-width:520px">
+    <div class="mhead"><h3 id="diaTitulo">Quem não pode?</h3><button class="btn ghost sm" id="diaClose">✕</button></div>
+    <div class="mbody"><p class="hint" style="margin:0" id="diaHint"></p><div class="prod-pick" id="diaPick"></div></div>
+    <div class="mfoot"><button class="btn primary" id="diaOk">Pronto</button></div>
   </div>
 </div>
 
@@ -412,6 +460,7 @@ let pessoas=[], turnos=defaultTurnos(), editingId=null;
 let escalas={};      // escalas salvas por mês: {'2026-11': {slots:[{data,turno,pessoa}], anterior:{}, atualizado_em}}
 let rascunho=null;   // escala que está na tela (pode ainda não estar salva)
 let igrejas=[], producao=null, escalasProd={}, escalasSemana={}, vigilia=null; // igrejas, missões da semana e vigília
+let impedimentos={}, prepPessoa=''; // 'AAAA-MM-DD' -> ids de quem não pode nesse dia
 let draft={aprendizado:false, areas:newAreas(), disp:{}};
 let filters={q:'', set:new Set()};
 
@@ -445,6 +494,7 @@ async function loadData(){
   escalasProd=(data&&data.escalasProd&&typeof data.escalasProd==='object')?data.escalasProd:{}; // escala mensal antiga, guardada
   escalasSemana=(data&&data.escalasSemana&&typeof data.escalasSemana==='object')?data.escalasSemana:{};
   vigilia=normalizeVigilia(data&&data.vigilia);
+  impedimentos=(data&&data.impedimentos&&typeof data.impedimentos==='object')?data.impedimentos:{};
   rascunho=null; rascSem=null; vigRasc=null;
 }
 function normalizeTurnos(t){
@@ -454,7 +504,7 @@ function normalizeTurnos(t){
 }
 function normalizePerson(p){ return { id:p.id||uid(), nome:p.nome||'', local:p.local||'', obs:p.obs||'', aprendizado:!!p.aprendizado, areas:p.areas||{jornalismo:false,fotografia:!!p.foto,design:false,redes:false,av:(p.video?'gravar':'nao')}, disp:p.disp||{} }; }
 async function persist(){
-  const data={pessoas,turnos,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia}; LS.set('escala_dados', JSON.stringify(data));
+  const data={pessoas,turnos,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia,impedimentos}; LS.set('escala_dados', JSON.stringify(data));
   if(!canEdit()){ return; }
   setSave('saving');
   try{ await DB.save(data); setSave('cloud'); }
@@ -468,7 +518,8 @@ function applyMode(){
   $('#savePill').classList.toggle('hidden',!can);
   $('#viewBadge').classList.toggle('hidden',can);
   $('#authBtn').textContent = can ? ('Sair'+(Auth.email()?' · '+Auth.email():'')) : 'Entrar';
-  if(!can && !$('#view-config').classList.contains('hidden')) switchTab('pessoas');
+  if(!can && (!$('#view-config').classList.contains('hidden') || !$('#view-preparar').classList.contains('hidden'))) switchTab('pessoas');
+  if(can && !$('#view-preparar').classList.contains('hidden')) renderPreparar();
   renderPeople();
   if(!$('#view-gerar').classList.contains('hidden')) renderEscala();
   if(!$('#view-igrejas').classList.contains('hidden')) renderIgrejas();
@@ -491,6 +542,7 @@ function bindEvents(){
   $('#q').oninput=e=>{ filters.q=e.target.value.toLowerCase(); renderPeople(); };
   $$('#filters .chip-toggle').forEach(c=> c.onclick=()=>{ const f=c.dataset.filter; if(filters.set.has(f)) filters.set.delete(f); else filters.set.add(f); c.classList.toggle('on',filters.set.has(f)); renderPeople(); });
   $('#genMonth').onchange=()=>{ updatePrompts(); renderEscala(); };
+  $('#prepMonth').onchange=()=>{ $('#genMonth').value=$('#prepMonth').value; updatePrompts(); renderPreparar(); };
   $('#copyPrompt').onclick=()=>copyText($('#promptOut').textContent,'Prompt copiado');
   $('#fileImport').onchange=importData;
   // login
@@ -520,7 +572,7 @@ let areaApp = LS.get('escala_area')==='igrejas' ? 'igrejas' : 'escala';
 let ultimaEscala = 'pessoas';
 function atualizarAbas(){
   const can=canEdit();
-  $$('.tab').forEach(t=>t.classList.toggle('hidden', t.dataset.area!==areaApp || (t.dataset.tab==='config'&&!can)));
+  $$('.tab').forEach(t=>t.classList.toggle('hidden', t.dataset.area!==areaApp || ((t.dataset.tab==='config'||t.dataset.tab==='preparar')&&!can)));
   $('#btnAdd').classList.toggle('hidden', !can || areaApp!=='escala');
   $$('#areaSeg .avopt').forEach(b=>b.classList.toggle('on',b.dataset.area===areaApp));
   $('.sub').textContent = areaApp==='igrejas' ? 'Igrejas, missões da semana e vigília' : 'Escala da equipe de mídia';
@@ -530,10 +582,11 @@ function switchTab(name){
   const ig=ABAS_IGREJA.includes(name);
   if(ig){ subIgreja=name; LS.set('escala_subigreja',name); } else ultimaEscala=name;
   $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
-  ['pessoas','dias','igrejas','gerar','config'].forEach(v=>$('#view-'+v).classList.toggle('hidden',v!==(ig?'igrejas':name)));
+  ['pessoas','dias','preparar','igrejas','gerar','config'].forEach(v=>$('#view-'+v).classList.toggle('hidden',v!==(ig?'igrejas':name)));
   if(name==='dias') renderDayView();
   if(ig) renderIgrejas();
   if(name==='gerar'){ updatePrompts(); renderEscala(); }
+  if(name==='preparar'){ $('#prepMonth').value=$('#genMonth').value; renderPreparar(); }
   if(name==='config') renderConfig();
 }
 
@@ -618,11 +671,13 @@ function gerarPrompt(){
     const ar=areasText(p); const obs=p.obs?'  (obs: '+String(p.obs).replace(/\n/g,' / ')+')':'';
     return '- '+p.nome+'  |  pode ajudar em: '+dias+'  |  áreas: '+(ar.length?ar.join(', '):'—')+obs;
   }).join('\n') : '(nenhuma pessoa disponível — cadastre pessoas e marque os dias)';
+  const porPI={}; if(mv) Object.keys(impedimentos).filter(d=>d.startsWith(mv+'-')).sort().forEach(d=>impedimentos[d].forEach(id=>(porPI[id]=porPI[id]||[]).push(ddmm(d))));
+  const impL=Object.keys(porPI).map(id=>'- '+nomeDe(id)+' NÃO pode em: '+porPI[id].join(', '));
   const turnosTxt = turnos.length ? turnos.map(t=>'- '+labelOf(t)+' — toda '+DOW[t.dow]).join('\n') : '(nenhum dia configurado)';
   const modelo = turnos.map(t=>{
     const hora = (t.dow===0) ? (t.hora?t.hora+' - ':'') : '';
     return '⚠ '+labelOf(t)+':\n'+t.mark+' {DD/MM}: '+hora+'{nome}\n(uma linha para CADA data desse dia dentro do mês)';
-  }).join('\n');
+  }).join('\n\n');
   const regras=[
     '1. Escale cada pessoa SOMENTE nos dias em que ela está disponível (lista acima). Nunca escale fora da disponibilidade.',
     '2. Uma pessoa por data.',
@@ -638,13 +693,14 @@ function gerarPrompt(){
     'MÊS DE REFERÊNCIA: '+mesNome,'',
     'DIAS E HORÁRIOS:',turnosTxt,'',
     'EQUIPE DISPONÍVEL:',rosterTxt,'',
+    ...(impL.length?['IMPEDIMENTOS (nunca escale a pessoa nesses dias):',...impL,'']:[]),
     'REGRAS:',regras,'',
     'FORMATO DE SAÍDA — siga EXATAMENTE este modelo, trocando só nomes e datas (mantenha os emojis):','',
     'Escala Mês '+primeiro,modelo,'',rodape()
   ].join('\n');
 }
 /* ====== MOTOR DA ESCALA (regras fixas, sem IA) ======
-   1) só quem está disponível naquele dia; 2) uma pessoa por data;
+   1) só quem está disponível naquele dia; 2) uma pessoa por data (quem tem impedimento no dia, marcado em Preparar mês, não entra);
    3) ninguém repete o mesmo dia em semanas seguidas, nem na virada do mês;
    4) divisão justa (todo mundo com quantidades parecidas);
    5) se for impossível cumprir, preenche mesmo assim e avisa na tela.
@@ -656,7 +712,8 @@ function slotsDoMes(ym,lista){
   const s=[]; lista.forEach((t,ti)=>datasDoMes(ym,t.dow).forEach(d=>s.push({data:d, turno:t.id, pessoa:null, _o:ti})));
   s.sort((a,b)=> a.data<b.data?-1 : a.data>b.data?1 : a._o-b._o); s.forEach(x=>delete x._o); return s;
 }
-function candidatosDe(slot,lista){ return lista.filter(p=>!p.aprendizado && p.disp && p.disp[slot.turno]).map(p=>p.id); }
+const impedido=(data,id)=>!!(data && (impedimentos[data]||[]).includes(id)); // marcado em Preparar mês
+function candidatosDe(slot,lista){ return lista.filter(p=>!p.aprendizado && p.disp && p.disp[slot.turno] && !impedido(slot.data,p.id)).map(p=>p.id); }
 function diaNum(s){ const [y,m,d]=s.split('-').map(Number); return Math.round(Date.UTC(y,m-1,d)/864e5); }
 
 function pontuarEscala(sl,cands,anterior,dias){
@@ -712,7 +769,7 @@ function analisarEscala(sl,anterior,lista){
     if(!x.pessoa){ ult[x.turno]=null; return cands.length?{n:'bad',m:'Ninguém escalado'}:{n:'bad',m:'Ninguém disponível neste dia'}; }
     cnt[x.pessoa]=(cnt[x.pessoa]||0)+1;
     let f=null;
-    if(!cands.includes(x.pessoa)) f={n:'bad',m:'Não está disponível neste dia'};
+    if(!cands.includes(x.pessoa)) f={n:'bad',m:impedido(x.data,x.pessoa)?'Tem impedimento neste dia':'Não está disponível neste dia'};
     else if(naData[x.data+'|'+x.pessoa]) f={n:'bad',m:'Já está escalado(a) nesta data'};
     else if(ult[x.turno]===x.pessoa){
       const ocupados=new Set(sl.filter(y=>y!==x && y.data===x.data && y.pessoa).map(y=>y.pessoa));
@@ -735,16 +792,121 @@ function anteriorInfo(ym){
   }
   return {fonte:'manual', mapa:(rascunho&&rascunho.ym===ym&&rascunho.anterior)||{}};
 }
+const normTxt = s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/️/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+function acharPessoaPorNome(nome){ const n=normTxt(nome); if(!n) return null;
+  const ex=pessoas.filter(x=>normTxt(x.nome)===n); if(ex.length) return ex[0].id;
+  const pa=pessoas.filter(x=>{ const k=normTxt(x.nome); return k.startsWith(n)||n.startsWith(k); }); return pa.length===1?pa[0].id:null; }
+function lerEscalaColada(txt,ymPadrao){
+  const ano=ymPadrao.split('-')[0]; let cur=null, mes=null; const slots=[], naoAchei=[], semDia=[];
+  String(txt||'').split(/\r?\n/).forEach(l=>{ const s=l.trim(); if(!s) return;
+    if(s.startsWith('⚠')){ const hd=normTxt(s.replace(/^⚠\s*/,'').replace(/:\s*$/,''));
+      cur=turnos.find(t=>normTxt(labelOf(t))===hd)||turnos.find(t=>hd.startsWith(normTxt(t.nome)))||null; return; }
+    const m=s.match(/(\d{1,2})\/(\d{1,2})\s*:\s*(.*)$/); if(!m) return;
+    const limpo=s.replace(/️/g,''), pm=turnos.filter(t=>t.mark && limpo.startsWith(t.mark.replace(/️/g,'')));
+    const t=pm.length===1?pm[0]:cur; if(!t){ semDia.push(s); return; }
+    const nome=m[3].replace(/^\d{1,2}h\d{0,2}\s*[-–]\s*/,'').replace(/\(.*?\)/g,'').trim();
+    const mm=String(+m[2]).padStart(2,'0'), dd=String(+m[1]).padStart(2,'0'); if(!mes) mes=mm;
+    const id=acharPessoaPorNome(nome); if(!id && nome && !naoAchei.includes(nome)) naoAchei.push(nome);
+    slots.push({data:ano+'-'+mm+'-'+dd, turno:t.id, pessoa:id||null}); });
+  const ordem={}; turnos.forEach((t,i)=>ordem[t.id]=i);
+  slots.sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:ordem[a.turno]-ordem[b.turno]);
+  return {ym:mes?ano+'-'+mes:ymPadrao, slots, naoAchei, semDia};
+}
 function textoEscala(ym,sl){
   const mes=nomeMes(ym).split(' ')[0]; const Mes=mes.charAt(0).toUpperCase()+mes.slice(1);
   const blocos=turnos.map(t=>{ const linhas=sl.filter(s=>s.turno===t.id).map(s=>{ const [,mm,dd]=s.data.split('-'); const hora=(t.dow===0&&t.hora)?t.hora+' - ':''; return t.mark+' '+dd+'/'+mm+': '+hora+nomeDe(s.pessoa); });
     return linhas.length ? '⚠ '+labelOf(t)+':\n'+linhas.join('\n') : ''; }).filter(Boolean);
-  return 'Escala Mês '+Mes+'\n'+blocos.join('\n')+'\n\n'+rodape();
+  return 'Escala Mês '+Mes+'\n'+blocos.join('\n\n')+'\n\n'+rodape();
+}
+/* ---------- Preparar mês: escala do mês anterior e impedimentos ---------- */
+function garantirRascunho(ym){ if(!rascunho || rascunho.ym!==ym){ const sv=escalas[ym];
+  rascunho = sv ? {ym, slots:sv.slots.map(s=>Object.assign({},s)), anterior:Object.assign({},sv.anterior||{}), salvo:true, em:sv.atualizado_em} : {ym, slots:null, anterior:{}, salvo:false}; } return rascunho; }
+function statusAnterior(ym){ const ant=anteriorInfo(ym); if(ant.fonte==='historico') return 'ok'; return turnos.length && turnos.every(t=>ant.mapa[t.id]) ? 'manual' : 'pend'; }
+const PILL_ANT={ok:'<span class="stpill ok">✓ Tudo certo</span>', manual:'<span class="stpill ok">✓ Marcado à mão</span>', pend:'<span class="stpill pend">● Pendente</span>'};
+function diasDeReuniao(ym){ const m={}; turnos.forEach(t=>datasDoMes(ym,t.dow).forEach(d=>(m[d]=m[d]||[]).push(t))); return m; }
+function contarImpedimentos(ym){ let n=0; for(const d in impedimentos) if(d.startsWith(ym+'-')) n+=impedimentos[d].length; return n; }
+function toggleImp(d,id){ const l=impedimentos[d]||(impedimentos[d]=[]); const i=l.indexOf(id); if(i>=0) l.splice(i,1); else l.push(id); if(!l.length) delete impedimentos[d]; }
+const MAI = s=>s.charAt(0).toUpperCase()+s.slice(1);
+function renderPreparar(){
+  const box=$('#prepBox'), ym=$('#prepMonth').value; if(!box) return; if(!ym){ box.innerHTML=''; return; }
+  garantirRascunho(ym);
+  const mesAnt=nomeMes(mesAnterior(ym)), ant=anteriorInfo(ym), st=statusAnterior(ym);
+  let h='<div class="cfg-card"><div class="prep-head"><h4>1. Escala do mês anterior ('+esc(mesAnt)+')</h4>'+PILL_ANT[st]+'</div>';
+  if(st==='ok') h+='<p class="hint" style="margin:6px 0 0">A escala de '+esc(mesAnt)+' está no app. Quem fez o último de cada dia não entra na primeira data do mesmo dia:</p><div class="esc-ant">'+
+    turnos.map(t=>'<div class="trow2"><span>'+esc(labelOf(t))+'</span>'+esc(ant.mapa[t.id]?nomeDe(ant.mapa[t.id]):'—')+'</div>').join('')+'</div>'+
+    '<button class="btn sm" id="btnColar" style="margin-top:12px">📋 Colar de novo (trocar)</button>';
+  else h+='<p class="hint" style="margin:6px 0 0">'+esc(MAI(mesAnt))+' ainda não está no app. Cole a escala que foi mandada no grupo, e o app passa a saber quem fez o último de cada dia.</p>'+
+    '<button class="btn primary" id="btnColar" style="margin-top:12px">📋 Colar a escala de '+esc(mesAnt)+'</button>'+
+    '<details class="esc-ant" style="margin:14px 0 0"'+(Object.values(rascunho.anterior||{}).some(Boolean)?' open':'')+'><summary>Não tenho o texto: marcar só quem fez o último de cada dia</summary>'+
+    turnos.map(t=>{ const cs=candidatosDe({turno:t.id},pessoas); return '<div class="trow2"><span>'+esc(labelOf(t))+'</span><select class="esc-sel esc-antsel" data-turno="'+t.id+'"><option value="">— não lembro —</option>'+cs.map(id=>'<option value="'+id+'"'+(ant.mapa[t.id]===id?' selected':'')+'>'+esc(nomeDe(id))+'</option>').join('')+'</select></div>'; }).join('')+'</details>';
+  h+='</div>';
+  const reun=diasDeReuniao(ym), [y,m]=ym.split('-').map(Number), dow1=new Date(y,m-1,1).getDay(), nDias=new Date(y,m,0).getDate();
+  const ativos=pessoas.filter(p=>!p.aprendizado && turnos.some(t=>p.disp&&p.disp[t.id]));
+  if(prepPessoa && !ativos.some(p=>p.id===prepPessoa)) prepPessoa='';
+  const nImp=contarImpedimentos(ym);
+  h+='<div class="cfg-card"><div class="prep-head"><h4>2. Impedimentos de '+esc(nomeMes(ym))+'</h4><span class="stpill">'+(nImp?nImp+' marcado'+(nImp>1?'s':''):'nenhum')+'</span></div>'+
+    '<p class="hint" style="margin:6px 0 10px">Quem não pode em algum dia. O gerador não escala a pessoa nesse dia. Clique no dia e marque quem não pode, ou escolha a pessoa abaixo e vá clicando nos dias dela.</p>'+
+    '<label class="field" style="max-width:300px">Marcar direto para<select id="prepPessoa"><option value="">— escolher no dia —</option>'+ativos.map(p=>'<option value="'+p.id+'"'+(p.id===prepPessoa?' selected':'')+'>'+esc(p.nome)+'</option>').join('')+'</select></label>'+
+    (prepPessoa?'<p class="cal-dica">Clique nos dias em que <strong>'+esc(nomeDe(prepPessoa))+'</strong> não pode. Clique de novo para tirar.</p>':'');
+  let cel=''; for(let i=0;i<dow1;i++) cel+='<div class="cal-d vazio"></div>';
+  for(let d=1; d<=nDias; d++){ const ds=ym+'-'+String(d).padStart(2,'0'), ts=reun[ds]||[], imp=impedimentos[ds]||[];
+    if(!ts.length){ cel+='<div class="cal-d off"><span class="cal-n">'+d+'</span></div>'; continue; }
+    cel+='<button type="button" class="cal-d on'+(imp.length?' tem':'')+(prepPessoa&&imp.includes(prepPessoa)?' sel':'')+'" data-d="'+ds+'" title="'+esc(ts.map(labelOf).join(' · '))+'"><span class="cal-n">'+d+' <span class="cal-t">'+ts.map(t=>esc(t.mark)).join('')+'</span></span>'+
+      imp.map(id=>'<span class="cal-x">'+esc(nomeDe(id))+'</span>').join('')+'</button>'; }
+  h+='<div class="cal">'+SHORT.map(s=>'<div class="cal-w">'+s+'</div>').join('')+cel+'</div>'+
+    '<div class="cal-leg">'+turnos.map(t=>'<span>'+esc(t.mark)+' '+esc(labelOf(t))+'</span>').join('')+'</div>';
+  const porP={}; Object.keys(impedimentos).filter(d=>d.startsWith(ym+'-')).sort().forEach(d=>impedimentos[d].forEach(id=>(porP[id]=porP[id]||[]).push(d)));
+  const ids=Object.keys(porP);
+  if(ids.length) h+='<div class="prep-lista">'+ids.map(id=>'<div class="trow2"><strong>'+esc(nomeDe(id))+'</strong> não pode: '+porP[id].map(d=>SHORT[dowDe(d)].toLowerCase()+' '+ddmm(d)).join(', ')+'<button class="btn ghost sm" data-limpa="'+id+'">Limpar</button></div>').join('')+'</div>';
+  h+='</div><div class="esc-actions"><button class="btn primary" id="btnIrEscala">Ir para a Escala do mês →</button></div>';
+  box.innerHTML=h; bindPreparar(ym);
+}
+function bindPreparar(ym){
+  const bc=$('#btnColar'); if(bc) bc.onclick=()=>abrirColar(ym);
+  $$('#prepBox .esc-antsel').forEach(el=>el.onchange=()=>{ rascunho.anterior[el.dataset.turno]=el.value||null; if(rascunho.slots) rascunho.salvo=false; renderPreparar(); });
+  const sp=$('#prepPessoa'); if(sp) sp.onchange=()=>{ prepPessoa=sp.value; renderPreparar(); };
+  $$('#prepBox .cal-d.on').forEach(b=>b.onclick=async()=>{ const d=b.dataset.d;
+    if(prepPessoa){ toggleImp(d,prepPessoa); renderPreparar(); await persist(); } else abrirDia(d); });
+  $$('#prepBox [data-limpa]').forEach(b=>b.onclick=async()=>{ const id=b.dataset.limpa; if(!confirm('Tirar todos os impedimentos de '+nomeDe(id)+' em '+nomeMes(ym)+'?')) return;
+    Object.keys(impedimentos).filter(d=>d.startsWith(ym+'-')).forEach(d=>{ impedimentos[d]=impedimentos[d].filter(x=>x!==id); if(!impedimentos[d].length) delete impedimentos[d]; });
+    renderPreparar(); await persist(); });
+  $('#btnIrEscala').onclick=()=>switchTab('gerar');
+}
+function abrirDia(d){
+  const ts=diasDeReuniao(d.slice(0,7))[d]||[], ps=pessoas.filter(p=>!p.aprendizado && ts.some(t=>p.disp&&p.disp[t.id]));
+  $('#diaTitulo').textContent='Quem não pode em '+DOW[dowDe(d)].toLowerCase()+', '+ddmm(d)+'?';
+  $('#diaHint').textContent=ts.map(labelOf).join(' · ')+'. Marque quem não pode nesse dia; só aparece quem costuma servir nele.';
+  const pint=()=>{ const imp=impedimentos[d]||[];
+    $('#diaPick').innerHTML=ps.length?ps.map(p=>'<div class="pick'+(imp.includes(p.id)?' on':'')+'" data-p="'+p.id+'">'+CBOX+'<span>'+esc(p.nome)+'</span></div>').join(''):'<p class="hint">Ninguém costuma servir nesse dia.</p>';
+    $$('#diaPick .pick').forEach(el=>el.onclick=async()=>{ toggleImp(d,el.dataset.p); pint(); await persist(); }); };
+  pint();
+  const fechar=()=>{ $('#diaOverlay').classList.remove('show'); renderPreparar(); };
+  $('#diaClose').onclick=$('#diaOk').onclick=fechar; $('#diaOverlay').onclick=e=>{ if(e.target.id==='diaOverlay') fechar(); };
+  $('#diaOverlay').classList.add('show');
+}
+function abrirColar(ym){
+  const pAnt=mesAnterior(ym), mesAnt=nomeMes(pAnt);
+  $('#colaTitulo').textContent='Colar a escala de '+mesAnt;
+  $('#colaHint').innerHTML='Você está colando a escala de <strong>'+esc(mesAnt)+'</strong>, o mês antes de '+esc(nomeMes(ym))+'. Cole o texto inteiro, do jeito que foi mandado no grupo.';
+  $('#colaAnt').value='';
+  const fechar=()=>$('#colaOverlay').classList.remove('show');
+  $('#colaClose').onclick=$('#colaCancel').onclick=fechar; $('#colaOverlay').onclick=e=>{ if(e.target.id==='colaOverlay') fechar(); };
+  $('#colaLer').onclick=async()=>{
+    const txt=$('#colaAnt').value; if(!txt.trim()){ toast('Cole o texto da escala primeiro'); $('#colaAnt').focus(); return; }
+    const res=lerEscalaColada(txt,pAnt); if(!res.slots.length){ toast('Não achei nenhuma data nesse texto'); return; }
+    let msg='Achei '+res.slots.length+' datas de '+nomeMes(res.ym)+'.';
+    if(res.naoAchei.length) msg+='\n\nNomes que não estão no cadastro (essas datas ficam em branco): '+res.naoAchei.join(', ');
+    if(res.semDia.length) msg+='\n\nLinhas que não consegui ligar a um dia: '+res.semDia.length;
+    if(res.ym!==pAnt) msg+='\n\nAtenção: o texto é de '+nomeMes(res.ym)+', não de '+mesAnt+'.';
+    if(escalas[res.ym]) msg+='\n\n'+MAI(nomeMes(res.ym))+' já tem escala no app. Ela será trocada por esta.';
+    if(!confirm(msg+'\n\nGuardar como a escala de '+nomeMes(res.ym)+'?')) return;
+    escalas[res.ym]={slots:res.slots, anterior:{}, atualizado_em:new Date().toISOString()};
+    fechar(); renderPreparar(); await persist(); toast('Escala de '+nomeMes(res.ym)+' guardada'); };
+  $('#colaOverlay').classList.add('show'); setTimeout(()=>$('#colaAnt').focus(),50);
 }
 function renderEscala(){
   const box=$('#escalaBox'); if(!box) return; const ym=$('#genMonth').value; if(!ym){ box.innerHTML=''; return; }
-  if(!rascunho || rascunho.ym!==ym){ const sv=escalas[ym];
-    rascunho = sv ? {ym, slots:sv.slots.map(s=>Object.assign({},s)), anterior:Object.assign({},sv.anterior||{}), salvo:true, em:sv.atualizado_em} : {ym, slots:null, anterior:{}, salvo:false}; }
+  garantirRascunho(ym);
   const can=canEdit(), ant=anteriorInfo(ym), r=rascunho, mesAnt=nomeMes(mesAnterior(ym));
   let html='<div class="esc-actions">';
   if(can) html+='<button class="btn primary" id="btnGerarEsc">'+(r.slots?'Gerar outra opção':'Gerar escala')+'</button>';
@@ -752,13 +914,8 @@ function renderEscala(){
   if(r.slots) html+='<button class="btn" id="btnCopiarEsc">Copiar texto</button>';
   if(r.slots && can) html+= r.salvo ? '<span class="esc-status saved">✓ salva'+(r.em?' em '+new Date(r.em).toLocaleDateString('pt-BR'):'')+'</span>' : '<span class="esc-status unsaved">● não salva ainda</span>';
   html+='</div>';
-  if(can){
-    html+='<details class="cfg-card esc-ant"'+(ant.fonte==='manual'&&!r.slots?' open':'')+'><summary>Quem fez o último de cada dia em '+esc(mesAnt)+'</summary>';
-    if(ant.fonte==='historico') html+='<p style="margin:8px 0 0">Pego da escala salva de '+esc(mesAnt)+'. Essas pessoas não entram na primeira data do mesmo dia.</p>'+turnos.map(t=>'<div class="trow2"><span>'+esc(labelOf(t))+'</span>'+esc(ant.mapa[t.id]?nomeDe(ant.mapa[t.id]):'—')+'</div>').join('');
-    else html+='<p style="margin:8px 0 0">'+esc(mesAnt)+' não tem escala salva no app. Se lembrar, marque quem fez o último de cada dia (essa pessoa não entra na primeira data do mesmo dia). Depois clique em gerar.</p>'+
-      turnos.map(t=>{ const cs=candidatosDe({turno:t.id},pessoas); return '<div class="trow2"><span>'+esc(labelOf(t))+'</span><select class="esc-sel esc-antsel" data-turno="'+t.id+'"><option value="">— não lembro —</option>'+cs.map(id=>'<option value="'+id+'"'+(ant.mapa[t.id]===id?' selected':'')+'>'+esc(nomeDe(id))+'</option>').join('')+'</select></div>'; }).join('');
-    html+='</details>';
-  }
+  if(can){ const st=statusAnterior(ym), nImp=contarImpedimentos(ym);
+    html+='<div class="cfg-card prep-resumo"><div><strong>Mês anterior ('+esc(mesAnt)+'):</strong> '+PILL_ANT[st]+'</div><div><strong>Impedimentos:</strong> '+(nImp?nImp+' marcado'+(nImp>1?'s':''):'nenhum')+'</div><button class="btn sm" id="btnIrPrep">🗓️ Preparar mês</button></div>'; }
   if(!r.slots){ box.innerHTML=html+'<div class="esc-grid">'+emptyState('Escala de '+esc(nomeMes(ym))+' ainda não feita', can?'Clique em “Gerar escala”.':'Quando a escala for salva, ela aparece aqui.')+'</div>'; bindEscala(); return; }
   const an=analisarEscala(r.slots,ant.mapa,pessoas);
   html+='<div class="esc-grid">'+turnos.map(t=>{
@@ -785,7 +942,7 @@ function bindEscala(){
     await persist(); r.salvo=true; r.em=agora; renderEscala(); toast('Escala de '+nomeMes(ym)+' salva'); };
   const cp=$('#btnCopiarEsc'); if(cp) cp.onclick=()=>copyText(textoEscala(ym,r.slots),'Escala copiada');
   $$('#escalaBox .esc-slot').forEach(el=>el.onchange=()=>{ r.slots[+el.dataset.i].pessoa=el.value||null; r.salvo=false; renderEscala(); });
-  $$('#escalaBox .esc-antsel').forEach(el=>el.onchange=()=>{ r.anterior[el.dataset.turno]=el.value||null; if(r.slots) r.salvo=false; renderEscala(); });
+  const ip=$('#btnIrPrep'); if(ip) ip.onclick=()=>switchTab('preparar');
 }
 /* ====== MOTOR DAS MISSÕES DA SEMANA (igrejas) ======
    A semana vai de domingo a sexta. Cada dia recebe uma igreja independente ou uma dupla de pequenas.
@@ -1342,8 +1499,8 @@ async function onConfigChange(e){ if(e.target.closest('.trow')){ readTurnosFromD
 window.addTurno=async ()=>{ readTurnosFromDom(); turnos.push({id:tuid(),nome:'',dow:0,hora:'19h',mark:'⬛'}); await persist(); renderConfig(); };
 window.removeTurno=async (id)=>{ readTurnosFromDom(); turnos=turnos.filter(t=>t.id!==id); await persist(); renderConfig(); updatePrompts(); toast('Dia removido'); };
 
-window.exportData=()=>{ const blob=new Blob([JSON.stringify({app:'escala-obra',v:8,pessoas,turnos,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='escala-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('Backup baixado'); };
-function importData(e){ const file=e.target.files[0]; if(!file) return; const rd=new FileReader(); rd.onload=async()=>{ try{ const obj=JSON.parse(rd.result); const arr=Array.isArray(obj)?obj:obj.pessoas; if(!Array.isArray(arr)) throw 0; pessoas=arr.map(normalizePerson); if(obj.turnos) turnos=normalizeTurnos(obj.turnos); if(obj.escalas&&typeof obj.escalas==='object') escalas=obj.escalas; if(Array.isArray(obj.igrejas)) igrejas=obj.igrejas.map(normalizeIgreja); if(obj.producao) producao=normalizeProducao(obj.producao); if(obj.escalasProd&&typeof obj.escalasProd==='object') escalasProd=obj.escalasProd; if(obj.escalasSemana&&typeof obj.escalasSemana==='object') escalasSemana=obj.escalasSemana; if(obj.vigilia) vigilia=normalizeVigilia(obj.vigilia); rascunho=null; rascSem=null; vigRasc=null; await persist(); renderAll(); updatePrompts(); if(!$('#view-config').classList.contains('hidden')) renderConfig(); if(!$('#view-igrejas').classList.contains('hidden')) renderIgrejas(); toast('Backup restaurado'); }catch(err){ toast('Arquivo inválido'); } e.target.value=''; }; rd.readAsText(file); }
+window.exportData=()=>{ const blob=new Blob([JSON.stringify({app:'escala-obra',v:9,pessoas,turnos,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia,impedimentos},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='escala-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('Backup baixado'); };
+function importData(e){ const file=e.target.files[0]; if(!file) return; const rd=new FileReader(); rd.onload=async()=>{ try{ const obj=JSON.parse(rd.result); const arr=Array.isArray(obj)?obj:obj.pessoas; if(!Array.isArray(arr)) throw 0; pessoas=arr.map(normalizePerson); if(obj.turnos) turnos=normalizeTurnos(obj.turnos); if(obj.escalas&&typeof obj.escalas==='object') escalas=obj.escalas; if(Array.isArray(obj.igrejas)) igrejas=obj.igrejas.map(normalizeIgreja); if(obj.producao) producao=normalizeProducao(obj.producao); if(obj.escalasProd&&typeof obj.escalasProd==='object') escalasProd=obj.escalasProd; if(obj.escalasSemana&&typeof obj.escalasSemana==='object') escalasSemana=obj.escalasSemana; if(obj.vigilia) vigilia=normalizeVigilia(obj.vigilia); if(obj.impedimentos&&typeof obj.impedimentos==='object') impedimentos=obj.impedimentos; rascunho=null; rascSem=null; vigRasc=null; await persist(); renderAll(); updatePrompts(); if(!$('#view-config').classList.contains('hidden')) renderConfig(); if(!$('#view-igrejas').classList.contains('hidden')) renderIgrejas(); toast('Backup restaurado'); }catch(err){ toast('Arquivo inválido'); } e.target.value=''; }; rd.readAsText(file); }
 
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function emptyState(t,s){ return '<div class="empty" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="9" r="2.5"/><path d="M17 14c3 .3 5 2.4 5 6"/></svg><h3>'+t+'</h3><div>'+s+'</div></div>'; }
