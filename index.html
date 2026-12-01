@@ -385,8 +385,6 @@
     .appbar .areaseg{order:3; width:100%; display:flex} .appbar .areaseg .avopt{flex:1}
     #saveTxt{display:none} .appbar .savepill .d{width:9px; height:9px}
     .appbar .viewbadge{font-size:0; padding:7px; gap:0; border-radius:50%} .appbar .viewbadge svg{width:15px; height:15px}
-    .appbar #btnAdd{position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:40; border-radius:999px; padding:14px 20px; background:var(--btn); border-color:var(--btn); color:#fff; box-shadow:0 10px 26px rgba(20,29,49,.38)}
-    body:not([data-tab="pessoas"]) .appbar #btnAdd{display:none} /* no celular o botão flutuante só aparece na aba Pessoas */
     .tabs{padding:8px 14px}
     .tab{padding:9px 14px; font-size:.87rem}
     .wrap{padding:18px 14px 110px}
@@ -394,7 +392,7 @@
     .search{min-width:100%}
     .toolbar .filters{flex-wrap:nowrap; overflow-x:auto; width:100%; scrollbar-width:none; padding-bottom:2px} .toolbar .filters::-webkit-scrollbar{display:none} .chip-toggle{flex:none}
     .docs-acoes{width:100%; margin-left:0; gap:8px} .docs-acoes .btn{flex:1; white-space:nowrap; padding-left:8px; padding-right:8px; font-size:.86rem}
-    .grid{grid-template-columns:1fr; gap:12px}
+    .grid{grid-template-columns:minmax(0,1fr); gap:12px}
     .slot,.gen-config,.cfg-card,.esc-turno{padding:16px}
     .overlay{padding:0; align-items:flex-end}
     .modal{max-width:none!important; border-radius:22px 22px 0 0; max-height:92vh; max-height:92dvh; animation:sheet .22s ease}
@@ -405,6 +403,109 @@
     .esc-ant .trow2{justify-content:space-between} .esc-ant .trow2 span{flex:1 1 140px}
     .dv-frame{height:55vh}
   }
+
+
+  /* ===== v3 (dez/2026): topo parado, botão de cada tela na linha das abas, cartões clicáveis, fotos e janelas ===== */
+  /* topo: três colunas, a chave Escala/Igrejas fica sempre no meio e não anda */
+  .appbar-in{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:14px 20px}
+  .brand{min-width:0} .brand > div{min-width:0}
+  .appbar h1,.appbar .sub{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .top-actions{justify-self:end; margin-left:0; flex-wrap:nowrap; gap:6px}
+  .appbar .savepill{min-width:116px; justify-content:flex-end; white-space:nowrap; margin-right:4px}
+  #authBtn svg{width:16px; height:16px}
+
+  /* linha das abas: abas à esquerda, botão da tela à direita */
+  .tabbar-in{max-width:1240px; margin:0 auto; padding:10px 22px; display:flex; align-items:center; gap:14px; min-height:62px}
+  .tabbar-in .tabs{flex:1; min-width:0; max-width:none; margin:0; padding:0}
+  .tab-acoes{flex:none; display:flex; gap:8px; align-items:center}
+  .tab-acoes.vazio,.fab-acoes{display:none}
+  .stbtn .d{width:9px; height:9px; border-radius:50%; background:var(--amber); flex:none}
+  .stbtn .stchip{font-size:.72rem; font-weight:800; padding:2px 8px; border-radius:20px; background:var(--amber-soft); color:var(--amber)}
+  .stbtn.ok{border-color:rgba(22,163,74,.45)}
+  .stbtn.ok .d{background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+  .stbtn.ok .stchip{background:rgba(22,163,74,.14); color:#15803d}
+  :root[data-theme="dark"] .stbtn.ok .stchip{color:#4ade80}
+  .resumo-linha{display:flex; gap:8px 22px; flex-wrap:wrap; align-items:center; font-size:.88rem; color:var(--muted); margin:0 0 16px}
+  .resumo-linha strong{color:var(--ink)}
+
+  /* cartões: clicar abre a janela; o lápis fica no canto de cima */
+  .clic{cursor:pointer}
+  .tinfo{min-width:0; flex:1}
+  .tinfo .pname{overflow:hidden; text-overflow:ellipsis}
+  .lapis{margin-left:auto; flex:none; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:var(--muted); transition:.15s}
+  .lapis svg{width:15px; height:15px}
+  .clic:hover .lapis,.clic:focus-visible .lapis{background:var(--ghost-hover); color:var(--ink)}
+  .num{flex:none; min-width:30px; height:30px; padding:0 9px; border-radius:10px; display:grid; place-items:center; font-weight:800; font-size:.92rem; background:var(--plum-soft); color:var(--plum)}
+  .num + .lapis{margin-left:0}
+  .tcard .head,.acard .head,.igc .head{align-items:center}
+  .av.foto{background:var(--bg); overflow:hidden} .av.foto img{width:100%; height:100%; object-fit:cover; display:block}
+  .av.xs{width:24px; height:24px; font-size:.58rem}
+  .av.ig{width:50px; height:50px; border-radius:14px; font-size:1rem}
+  .dico.area{background:var(--plum-soft); color:var(--plum)}
+
+  /* Dias */
+  .tcard{box-shadow:inset 0 4px 0 var(--c),var(--shadow)} .tcard:hover{box-shadow:inset 0 4px 0 var(--c),var(--shadow-lg)}
+  .tmarca{width:46px; height:46px; border-radius:13px; flex:none; display:grid; place-items:center; font-size:1.2rem; background:color-mix(in srgb,var(--c) 14%,var(--card))}
+  .thora2{display:inline-block; vertical-align:middle; margin-left:2px; font-size:.76rem; font-weight:800; letter-spacing:0; padding:2px 8px; border-radius:8px; background:var(--plum-soft); color:var(--plum); white-space:nowrap}
+  .pcard .who{display:flex; flex-direction:column; gap:4px; max-height:236px; overflow-y:auto; margin:0 -4px; padding:0 4px}
+  .pcard{min-width:0}
+  .pcard .who-row{padding:5px 8px; font-size:.86rem; gap:8px; min-width:0}
+  .wnome{font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 1 auto; min-width:40%}
+  .pcard .who-row .aro{min-width:0; flex:1 50 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right}
+  .wn{flex:none; min-width:20px; height:20px; padding:0 6px; border-radius:7px; display:grid; place-items:center; font-size:.7rem; font-weight:800; background:var(--card); color:var(--plum); border:1px solid var(--line)}
+  .who-vazio{font-size:.86rem; color:var(--muted); padding:4px 2px}
+
+  /* nomes em pílula (Áreas e Igrejas) */
+  .pchips{display:flex; flex-wrap:wrap; gap:6px}
+  .pchip{display:inline-flex; align-items:center; gap:6px; font-size:.8rem; font-weight:650; padding:4px 10px; border-radius:20px; background:var(--bg); color:var(--ink); max-width:100%}
+  .pchip .av{margin:-1px 0 -1px -6px}
+  .pchip small{font-weight:600; color:var(--muted); font-size:.72rem}
+  .pchip.cpm{background:var(--amber-soft); color:var(--amber)}
+
+  /* janelas */
+  .mfoot .esq{margin-right:auto}
+  .modal .cfg-card{margin:0; box-shadow:none}
+  .mcard.clic:hover{border-color:var(--line-hover)}
+  .fotorow{display:flex; align-items:center; gap:14px}
+  .fotoprev{width:64px; height:64px; border-radius:50%; flex:none; display:grid; place-items:center; background:var(--bg); border:1px dashed var(--line-hover); color:var(--muted); overflow:hidden}
+  .fotoprev.quad{border-radius:16px}
+  .fotoprev.tem{border-style:solid}
+  .fotoprev svg{width:24px; height:24px}
+  .fotoprev img{width:100%; height:100%; object-fit:cover; display:block}
+  .fotobtns{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .fotobtns label.btn{cursor:pointer}
+  .avseg{flex-wrap:wrap}
+  .marcas{display:flex; gap:8px; flex-wrap:wrap}
+  .marca{width:44px; height:44px; border-radius:12px; border:2px solid var(--line); background:var(--card); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; transition:.15s}
+  .marca:hover{border-color:var(--line-hover)}
+  .marca.on{border-color:var(--c); background:color-mix(in srgb,var(--c) 14%,var(--card)); box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .oprow{display:flex; gap:8px; margin-bottom:8px}
+  .oprow input{flex:1; min-width:0; font-family:inherit; font-size:.92rem; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink)}
+  .sem-dias{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-top:14px}
+  #semCfgBox{display:flex; flex-direction:column; gap:16px}
+  #semCfgBox textarea{resize:none; overflow:hidden; min-height:0; line-height:1.45}
+  #prepBox{display:flex; flex-direction:column; gap:16px}
+  .cfg-btns{display:flex; gap:8px; flex-wrap:wrap}
+  .cfg-btns .btn svg{width:16px; height:16px}
+
+  @media (max-width:760px){
+    .appbar-in{grid-template-columns:minmax(0,1fr) auto}
+    .appbar .areaseg{grid-column:1/-1}
+    .appbar .savepill{min-width:0; margin-right:2px}
+    #authBtn{padding:6px 8px}
+    .tabbar-in{padding:8px 14px; min-height:0}
+    .tab-acoes{display:none}
+    /* no celular o botão da tela fica flutuando embaixo, à direita */
+    .fab-acoes{display:flex; position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:40}
+    .fab-acoes.vazio{display:none}
+    .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+    .fab-acoes .btn{border-radius:999px; padding:14px 20px; box-shadow:0 10px 26px rgba(20,29,49,.38)}
+    .duo{grid-template-columns:1fr}
+    .sem-dias{grid-template-columns:1fr}
+    .modal .mfoot .btn.esq{flex:0 0 auto}
+  }
+  .travado .fab-acoes{display:none!important}
 
   /* ===== Trava: sem o login do dono, a única coisa na tela é o botão de entrar ===== */
   .travado .appbar, .travado .tabbar, .travado .wrap, .travado .overlay{display:none!important}
@@ -442,22 +543,22 @@
       <span class="viewbadge hidden" id="viewBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>modo visualização</span>
       <button class="btn ghost sm themebtn" id="themeBtn" title="Modo noturno / claro" aria-label="Alternar modo noturno"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="btn ghost sm" id="authBtn">Entrar</button>
-      <button class="btn primary hidden" id="btnAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nova pessoa</button>
     </div>
   </div>
 </header>
 
-<nav class="tabbar"><div class="tabs" id="tabs">
+<nav class="tabbar"><div class="tabbar-in"><div class="tabs" id="tabs">
     <button class="tab active" data-tab="pessoas" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="9" r="2.5"/><path d="M17 14c3 .3 5 2.4 5 6"/></svg><span>Pessoas</span><span class="pill" id="cntPessoas">0</span></button>
-    <button class="tab" data-tab="dias" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Dias de Reunião/FJU</span></button>
-    <button class="tab hidden" data-tab="preparar" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg><span>Preparar mês</span></button>
+    <button class="tab" data-tab="dias" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Dias</span></button>
+    <button class="tab" data-tab="areas" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="m4 20 3.5-6 3.5 6Z"/></svg><span>Áreas</span></button>
     <button class="tab" data-tab="gerar" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>Escala do mês</span></button>
     <button class="tab hidden" id="tabConfig" data-tab="config" data-area="escala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>Configurações</span></button>
     <button class="tab hidden" data-tab="igrejas" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M10 4h4M6 21V11l6-4 6 4v10M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Igrejas</span><span class="pill" id="cntIgrejas">0</span></button>
     <button class="tab hidden" data-tab="semana" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h4M12.5 17h4"/></svg><span>Missões da semana</span></button>
     <button class="tab hidden" data-tab="vigilia" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span>Vigília</span></button>
     <button class="tab hidden" data-tab="documentos" data-area="igrejas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Documentos</span><span class="pill hidden" id="cntDocs"></span></button>
-</div></nav>
+</div><div class="tab-acoes vazio" id="tabAcoes"></div></div></nav>
+<div class="fab-acoes vazio" id="fabAcoes"></div>
 
 <div class="wrap">
   <div class="pagehead"><h2 id="pgTitulo"></h2><p id="pgDesc"></p></div>
@@ -466,11 +567,6 @@
     <div class="toolbar">
       <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Buscar por nome…"></div>
       <div class="filters" id="filters">
-        <button class="chip-toggle" data-filter="jornalismo">Jornalismo</button>
-        <button class="chip-toggle" data-filter="fotografia">Fotografia</button>
-        <button class="chip-toggle" data-filter="av">Áudio Visual</button>
-        <button class="chip-toggle" data-filter="design">Design</button>
-        <button class="chip-toggle learn" data-filter="aprendizado">Em aprendizado</button>
       </div>
     </div>
     <div class="grid" id="people"></div>
@@ -478,13 +574,7 @@
 
   <div id="view-dias" class="hidden"></div>
 
-  <div id="view-preparar" class="hidden">
-    <div class="gen-config">
-      <label class="field" style="max-width:220px">Mês / Ano da escala<input type="month" id="prepMonth"></label>
-      <p class="hint">Antes de gerar a escala do mês: confira se a escala do mês anterior está no app e marque quem não pode em algum dia. O gerador segue isso.</p>
-    </div>
-    <div id="prepBox"></div>
-  </div>
+  <div id="view-areas" class="hidden"></div>
 
   <div id="view-igrejas" class="hidden"><div id="subBox"></div></div>
 
@@ -506,6 +596,7 @@
   <div class="modal">
     <div class="mhead"><h3 id="modalTitle">Nova pessoa</h3><button class="btn ghost sm" id="btnClose">✕</button></div>
     <div class="mbody">
+      <div class="fotorow"><span class="fotoprev" id="fFotoPrev"></span><div><div class="blk-t" style="margin-bottom:6px">Foto <span style="font-weight:500">(opcional)</span></div><div class="fotobtns"><label class="btn sm"><input type="file" id="fFotoIn" accept="image/*" class="hidden"><span id="fFotoTxt">Escolher foto</span></label><button type="button" class="btn danger sm hidden" id="fFotoDel">Tirar foto</button></div></div></div>
       <label class="field">Nome<input type="text" id="fNome" placeholder="Ex: João Pedro"></label>
       <div class="learn-switch" id="swLearn">
         <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>
@@ -513,8 +604,7 @@
       </div>
       <div>
         <div class="blk-t">Áreas que ajuda / sabe</div>
-        <div class="checklist" id="areaList"></div>
-        <div class="avrow"><span class="avlbl">Áudio Visual:</span><div class="avseg" id="avSeg"></div></div>
+        <div id="areaList"></div>
       </div>
       <div class="avail-editor">
         <div class="blk-t">Disponibilidade <span style="font-weight:500">(marque só os dias que a pessoa ajuda)</span></div>
@@ -522,7 +612,24 @@
       </div>
       <label class="field">Observações livres<textarea id="fObs" placeholder="Ex: só chega 19h30 / tem câmera própria…"></textarea></label>
     </div>
-    <div class="mfoot"><button class="btn ghost" id="btnCancel">Cancelar</button><button class="btn primary" id="btnSave">Salvar</button></div>
+    <div class="mfoot"><button class="btn danger esq hidden" id="btnDel">Excluir</button><button class="btn ghost" id="btnCancel">Cancelar</button><button class="btn primary" id="btnSave">Salvar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="igrejaOverlay">
+  <div class="modal" style="max-width:760px">
+    <div class="mhead"><h3 id="gTit">Igreja</h3><button class="btn ghost sm" id="gClose">✕</button></div>
+    <div class="mbody">
+      <div class="fotorow"><span class="fotoprev quad" id="gFotoPrev"></span><div><div class="blk-t" style="margin-bottom:6px">Foto da igreja <span style="font-weight:500">(opcional)</span></div><div class="fotobtns"><label class="btn sm"><input type="file" id="gFotoIn" accept="image/*" class="hidden"><span id="gFotoTxt">Escolher foto</span></label><button type="button" class="btn danger sm hidden" id="gFotoDel">Tirar foto</button></div></div></div>
+      <label class="field">Nome<input type="text" id="gNome" maxlength="60" placeholder="Nome da igreja"></label>
+      <div><div class="blk-t">Tipo</div><div class="avseg" id="gTipo"></div></div>
+      <div id="gPessoasBox" class="hidden">
+        <div class="blk-t">Pessoas da igreja <span id="gCont" style="font-weight:500"></span></div>
+        <div class="mgrid" id="gPessoas"></div>
+        <button type="button" class="btn sm" id="gAddM" style="margin-top:12px">+ Cadastrar nova pessoa</button>
+      </div>
+    </div>
+    <div class="mfoot"><button class="btn danger esq hidden" id="gDel">Excluir igreja</button><button class="btn ghost" id="gCancel">Cancelar</button><button class="btn primary" id="gSave">Salvar</button></div>
   </div>
 </div>
 
@@ -535,8 +642,7 @@
       <div><div class="blk-t">É mídia ou CPM?</div><div class="avseg" id="papelSeg"></div></div>
       <div>
         <div class="blk-t">Áreas que ajuda / sabe</div>
-        <div class="checklist" id="mAreaList"></div>
-        <div class="avrow"><span class="avlbl">Áudio Visual:</span><div class="avseg" id="mAvSeg"></div></div>
+        <div id="mAreaList"></div>
       </div>
       <div class="vig-form">
         <label class="field">Entrou no CPM em<input type="date" id="mDataCpm"></label>
@@ -544,7 +650,57 @@
       </div>
       <label class="field">Observações livres<textarea id="mObs" placeholder="Ex: tem câmera própria…"></textarea></label>
     </div>
-    <div class="mfoot"><button class="btn ghost" id="mCancel">Cancelar</button><button class="btn primary" id="mSave">Salvar</button></div>
+    <div class="mfoot"><button class="btn danger esq hidden" id="mDel">Excluir</button><button class="btn ghost" id="mCancel">Cancelar</button><button class="btn primary" id="mSave">Salvar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="turnoOverlay">
+  <div class="modal" style="max-width:480px">
+    <div class="mhead"><h3 id="tTit">Novo dia</h3><button class="btn ghost sm" id="tClose">✕</button></div>
+    <div class="mbody">
+      <label class="field">Nome<input type="text" id="tNome" maxlength="60" placeholder="Ex: Encontro Jovem"></label>
+      <div class="duo">
+        <label class="field">Dia da semana<select id="tDow"></select></label>
+        <label class="field">Horário<input type="text" id="tHora" maxlength="12" placeholder="19h"></label>
+      </div>
+      <div><div class="blk-t">Cor (o marcador que sai no texto da escala)</div><div class="marcas" id="tMarcas"></div></div>
+    </div>
+    <div class="mfoot"><button class="btn danger esq hidden" id="tDel">Excluir</button><button class="btn ghost" id="tCancel">Cancelar</button><button class="btn primary" id="tSave">Salvar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="areaOverlay">
+  <div class="modal" style="max-width:520px">
+    <div class="mhead"><h3 id="aTit">Nova área</h3><button class="btn ghost sm" id="aClose">✕</button></div>
+    <div class="mbody">
+      <label class="field">Nome<input type="text" id="aNome" maxlength="40" placeholder="Ex: Fotografia"></label>
+      <div><div class="blk-t">Vale para</div><div class="avseg" id="aUso"></div></div>
+      <div class="learn-switch" id="aMulti">
+        <span class="box"></span>
+        <div><div class="lt">Múltipla escolha</div><div class="ls">A área tem opções, e a pessoa marca uma ou mais (como gravar e editar no Áudio Visual).</div></div>
+      </div>
+      <div id="aOpcBox" class="hidden"><div class="blk-t">Opções</div><div id="aOpcs"></div><button type="button" class="btn sm" id="aOpcAdd">+ Adicionar opção</button></div>
+    </div>
+    <div class="mfoot"><button class="btn danger esq hidden" id="aDel">Excluir</button><button class="btn ghost" id="aCancel">Cancelar</button><button class="btn primary" id="aSave">Salvar</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="prepOverlay">
+  <div class="modal" style="max-width:880px">
+    <div class="mhead"><h3 id="prepTit">Preparar mês</h3><button class="btn ghost sm" id="prepClose">✕</button></div>
+    <div class="mbody">
+      <p class="hint" style="margin:0">Antes de gerar a escala: confira se a escala do mês anterior está no app e marque quem não pode em algum dia. O gerador segue isso.</p>
+      <div id="prepBox"></div>
+    </div>
+    <div class="mfoot"><button class="btn primary" id="prepOk">Pronto</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="semOverlay">
+  <div class="modal" style="max-width:780px">
+    <div class="mhead"><h3>Preparar semana</h3><button class="btn ghost sm" id="semClose">✕</button></div>
+    <div class="mbody"><div id="semCfgBox"></div></div>
+    <div class="mfoot"><button class="btn primary" id="semOk">Pronto</button></div>
   </div>
 </div>
 
@@ -629,15 +785,10 @@ const FB_DOC = 'https://firestore.googleapis.com/v1/projects/'+FB_PROJECT_ID+'/d
 const DOW = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const SHORT = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const MARKS = ['⬛','🟥','◻','🟦','🟩','⭐','✅'];
-const AREAS = [ {k:'jornalismo',l:'Jornalismo'},{k:'fotografia',l:'Fotografia'},{k:'design',l:'Design'} ];
-const AREAS_IG = AREAS.concat([{k:'postagem',l:'Postagem'}]); // pessoas das igrejas também marcam Postagem
-const AV_OPTS = [['nao','Não'],['gravar','Gravar'],['editar','Editar'],['ambos','Ambos']];
-const AV_LABEL = {gravar:'gravar', editar:'editar', ambos:'gravar e editar'};
-
 const SEED_TURNOS = [{"id": "t_fju_sab", "dow": 6, "hora": "16h", "mark": "◻", "nome": "Encontro Jovem – Sábado"}, {"id": "t_reu_dom", "dow": 0, "hora": "07h", "mark": "⬛", "nome": "Domingo"}, {"id": "t_fju_seg", "dow": 1, "hora": "19h", "mark": "⬛", "nome": "Algo a Mais – Segunda"}, {"id": "t_reu_qui", "dow": 3, "hora": "19h", "mark": "🟥", "nome": "Quarta-feira"}, {"id": "tmrm3sthqb8h", "dow": 4, "hora": "19h", "mark": "🟥", "nome": "Quinta-feira"}];
 const SEED_PESSOAS = []; // sem lista inicial: os dados só existem na nuvem, atrás do login
 function defaultTurnos(){ return JSON.parse(JSON.stringify(SEED_TURNOS)); }
-function newAreas(){ return {jornalismo:false,fotografia:false,design:false,redes:false,av:'nao'}; }
+function newAreas(){ return {}; }
 
 /* cache local (para ver offline) */
 const LS = {
@@ -691,14 +842,13 @@ const labelOf = t=> t.nome + (t.hora?(' ('+t.hora+')'):'');
 const allTurnos = ()=> turnos;
 const EDITORES = ['joaopcostaferreira@gmail.com']; // contas Google que podem editar (as regras do Firestore usam a mesma lista)
 const canEdit = ()=> Auth.logged() && EDITORES.includes(Auth.email().toLowerCase());
-function areasText(p,lista){ const a=p.areas||{}; const out=[]; (lista||AREAS).forEach(x=>{ if(a[x.k]) out.push(x.l); }); if(a.av&&a.av!=='nao') out.push('Áudio Visual ('+AV_LABEL[a.av]+')'); return out; }
 function dayTags(p){ return turnos.filter(t=>p.disp?.[t.id]).map(t=>({t:SHORT[t.dow]+' '+(t.hora||''), c:t.dow===6?'':'reu'})); }
 
 async function boot(){
   await Auth.restore();
   if(Auth.logged() && !canEdit()) Auth.signOut(); // conta que não é a do dono não fica logada
   await loadData(); iniciou=true;
-  buildModalStatics(); buildMembroModal(); bindEvents();
+  buildModalStatics(); buildMembroModal(); bindEvents(); bindV3();
   const d=new Date(); if(d.getDate()>=20) d.setMonth(d.getMonth()+1,1); // a partir do dia 20 já abre o mês seguinte
   $('#genMonth').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   applyMode(); renderAll(); updatePrompts(); setArea(areaApp);
@@ -706,7 +856,7 @@ async function boot(){
 let iniciou=false, cargaErro=false;
 async function loadData(){
   let data=null; cargaErro=false;
-  if(!canEdit()) LS.del('escala_dados'); // sem o login do dono: não carrega nada e apaga a cópia do aparelho
+  if(!canEdit()){ LS.del('escala_dados'); LS.del('escala_fotos'); } // sem o login do dono: não carrega nada e apaga a cópia do aparelho
   else{
     let falhou=false;
     try{ data=await DB.load(); if(data) LS.set('escala_dados', JSON.stringify(data)); setSave('cloud'); }
@@ -721,16 +871,18 @@ async function loadData(){
   escalasSemana=(data&&data.escalasSemana&&typeof data.escalasSemana==='object')?data.escalasSemana:{};
   vigilia=normalizeVigilia(data&&data.vigilia);
   impedimentos=(data&&data.impedimentos&&typeof data.impedimentos==='object')?data.impedimentos:{};
+  areasCfg=normalizeAreas(data&&data.areas);
   rascunho=null; rascSem=null; vigRasc=null;
+  iniciarFotos();
 }
 function normalizeTurnos(t){
   if(Array.isArray(t) && t.length) return t;
   if(t && (t.fju||t.reuniao)) return [...(t.fju||[]), ...(t.reuniao||[])]; // migra formato antigo
   return defaultTurnos();
 }
-function normalizePerson(p){ return { id:p.id||uid(), nome:p.nome||'', local:p.local||'', obs:p.obs||'', aprendizado:!!p.aprendizado, areas:p.areas||{jornalismo:false,fotografia:!!p.foto,design:false,redes:false,av:(p.video?'gravar':'nao')}, disp:p.disp||{} }; }
+function normalizePerson(p){ return { id:p.id||uid(), nome:p.nome||'', local:p.local||'', obs:p.obs||'', aprendizado:!!p.aprendizado, areas:normAreasP(p.areas||{fotografia:!!p.foto,av:(p.video?'gravar':'nao')}), disp:p.disp||{}, fotoV:+p.fotoV||0 }; }
 async function persist(){
-  const data={pessoas,turnos,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia,impedimentos};
+  const data={pessoas,turnos,areas:areasCfg,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia,impedimentos};
   if(!canEdit() || cargaErro){ return; }
   LS.set('escala_dados', JSON.stringify(data));
   setSave('saving');
@@ -767,7 +919,7 @@ async function entrarGate(){
 }
 /* Sair: apaga a cópia do aparelho, encerra o login e recarrega a página (nada fica na memória nem na tela) */
 async function sair(){
-  LS.del('escala_dados');
+  LS.del('escala_dados'); LS.del('escala_fotos');
   try{ if(FB) await FB.mod.signOut(FB.auth); }catch(e){}
   Auth.user=null; location.reload();
 }
@@ -777,34 +929,26 @@ function applyMode(){
   atualizarAbas();
   $('#savePill').classList.toggle('hidden',!can);
   $('#viewBadge').classList.toggle('hidden',can);
-  $('#authBtn').innerHTML = can ? ('<span class="acc-mail">'+esc(Auth.email())+'</span><span>Sair</span>') : 'Entrar';
-  $('#authBtn').title = can ? Auth.email() : 'Entrar para editar';
-  if(!can && (!$('#view-config').classList.contains('hidden') || !$('#view-preparar').classList.contains('hidden'))) switchTab('pessoas');
-  if(can && !$('#view-preparar').classList.contains('hidden')) renderPreparar();
-  renderPeople();
+  $('#authBtn').innerHTML = can ? IC2.sair+'<span>Sair</span>' : 'Entrar';
+  $('#authBtn').title = can ? 'Sair da conta' : 'Entrar para editar';
+  if(!can && (!$('#view-config').classList.contains('hidden') || !$('#view-areas').classList.contains('hidden'))) switchTab('pessoas');
+  pintarFiltros(); renderPeople();
+  if(!$('#view-dias').classList.contains('hidden')) renderDayView();
+  if(!$('#view-areas').classList.contains('hidden')) renderAreas();
   if(!$('#view-gerar').classList.contains('hidden')) renderEscala();
   if(!$('#view-igrejas').classList.contains('hidden')){ if(subIgreja==='documentos'&&!podeVerDocs()) switchTab('igrejas'); else renderIgrejas(); }
-  atualizarCntDocs();
+  atualizarCntDocs(); pintarAcoes();
 }
 
-function buildModalStatics(){
-  $('#areaList').innerHTML = AREAS.map(a=>'<div class="chk" data-area="'+a.k+'"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>'+a.l+'</div>').join('');
-  $('#avSeg').innerHTML = AV_OPTS.map(o=>'<button type="button" class="avopt" data-av="'+o[0]+'">'+o[1]+'</button>').join('');
-  $$('#areaList .chk').forEach(el=> el.onclick=()=>{ const k=el.dataset.area; draft.areas[k]=!draft.areas[k]; el.classList.toggle('on',draft.areas[k]); });
-  $$('#avSeg .avopt').forEach(el=> el.onclick=()=>{ draft.areas.av=el.dataset.av; $$('#avSeg .avopt').forEach(b=>b.classList.toggle('on',b.dataset.av===draft.areas.av)); });
-}
 function bindEvents(){
   $$('.tab').forEach(t=> t.onclick=()=>switchTab(t.dataset.tab));
   $$('#areaSeg .avopt').forEach(b=> b.onclick=()=>setArea(b.dataset.area));
-  $('#btnAdd').onclick=()=>{ if(canEdit()) openModal(); };
   $('#btnClose').onclick=$('#btnCancel').onclick=closeModal;
   $('#overlay').onclick=e=>{ if(e.target.id==='overlay') closeModal(); };
   $('#btnSave').onclick=savePerson;
   $('#swLearn').onclick=()=>{ draft.aprendizado=!draft.aprendizado; $('#swLearn').classList.toggle('on',draft.aprendizado); };
   $('#q').oninput=e=>{ filters.q=e.target.value.toLowerCase(); renderPeople(); };
-  $$('#filters .chip-toggle').forEach(c=> c.onclick=()=>{ const f=c.dataset.filter; if(filters.set.has(f)) filters.set.delete(f); else filters.set.add(f); c.classList.toggle('on',filters.set.has(f)); renderPeople(); });
   $('#genMonth').onchange=()=>{ updatePrompts(); renderEscala(); };
-  $('#prepMonth').onchange=()=>{ $('#genMonth').value=$('#prepMonth').value; updatePrompts(); renderPreparar(); };
   $('#copyPrompt').onclick=()=>copyText($('#promptOut').textContent,'Prompt copiado');
   $('#fileImport').onchange=importData;
   // login
@@ -836,23 +980,21 @@ let areaApp = LS.get('escala_area')==='igrejas' ? 'igrejas' : 'escala';
 let ultimaEscala = 'pessoas';
 function atualizarAbas(){
   const can=canEdit();
-  $$('.tab').forEach(t=>t.classList.toggle('hidden', t.dataset.area!==areaApp || ((t.dataset.tab==='config'||t.dataset.tab==='preparar')&&!can) || (t.dataset.tab==='documentos'&&!podeVerDocs())));
-  $('#btnAdd').classList.toggle('hidden', !can || areaApp!=='escala');
+  $$('.tab').forEach(t=>t.classList.toggle('hidden', t.dataset.area!==areaApp || (t.dataset.tab==='config'&&!can) || (t.dataset.tab==='documentos'&&!podeVerDocs())));
   $$('#areaSeg .avopt').forEach(b=>b.classList.toggle('on',b.dataset.area===areaApp));
-  $('.sub').textContent = areaApp==='igrejas' ? 'Igrejas, missões, vigília e documentos' : 'Escala da equipe de mídia';
 }
 function setArea(a){ areaApp=a; LS.set('escala_area',a); atualizarAbas(); switchTab(a==='igrejas'?(subIgreja==='documentos'&&!podeVerDocs()?'igrejas':subIgreja):ultimaEscala); }
 function switchTab(name){
   const ig=ABAS_IGREJA.includes(name);
   if(ig){ subIgreja=name; LS.set('escala_subigreja',name); } else ultimaEscala=name;
   $$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
-  ['pessoas','dias','preparar','igrejas','gerar','config'].forEach(v=>$('#view-'+v).classList.toggle('hidden',v!==(ig?'igrejas':name)));
+  ['pessoas','dias','areas','igrejas','gerar','config'].forEach(v=>$('#view-'+v).classList.toggle('hidden',v!==(ig?'igrejas':name)));
   if(name==='dias') renderDayView();
   if(ig) renderIgrejas();
   if(name==='gerar'){ updatePrompts(); renderEscala(); }
-  if(name==='preparar'){ $('#prepMonth').value=$('#genMonth').value; renderPreparar(); }
+  if(name==='areas') renderAreas();
   if(name==='config') renderConfig();
-  document.body.dataset.tab=name;
+  document.body.dataset.tab=name; pintarAcoes();
   const pg=PAGINAS[name]; if(pg){ $('#pgTitulo').textContent=pg[0]; $('#pgDesc').textContent=pg[1]; }
   const tb=$('#tabs'), at=$('.tab.active'); if(tb&&at) tb.scrollLeft=at.offsetLeft-(tb.clientWidth-at.offsetWidth)/2; // no celular, traz a aba para o meio
 }
@@ -864,32 +1006,7 @@ function buildPickers(){
     el.onclick=()=>{ draft.disp[t.id]=!draft.disp[t.id]; el.classList.toggle('on',draft.disp[t.id]); };
     wrap.appendChild(el); });
 }
-function openModal(person){
-  editingId=person?person.id:null;
-  draft = person ? {aprendizado:!!person.aprendizado, areas:Object.assign(newAreas(),person.areas||{}), disp:{...(person.disp||{})}} : {aprendizado:false, areas:newAreas(), disp:{}};
-  $('#modalTitle').textContent=person?'Editar pessoa':'Nova pessoa';
-  $('#fNome').value=person?.nome||''; $('#fObs').value=person?.obs||'';
-  $('#swLearn').classList.toggle('on',draft.aprendizado);
-  $$('#areaList .chk').forEach(el=>el.classList.toggle('on',!!draft.areas[el.dataset.area]));
-  $$('#avSeg .avopt').forEach(b=>b.classList.toggle('on',b.dataset.av===(draft.areas.av||'nao')));
-  buildPickers(); $$('.pick').forEach(p=>p.classList.toggle('on',!!draft.disp[p.dataset.slot]));
-  $('#overlay').classList.add('show'); setTimeout(()=>$('#fNome').focus(),50);
-}
-function closeModal(){ $('#overlay').classList.remove('show'); }
-async function savePerson(){
-  const nome=$('#fNome').value.trim(); if(!nome){ toast('Digite o nome da pessoa'); $('#fNome').focus(); return; }
-  const data={nome, obs:$('#fObs').value.trim(), aprendizado:draft.aprendizado, areas:{...draft.areas}, disp:{...draft.disp}};
-  if(editingId){ Object.assign(pessoas.find(x=>x.id===editingId),data); } else { pessoas.push({id:uid(),...data}); }
-  await persist(); closeModal(); renderAll(); updatePrompts(); toast(editingId?'Pessoa atualizada':'Pessoa adicionada');
-}
-async function doDelete(id){ const p=pessoas.find(x=>x.id===id); if(!p) return; if(!confirm('Remover "'+p.nome+'" do cadastro?')) return; pessoas=pessoas.filter(x=>x.id!==id); await persist(); renderAll(); updatePrompts(); toast('Pessoa removida'); }
-
-function renderAll(){ $('#cntPessoas').textContent=pessoas.length; $('#cntIgrejas').textContent=igrejas.length; renderPeople(); }
-function matchesFilter(p){
-  if(filters.q && !(p.nome||'').toLowerCase().includes(filters.q)) return false;
-  for(const f of filters.set){ if(f==='aprendizado'){ if(!p.aprendizado) return false; } else if(f==='av'){ if(!p.areas||p.areas.av==='nao'||!p.areas.av) return false; } else { if(!p.areas||!p.areas[f]) return false; } }
-  return true;
-}
+function renderAll(){ $('#cntPessoas').textContent=pessoas.length; $('#cntIgrejas').textContent=igrejas.length; pintarFiltros(); renderPeople(); }
 const learnTag='<span class="tg learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Em aprendizado</span>';
 function renderPeople(){
   const box=$('#people'); const list=pessoas.filter(matchesFilter); const can=canEdit();
@@ -897,29 +1014,15 @@ function renderPeople(){
   if(list.length===0){ box.innerHTML=emptyState('Nada encontrado','Ajuste a busca ou os filtros.'); return; }
   box.innerHTML=list.map(p=>{
     const dts=dayTags(p); const areas=areasText(p);
-    return '<div class="pcard'+(p.aprendizado?' learning':'')+'"><div class="head">'+avatar(p.nome)+'<div style="min-width:0"><div class="pname">'+esc(p.nome)+'</div>'+
+    return '<div class="pcard'+(p.aprendizado?' learning':'')+(can?' clic':'')+'"'+(can?' tabindex="0" role="button" onclick="editById(\''+p.id+'\')"':'')+'><div class="head">'+avatar(p.nome,'',p.id)+'<div class="tinfo"><div class="pname">'+esc(p.nome)+'</div>'+
       '<div class="daytags">'+(dts.length? dts.map(d=>'<span class="dtag'+(d.c?' reu':'')+'">'+esc(d.t)+'</span>').join('') : '<span class="dtag none">sem dia marcado</span>')+'</div>'+
-      '</div></div>'+
+      '</div>'+(can?LAPIS:'')+'</div>'+
       (p.aprendizado||areas.length?'<div class="tags">'+(p.aprendizado?learnTag:'')+areas.map(a=>'<span class="tg">'+esc(a)+'</span>').join('')+'</div>':'')+
       (p.obs?'<div class="obs">'+esc(p.obs)+'</div>':'')+
-      (can?'<div class="foot"><button class="btn ghost sm" onclick="editById(\''+p.id+'\')">Editar</button><button class="btn danger sm" onclick="deletePerson(\''+p.id+'\')">Remover</button></div>':'')+
       '</div>';
   }).join('');
 }
 window.editById=id=>{ if(canEdit()) openModal(pessoas.find(p=>p.id===id)); };
-window.deletePerson=id=>{ if(canEdit()) doDelete(id); };
-
-function renderDayView(){
-  const view=$('#view-dias');
-  let html='';
-  if(turnos.length===0){ view.innerHTML=html+emptyState('Nenhum dia configurado', canEdit()?'Vá em Configurações e adicione os dias.':'Sem dias configurados.'); return; }
-  html+='<div class="slot-grid">';
-  turnos.forEach(t=>{ const people=pessoas.filter(p=>p.disp?.[t.id]); const ativos=people.filter(p=>!p.aprendizado).length;
-    html+='<div class="slot"><h4>'+esc(labelOf(t))+'<span class="count">'+ativos+' na escala</span></h4><div class="who">'+
-      (people.length? people.map(p=>{ const ar=areasText(p); return '<div class="who-row'+(p.aprendizado?' learn':'')+'">'+esc(p.nome)+(p.aprendizado?' · aprendizado':'')+'<span class="aro">'+esc(ar.slice(0,2).join(', '))+'</span></div>'; }).join('') : '<div class="who-row" style="color:var(--muted)">Ninguém disponível ainda</div>')+
-      '</div></div>'; });
-  view.innerHTML=html+'</div>';
-}
 
 function updatePrompts(){ const el=$('#promptOut'); if(el) el.textContent=gerarPrompt(); }
 function rodape(){
@@ -1095,7 +1198,7 @@ function contarImpedimentos(ym){ let n=0; for(const d in impedimentos) if(d.star
 function toggleImp(d,id){ const l=impedimentos[d]||(impedimentos[d]=[]); const i=l.indexOf(id); if(i>=0) l.splice(i,1); else l.push(id); if(!l.length) delete impedimentos[d]; }
 const MAI = s=>s.charAt(0).toUpperCase()+s.slice(1);
 function renderPreparar(){
-  const box=$('#prepBox'), ym=$('#prepMonth').value; if(!box) return; if(!ym){ box.innerHTML=''; return; }
+  const box=$('#prepBox'), ym=$('#genMonth').value; if(!box) return; if(!ym){ box.innerHTML=''; return; }
   garantirRascunho(ym);
   const mesAnt=nomeMes(mesAnterior(ym)), ant=anteriorInfo(ym), st=statusAnterior(ym);
   let h='<div class="cfg-card"><div class="prep-head"><h4>1. Escala do mês anterior ('+esc(mesAnt)+')</h4>'+PILL_ANT[st]+'</div>';
@@ -1125,7 +1228,7 @@ function renderPreparar(){
   const porP={}; Object.keys(impedimentos).filter(d=>d.startsWith(ym+'-')).sort().forEach(d=>impedimentos[d].forEach(id=>(porP[id]=porP[id]||[]).push(d)));
   const ids=Object.keys(porP);
   if(ids.length) h+='<div class="prep-lista">'+ids.map(id=>'<div class="trow2"><strong>'+esc(nomeDe(id))+'</strong> não pode: '+porP[id].map(d=>SHORT[dowDe(d)].toLowerCase()+' '+ddmm(d)).join(', ')+'<button class="btn ghost sm" data-limpa="'+id+'">Limpar</button></div>').join('')+'</div>';
-  h+='</div><div class="esc-actions"><button class="btn primary" id="btnIrEscala">Ir para a Escala do mês →</button></div>';
+  h+='</div>';
   box.innerHTML=h; bindPreparar(ym);
 }
 function bindPreparar(ym){
@@ -1137,7 +1240,6 @@ function bindPreparar(ym){
   $$('#prepBox [data-limpa]').forEach(b=>b.onclick=async()=>{ const id=b.dataset.limpa; if(!confirm('Tirar todos os impedimentos de '+nomeDe(id)+' em '+nomeMes(ym)+'?')) return;
     Object.keys(impedimentos).filter(d=>d.startsWith(ym+'-')).forEach(d=>{ impedimentos[d]=impedimentos[d].filter(x=>x!==id); if(!impedimentos[d].length) delete impedimentos[d]; });
     renderPreparar(); await persist(); });
-  $('#btnIrEscala').onclick=()=>switchTab('gerar');
 }
 function abrirDia(d){
   const ts=diasDeReuniao(d.slice(0,7))[d]||[], ps=pessoas.filter(p=>!p.aprendizado && ts.some(t=>p.disp&&p.disp[t.id]));
@@ -1173,7 +1275,7 @@ function abrirColar(ym){
 }
 function renderEscala(){
   const box=$('#escalaBox'); if(!box) return; const ym=$('#genMonth').value; if(!ym){ box.innerHTML=''; return; }
-  garantirRascunho(ym);
+  garantirRascunho(ym); pintarAcoes();
   const can=canEdit(), ant=anteriorInfo(ym), r=rascunho, mesAnt=nomeMes(mesAnterior(ym));
   let html='<div class="esc-actions">';
   if(can) html+='<button class="btn primary" id="btnGerarEsc">'+(r.slots?'Gerar outra opção':'Gerar escala')+'</button>';
@@ -1182,7 +1284,7 @@ function renderEscala(){
   if(r.slots && can) html+= r.salvo ? '<span class="esc-status saved">✓ salva'+(r.em?' em '+new Date(r.em).toLocaleDateString('pt-BR'):'')+'</span>' : '<span class="esc-status unsaved">● não salva ainda</span>';
   html+='</div>';
   if(can){ const st=statusAnterior(ym), nImp=contarImpedimentos(ym);
-    html+='<div class="cfg-card prep-resumo"><div><strong>Mês anterior ('+esc(mesAnt)+'):</strong> '+PILL_ANT[st]+'</div><div><strong>Impedimentos:</strong> '+(nImp?nImp+' marcado'+(nImp>1?'s':''):'nenhum')+'</div><button class="btn sm" id="btnIrPrep">🗓️ Preparar mês</button></div>'; }
+    html+='<div class="resumo-linha"><span><strong>Mês anterior ('+esc(mesAnt)+'):</strong> '+PILL_ANT[st]+'</span><span><strong>Impedimentos:</strong> '+(nImp?nImp+' marcado'+(nImp>1?'s':''):'nenhum')+'</span></div>'; }
   if(!r.slots){ box.innerHTML=html+'<div class="esc-grid">'+emptyState('Escala de '+esc(nomeMes(ym))+' ainda não feita', can?'Clique em “Gerar escala”.':'Quando a escala for salva, ela aparece aqui.')+'</div>'; bindEscala(); return; }
   const an=analisarEscala(r.slots,ant.mapa,pessoas);
   html+='<div class="esc-grid">'+turnos.map(t=>{
@@ -1209,7 +1311,6 @@ function bindEscala(){
     await persist(); r.salvo=true; r.em=agora; renderEscala(); toast('Escala de '+nomeMes(ym)+' salva'); };
   const cp=$('#btnCopiarEsc'); if(cp) cp.onclick=()=>copyText(textoEscala(ym,r.slots),'Escala copiada');
   $$('#escalaBox .esc-slot').forEach(el=>el.onchange=()=>{ r.slots[+el.dataset.i].pessoa=el.value||null; r.salvo=false; renderEscala(); });
-  const ip=$('#btnIrPrep'); if(ip) ip.onclick=()=>switchTab('preparar');
 }
 /* ====== MOTOR DAS MISSÕES DA SEMANA (igrejas) ======
    A semana vai de domingo a sexta. Cada dia recebe uma igreja independente ou uma dupla de pequenas.
@@ -1319,13 +1420,6 @@ function analisarProd(sl,ctx,igrejas,diasSemana){
    Todo mundo que foi marcado entra, cada um numa função só, dividido o mais igual possível.
    Quem tem função fixa fica só nela e conta na divisão daquela função.
    O ideal é cada função ter pelo menos um mídia (os CPMs ainda estão em formação). */
-function qualifica(m,area){ const a=m.areas||{}, av=a.av||'nao';
-  if(area==='qualquer') return true; // formato antigo
-  if(area==='av_gravar') return av==='gravar'||av==='ambos';
-  if(area==='av_editar') return av==='editar'||av==='ambos';
-  if(area==='av') return av==='ambos'; // audiovisual sozinho = gravar e editar
-  return !!a[area];
-}
 function gerarVigilia(funcs,membros,tentativas,fixos){
   fixos=fixos||{}; // id da pessoa -> id da função fixa
   const porId={}; membros.forEach(m=>porId[m.id]=m);
@@ -1382,7 +1476,6 @@ const VIG_PADRAO = [
   {nome:'🎥 Vídeos', area:'av_gravar'},
   {nome:'🎬 Edição de vídeo', area:'av_editar'}
 ];
-const AREA_VIG = [['fotografia','Fotografia'],['design','Design'],['jornalismo','Jornalismo'],['postagem','Postagem'],['av','Audiovisual – gravar e editar'],['av_gravar','Audiovisual – só gravar'],['av_editar','Audiovisual – só editar']];
 const CBOX = '<span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
 
 const iuid = ()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1400,15 +1493,15 @@ function normalizeProducao(p){
   if(!p || !Array.isArray(p.dias)) return defaultProducao();
   return {dias:p.dias.map(d=>({dow:+d.dow, funcao:d.funcao||''})).filter(d=>d.dow>=0&&d.dow<=5), rodape:(typeof p.rodape==='string')?p.rodape:RODAPE_SEMANA};
 }
-function normalizeMembro(m){ return {id:m.id||mid(), nome:m.nome||'', papel:m.papel==='cpm'?'cpm':'midia', areas:Object.assign({jornalismo:false,fotografia:false,design:false,postagem:false,av:'nao'},m.areas||{}), obs:m.obs||'', dataCpm:m.dataCpm||'', dataMidia:m.dataMidia||''}; }
-function normalizeIgreja(i){ return {id:i.id||iuid(), nome:i.nome||'', tipo:i.tipo==='pequena'?'pequena':'independente', pessoas:(Array.isArray(i.pessoas)?i.pessoas:[]).map(normalizeMembro)}; }
+function normalizeMembro(m){ return {id:m.id||mid(), nome:m.nome||'', papel:m.papel==='cpm'?'cpm':'midia', areas:normAreasP(m.areas), obs:m.obs||'', dataCpm:m.dataCpm||'', dataMidia:m.dataMidia||''}; }
+function normalizeIgreja(i){ return {id:i.id||iuid(), nome:i.nome||'', tipo:i.tipo==='pequena'?'pequena':'independente', fotoV:+i.fotoV||0, pessoas:(Array.isArray(i.pessoas)?i.pessoas:[]).map(normalizeMembro)}; }
 function normalizeVigilia(v){
   let funcoes = (v && Array.isArray(v.funcoes)) ? v.funcoes.slice() : VIG_PADRAO;
   if(v && Array.isArray(v.funcoes) && !(v.v>=2)){ // versão antiga: "qualquer pessoa" vira Postagem e entra a função Jornalismo
     funcoes=funcoes.map(f=>f.area==='qualquer'?Object.assign({},f,{area:'postagem'}):f);
     if(!funcoes.some(f=>f.area==='jornalismo')) funcoes.splice(Math.min(2,funcoes.length),0,{nome:'📰 Jornalismo', area:'jornalismo'});
   }
-  return {v:2, funcoes:funcoes.map(f=>({id:f.id||fid(), nome:f.nome||'', area:AREA_VIG.some(a=>a[0]===f.area)?f.area:'postagem'})),
+  return {v:2, funcoes:funcoes.map(f=>({id:f.id||fid(), nome:f.nome||'', area:f.area||'postagem'})),
           salvas:(v && Array.isArray(v.salvas)) ? v.salvas : []};
 }
 
@@ -1428,92 +1521,6 @@ let semDom=null, rascSem=null, semCfgAberto=null, vigRasc=null, vigVer=null, vig
 
 function renderIgrejas(){
   if(subIgreja==='semana') renderSemana(); else if(subIgreja==='vigilia') renderVigilia(); else if(subIgreja==='documentos') renderDocs(); else renderListaIgrejas();
-}
-
-/* ---------- Igrejas e pessoas ---------- */
-function membroCard(i,m,can){
-  const ar=areasText(m,AREAS_IG);
-  const datas=[m.dataCpm?'CPM desde '+fmtData(m.dataCpm):'', (m.papel!=='cpm'&&m.dataMidia)?'Mídia desde '+fmtData(m.dataMidia):''].filter(Boolean).join(' · ');
-  return '<div class="mcard'+(m.papel==='cpm'?' cpm':'')+'"><div class="mhead2">'+avatar(m.nome,'sm')+'<div class="pname" style="font-size:.95rem">'+esc(m.nome)+'</div></div>'+
-    '<div class="tags"><span class="tg '+(m.papel==='cpm'?'cpm':'midia')+'">'+(m.papel==='cpm'?'CPM':'Mídia')+'</span>'+ar.map(a=>'<span class="tg">'+esc(a)+'</span>').join('')+'</div>'+
-    (datas?'<div class="mdates">'+datas+'</div>':'')+(m.obs?'<div class="obs">'+esc(m.obs)+'</div>':'')+
-    (can?'<div class="foot"><button class="btn ghost sm" onclick="editMembro(\''+i.id+'\',\''+m.id+'\')">Editar</button><button class="btn danger sm" onclick="removeMembro(\''+i.id+'\',\''+m.id+'\')">Remover</button></div>':'')+'</div>';
-}
-function renderListaIgrejas(){
-  const box=$('#subBox'), can=canEdit();
-  const nInd=igrejas.filter(i=>i.tipo!=='pequena').length, nPeq=igrejas.length-nInd;
-  let html='<p class="cfg-note"><strong>Independente</strong> faz a missão do dia sozinha. <strong>Pequena</strong> faz em dupla com outra pequena (o app junta as duplas e vai variando). Dentro de cada igreja ficam os mídias e os CPMs (quem está em formação).</p>';
-  if(!igrejas.length) html+=emptyState('Nenhuma igreja cadastrada', can?'Clique em “+ Adicionar igreja”.':'As igrejas aparecerão aqui.');
-  html+=igrejas.map(i=>{
-    const nM=i.pessoas.filter(m=>m.papel!=='cpm').length, nC=i.pessoas.length-nM, aberta=igAbertas.has(i.id);
-    let h='<div class="cfg-card igcard" data-id="'+i.id+'"><div class="ighead">';
-    if(can) h+='<input class="inome" value="'+esc(i.nome)+'" placeholder="Nome da igreja"><select class="itipo"><option value="independente"'+(i.tipo!=='pequena'?' selected':'')+'>Independente (faz sozinha)</option><option value="pequena"'+(i.tipo==='pequena'?' selected':'')+'>Pequena (faz em dupla)</option></select>';
-    else h+='<h4 class="igtitulo">'+esc(i.nome||'Sem nome')+(i.tipo==='pequena'?' <span class="tg learn">pequena</span>':'')+'</h4>';
-    h+='<span class="igcount">'+nM+' mídia'+(nM===1?'':'s')+' · '+nC+' CPM'+(nC===1?'':'s')+'</span>';
-    h+='<button class="btn sm" onclick="toggleIgreja(\''+i.id+'\')">'+(aberta?'Fechar':'Ver pessoas')+'</button>';
-    if(can) h+='<button class="btn danger sm" onclick="removeIgreja(\''+i.id+'\')">Remover</button>';
-    h+='</div>';
-    if(aberta){
-      const ord=i.pessoas.slice().sort((a,b)=>(a.papel===b.papel?0:a.papel==='cpm'?1:-1)||a.nome.localeCompare(b.nome));
-      h+='<div class="igbody"><div class="mgrid">'+(ord.length? ord.map(m=>membroCard(i,m,can)).join('') : '<div class="mdates">Ninguém cadastrado nesta igreja ainda.</div>')+'</div>';
-      if(can) h+='<button class="btn primary sm" style="margin-top:12px" onclick="novoMembro(\''+i.id+'\')">+ Cadastrar nova pessoa</button>';
-      h+='</div>';
-    }
-    return h+'</div>';
-  }).join('');
-  if(can) html+='<button class="btn" onclick="addIgreja()">+ Adicionar igreja</button>';
-  if(igrejas.length) html+='<p class="cfg-note" style="margin-top:14px">'+nInd+' independente(s) e '+nPeq+' pequena(s).'+(nPeq%2===1&&nPeq>1?' Como o número de pequenas é ímpar, a cada dupla uma delas fica de fora e entra na próxima.':'')+(nPeq===1?' Só há uma igreja pequena: ela faz sozinha até ter outra para formar dupla.':'')+'</p>';
-  box.innerHTML=html;
-  if(!can) return;
-  $$('#subBox .igcard .inome, #subBox .igcard .itipo').forEach(el=>el.onchange=async()=>{
-    const c=el.closest('.igcard'), i=igrejas.find(x=>x.id===c.dataset.id); if(!i) return;
-    i.nome=c.querySelector('.inome').value.trim()||'Sem nome'; i.tipo=c.querySelector('.itipo').value;
-    await persist(); renderAll(); if(el.classList.contains('itipo')) renderIgrejas(); });
-}
-window.toggleIgreja=id=>{ if(igAbertas.has(id)) igAbertas.delete(id); else igAbertas.add(id); renderIgrejas(); };
-window.addIgreja=async()=>{ if(!canEdit()) return; igrejas.push({id:iuid(), nome:'', tipo:'independente', pessoas:[]}); await persist(); renderAll(); renderIgrejas(); const ins=$$('#subBox .inome'); if(ins.length) ins[ins.length-1].focus(); };
-window.removeIgreja=async(id)=>{ if(!canEdit()) return; const i=igrejas.find(x=>x.id===id); if(!i) return;
-  if(!confirm('Remover "'+(i.nome||'igreja sem nome')+'"'+(i.pessoas.length?' e as '+i.pessoas.length+' pessoa(s) cadastradas nela':'')+'?')) return;
-  igrejas=igrejas.filter(x=>x.id!==id); await persist(); renderAll(); renderIgrejas(); toast('Igreja removida'); };
-window.novoMembro=igId=>{ if(canEdit()) abrirMembro(igId,null); };
-window.editMembro=(igId,id)=>{ if(!canEdit()) return; const i=igrejas.find(x=>x.id===igId); const m=i&&i.pessoas.find(x=>x.id===id); if(m) abrirMembro(igId,m); };
-window.removeMembro=async(igId,id)=>{ if(!canEdit()) return; const i=igrejas.find(x=>x.id===igId); const m=i&&i.pessoas.find(x=>x.id===id); if(!m||!confirm('Remover "'+m.nome+'" da igreja '+(i.nome||'')+'?')) return;
-  i.pessoas=i.pessoas.filter(x=>x.id!==id); await persist(); renderIgrejas(); toast('Pessoa removida'); };
-
-let mEdit=null, mDraft=null;
-function buildMembroModal(){
-  $('#mAreaList').innerHTML=AREAS_IG.map(a=>'<div class="chk" data-area="'+a.k+'">'+CBOX+a.l+'</div>').join('');
-  $('#mAvSeg').innerHTML=AV_OPTS.map(o=>'<button type="button" class="avopt" data-av="'+o[0]+'">'+o[1]+'</button>').join('');
-  $('#papelSeg').innerHTML='<button type="button" class="avopt" data-papel="midia">Mídia</button><button type="button" class="avopt" data-papel="cpm">CPM (em formação)</button>';
-  $$('#mAreaList .chk').forEach(el=>el.onclick=()=>{ const k=el.dataset.area; mDraft.areas[k]=!mDraft.areas[k]; pintarMembro(); });
-  $$('#mAvSeg .avopt').forEach(el=>el.onclick=()=>{ mDraft.areas.av=el.dataset.av; pintarMembro(); });
-  $$('#papelSeg .avopt').forEach(el=>el.onclick=()=>{ mDraft.papel=el.dataset.papel; pintarMembro(); });
-  const fechar=()=>$('#igOverlay').classList.remove('show');
-  $('#mClose').onclick=$('#mCancel').onclick=fechar;
-  $('#igOverlay').onclick=e=>{ if(e.target.id==='igOverlay') fechar(); };
-  $('#mSave').onclick=salvarMembro;
-}
-function pintarMembro(){
-  $$('#papelSeg .avopt').forEach(b=>b.classList.toggle('on',b.dataset.papel===mDraft.papel));
-  $$('#mAreaList .chk').forEach(el=>el.classList.toggle('on',!!mDraft.areas[el.dataset.area]));
-  $$('#mAvSeg .avopt').forEach(b=>b.classList.toggle('on',b.dataset.av===(mDraft.areas.av||'nao')));
-  $('#wrapDataMidia').classList.toggle('hidden',mDraft.papel==='cpm');
-}
-function abrirMembro(igId,m){
-  mEdit={ig:igId, id:m?m.id:null};
-  mDraft={papel:m?m.papel:'midia', areas:Object.assign({jornalismo:false,fotografia:false,design:false,postagem:false,av:'nao'}, m?m.areas:{})};
-  $('#mTitle').textContent=m?'Editar pessoa':'Nova pessoa da igreja';
-  $('#mIgreja').innerHTML=igrejas.map(i=>'<option value="'+i.id+'"'+(i.id===igId?' selected':'')+'>'+esc(i.nome||'Sem nome')+'</option>').join('');
-  $('#mNome').value=m?m.nome:''; $('#mObs').value=m?m.obs:''; $('#mDataCpm').value=m?m.dataCpm:''; $('#mDataMidia').value=m?m.dataMidia:'';
-  pintarMembro(); $('#igOverlay').classList.add('show'); setTimeout(()=>$('#mNome').focus(),50);
-}
-async function salvarMembro(){
-  const nome=$('#mNome').value.trim(); if(!nome){ toast('Digite o nome da pessoa'); $('#mNome').focus(); return; }
-  const destino=igrejas.find(i=>i.id===$('#mIgreja').value), origem=igrejas.find(i=>i.id===mEdit.ig); if(!destino) return;
-  const dados={nome, papel:mDraft.papel, areas:Object.assign({},mDraft.areas), obs:$('#mObs').value.trim(), dataCpm:$('#mDataCpm').value, dataMidia:$('#mDataMidia').value};
-  if(mEdit.id && origem){ const m=origem.pessoas.find(x=>x.id===mEdit.id); if(m){ Object.assign(m,dados); if(destino!==origem){ origem.pessoas=origem.pessoas.filter(x=>x.id!==m.id); destino.pessoas.push(m); } } }
-  else destino.pessoas.push(Object.assign({id:mid()},dados));
-  igAbertas.add(destino.id); await persist(); $('#igOverlay').classList.remove('show'); renderIgrejas(); toast(mEdit.id?'Pessoa atualizada':'Pessoa cadastrada');
 }
 
 /* ---------- Missões da semana (domingo a sexta) ---------- */
@@ -1540,14 +1547,7 @@ function renderSemana(){
   if(!rascSem || rascSem.dom!==dom){ const sv=escalasSemana[dom];
     rascSem = sv ? {dom, slots:sv.slots.map(s=>({data:s.data, dow:s.dow, missao:s.missao||'', igrejas:(s.igrejas||[]).slice()})), salvo:true, em:sv.atualizado_em} : {dom, slots:null, salvo:false}; }
   const r=rascSem; let html='';
-  if(can){
-    const aberto = semCfgAberto===null ? !Object.keys(escalasSemana).length : semCfgAberto;
-    html+='<details class="cfg-card esc-ant" id="semCfg"'+(aberto?' open':'')+'><summary>Dias e missão de cada dia</summary>'+
-      '<p style="margin:8px 0 0">Marque os dias que têm missão (de domingo a sexta) e escreva a missão de cada um. Ao gerar, ela entra na escala e dá para mudar só naquela semana.</p>'+
-      '<div class="prod-pick" id="prodPick">'+ORDEM_SEMANA.map(w=>'<div class="pick'+(producao.dias.some(d=>d.dow===w)?' on':'')+'" data-dow="'+w+'">'+CBOX+DOW[w]+'</div>').join('')+'</div>'+
-      (ds.length?'<div class="slot-grid" style="margin-top:14px">'+ds.map(d=>'<div class="slot"><h4>'+EMO_DIA[d.dow]+' '+DOW[d.dow]+'</h4><textarea class="prod-func-in" data-dow="'+d.dow+'" rows="3" placeholder="Missão deste dia">'+esc(d.funcao)+'</textarea></div>').join('')+'</div>':'')+
-      '<label class="field" style="margin-top:14px">Recado do final do texto (prazo de entrega)<textarea id="semRodape" rows="2">'+esc(producao.rodape)+'</textarea></label></details>';
-  }
+  pintarAcoes();
   html+='<div class="gen-config"><label class="field" style="max-width:240px">Domingo da semana<input type="date" id="semDom" value="'+dom+'"></label>'+
     '<p class="hint">Semana de <strong>domingo '+ddmm(dom)+'</strong> a <strong>sexta '+ddmm(somaDias(dom,5))+'</strong>. Cada dia recebe uma igreja independente ou uma dupla de pequenas. O app evita a mesma igreja no mesmo dia da semana anterior e divide de forma justa olhando as últimas semanas salvas.</p></div>';
   html+='<div class="esc-actions">';
@@ -1556,9 +1556,11 @@ function renderSemana(){
   if(r.slots) html+='<button class="btn" id="btnCopiarSem">Copiar texto</button>';
   if(r.slots && can) html+=statusHtml(r,'semStatus');
   html+='</div>';
+  if(can){ const antS=escalasSemana[somaDias(dom,-7)];
+    html+='<div class="resumo-linha"><span><strong>Semana anterior:</strong> '+(antS?'<span class="stpill ok">✓ Salva</span>':'<span class="stpill pend">● Não está no app</span>')+'</span><span><strong>Dias com missão:</strong> '+(ds.length?ds.map(d=>SHORT[d.dow]).join(', '):'nenhum')+'</span></div>'; }
   if(!r.slots){
     const falta = !igrejas.length ? (can?'Cadastre as igrejas na aba “Igrejas” e depois gere aqui.':'Quando a escala for salva, ela aparece aqui.')
-      : !ds.length ? 'Marque os dias que têm missão em “Dias e missão de cada dia”.' : (can?'Clique em “Gerar escala da semana”.':'Quando a escala for salva, ela aparece aqui.');
+      : !ds.length ? 'Marque os dias que têm missão em “Preparar semana”.' : (can?'Clique em “Gerar escala da semana”.':'Quando a escala for salva, ela aparece aqui.');
     box.innerHTML=html+'<div class="esc-grid">'+emptyState('Escala desta semana ainda não feita', falta)+'</div>'; bindSemana(); return;
   }
   const {ctx,base}=contextoSemana(dom); const an=analisarProd(r.slots,ctx,igrejas,ds.length||r.slots.length);
@@ -1584,12 +1586,6 @@ function bindSemana(){
   $('#semDom').onchange=e=>{ const v=e.target.value; if(!v) return;
     if(r.slots && !r.salvo && canEdit() && !confirm('Trocar de semana? A escala que ainda não foi salva vai sumir.')){ e.target.value=dom; return; }
     semDom=domingoDe(v); rascSem=null; renderSemana(); };
-  const cfg=$('#semCfg'); if(cfg) cfg.querySelector('summary').onclick=()=>{ semCfgAberto=!cfg.open; }; // só o clique conta (abrir já aberto também dispara toggle)
-  $$('#prodPick .pick').forEach(el=>el.onclick=async()=>{ const w=+el.dataset.dow;
-    if(producao.dias.some(d=>d.dow===w)) producao.dias=producao.dias.filter(d=>d.dow!==w); else producao.dias.push({dow:w, funcao:FUNCAO_PADRAO[w]||''});
-    semCfgAberto=true; await persist(); renderSemana(); });
-  $$('#subBox .prod-func-in').forEach(el=>el.onchange=async()=>{ const d=producao.dias.find(x=>x.dow===+el.dataset.dow); if(d){ d.funcao=el.value.trim(); await persist(); toast('Missão salva'); } });
-  const rod=$('#semRodape'); if(rod) rod.onchange=async()=>{ producao.rodape=rod.value.trim(); await persist(); toast('Recado salvo'); };
   const g=$('#btnGerarSem'); if(g) g.onclick=()=>{
     if(!igrejas.length){ toast('Cadastre as igrejas primeiro'); return; }
     if(!diasSemanaAtivos().length){ toast('Marque os dias que têm missão'); return; }
@@ -1655,7 +1651,7 @@ function renderVigilia(){
   html+='<details class="cfg-card esc-ant" id="vigFuncDet"'+(vigFuncAberto||!vigilia.funcoes.length?' open':'')+'><summary>Funções da vigília ('+vigilia.funcoes.length+')</summary>'+
     '<p style="margin:8px 0 10px">Para cada função: o nome (pode pôr emoji) e a área que a pessoa precisa ter marcada no cadastro da igreja. Quem for marcado na vigília é dividido entre as funções, o mais igual possível.</p>'+
     (vigilia.funcoes.length?'<div class="vrow vhead"><span>Função</span><span>Quem pode fazer</span><span></span></div>':'')+
-    vigilia.funcoes.map(f=>'<div class="vrow" data-id="'+f.id+'"><input class="vnome" value="'+esc(f.nome)+'" placeholder="Ex: 📸 Fotografia"><select class="varea">'+AREA_VIG.map(a=>'<option value="'+a[0]+'"'+(a[0]===f.area?' selected':'')+'>'+a[1]+'</option>').join('')+'</select><button class="btn danger sm" onclick="removeFuncVig(\''+f.id+'\')">Remover</button></div>').join('')+
+    vigilia.funcoes.map(f=>'<div class="vrow" data-id="'+f.id+'"><input class="vnome" value="'+esc(f.nome)+'" placeholder="Ex: 📸 Fotografia"><select class="varea">'+opcoesAreaVig(f.area)+'</select><button class="btn danger sm" onclick="removeFuncVig(\''+f.id+'\')">Remover</button></div>').join('')+
     '<button class="btn sm" style="margin-top:4px" onclick="addFuncVig()">+ Adicionar função</button></details>';
   if(vs.length) html+='<details class="cfg-card esc-ant"><summary>Vigílias salvas ('+vs.length+')</summary>'+vs.map(x=>'<div class="trow2"><span>'+esc(fmtData(x.data)||'sem data')+(x.tema?' · '+esc(x.tema):'')+'</span><button class="btn sm" onclick="abrirVig(\''+x.id+'\')">Abrir</button><button class="btn danger sm" onclick="removerVig(\''+x.id+'\')">Remover</button></div>').join('')+'</details>';
   html+='<div class="gen-config"><div class="esc-actions" style="margin-bottom:12px"><strong>'+(v.id?'Vigília salva':'Nova escala de vigília')+'</strong>'+(v.id?'<button class="btn sm" onclick="novaVigilia()">+ Nova vigília</button>':'')+'</div>'+
@@ -1746,20 +1742,12 @@ window.removerVig=async(id)=>{ if(!canEdit()) return; const x=vigilia.salvas.fin
 window.novaVigilia=()=>{ if(vigRasc && vigRasc.lista && !vigRasc.salvo && !confirm('Começar uma nova? A escala que ainda não foi salva vai sumir.')) return; vigRasc=novaVig(); renderVigilia(); };
 /* ====== FIM IGREJAS, MISSÕES E VIGÍLIA ====== */
 /* ---------- Visual: iniciais no cartão e título de cada tela ---------- */
-const TONS=[215,198,168,262,332,24,44,292];
-function avatar(nome,cls){
-  let p=String(nome||'').trim().split(/\s+/).filter(Boolean);
-  if(p.length>1 && /^(obr\.?|obreir[oa]|pr\.?|pastora?)$/i.test(p[0])) p=p.slice(1); // "Obr Ester" vira "E"
-  const ini=((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();
-  let h=0; for(const c of String(nome||'')) h=(h*31+c.codePointAt(0))>>>0;
-  return '<span class="av'+(cls?' '+cls:'')+'" style="--h:'+TONS[h%TONS.length]+'" aria-hidden="true">'+esc(ini)+'</span>';
-}
 const PAGINAS={
   pessoas:['Pessoas','A equipe de mídia: os dias em que cada um ajuda e o que sabe fazer.'],
-  dias:['Dias de Reunião/FJU','Quem pode ajudar em cada dia.'],
-  preparar:['Preparar mês','O que conferir antes de gerar a escala.'],
+  dias:['Dias de reunião','Os dias da escala e quem pode ajudar em cada um.'],
+  areas:['Áreas','As áreas em que as pessoas ajudam e quem está em cada uma.'],
   gerar:['Escala do mês','Gere, ajuste, salve e copie a escala.'],
-  config:['Configurações','Dias, horários e backup.'],
+  config:['Configurações','Backup, conta e banco de dados.'],
   igrejas:['Igrejas','As igrejas do bloco e as pessoas de cada uma.'],
   semana:['Missões da semana','Qual igreja faz a missão de cada dia.'],
   vigilia:['Vigília','A divisão das funções entre quem vai ajudar.'],
@@ -1978,27 +1966,450 @@ function bindDocs(){
 
 async function copyText(txt,msg){ try{ await navigator.clipboard.writeText(txt); toast(msg); }catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast(msg); }catch(_){ toast('Selecione o texto e copie'); } ta.remove(); } }
 
-function renderConfig(){
-  const box=$('#view-config');
-  box.innerHTML = '<div class="section-label">Dias e horários</div>'+
-    '<p class="cfg-note">Edite nome, dia da semana, horário e marcador de cada turno. Muda o cadastro, a aba de dias e o prompt.</p>'+
-    turnoEditor()+
-    '<div class="section-label" style="margin-top:26px">Backup</div>'+
-    '<div class="cfg-card"><h4>Backup em arquivo</h4><p>Baixe um arquivo com tudo e guarde (Drive). Garantia extra além da nuvem.</p>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="exportData()">Baixar backup (.json)</button><button class="btn" onclick="document.getElementById(\'fileImport\').click()">Restaurar backup</button></div></div>';
-  box.addEventListener('change', onConfigChange);
-}
-function turnoEditor(){
-  const rows=turnos.map(t=>'<div class="trow" data-id="'+t.id+'"><input class="tnome" value="'+esc(t.nome)+'" placeholder="Nome do turno"><select class="tdow">'+DOW.map((d,i)=>'<option value="'+i+'"'+(i===t.dow?' selected':'')+'>'+d+'</option>').join('')+'</select><input class="thora" value="'+esc(t.hora)+'" placeholder="19h"><select class="tmark">'+MARKS.map(m=>'<option'+(m===t.mark?' selected':'')+'>'+m+'</option>').join('')+'</select><button class="btn danger sm tdel" onclick="removeTurno(\''+t.id+'\')">Remover</button></div>').join('');
-  return '<div class="cfg-card"><h4>Dias de Reunião/FJU</h4>'+(rows||'<p style="margin:0 0 10px">Nenhum turno ainda.</p>')+'<button class="btn sm" style="margin-top:6px" onclick="addTurno()">+ Adicionar dia</button></div>';
-}
-function readTurnosFromDom(){ turnos=$$('.trow').map(r=>({ id:r.dataset.id, nome:r.querySelector('.tnome').value.trim()||'Sem nome', dow:parseInt(r.querySelector('.tdow').value), hora:r.querySelector('.thora').value.trim(), mark:r.querySelector('.tmark').value })); }
-async function onConfigChange(e){ if(e.target.closest('.trow')){ readTurnosFromDom(); await persist(); updatePrompts(); } }
-window.addTurno=async ()=>{ readTurnosFromDom(); turnos.push({id:tuid(),nome:'',dow:0,hora:'19h',mark:'⬛'}); await persist(); renderConfig(); };
-window.removeTurno=async (id)=>{ readTurnosFromDom(); turnos=turnos.filter(t=>t.id!==id); await persist(); renderConfig(); updatePrompts(); toast('Dia removido'); };
+/* ====== v3 (dez/2026): áreas configuráveis, fotos, cards clicáveis e pop-ups ====== */
+const IC2={
+  lapis:svgI('<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>'),
+  sair:svgI('<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M16 8l4 4-4 4M20 12H9"/>'),
+  camera:svgI('<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/>'),
+  area:svgI('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="m4 20 3.5-6 3.5 6Z"/>')
+};
+const LAPIS='<span class="lapis" aria-hidden="true">'+IC2.lapis+'</span>';
+const abrirOv=id=>$('#'+id).classList.add('show');
+const fecharOv=id=>$('#'+id).classList.remove('show');
 
-window.exportData=()=>{ const blob=new Blob([JSON.stringify({app:'escala-obra',v:9,pessoas,turnos,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia,impedimentos},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='escala-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('Backup baixado'); };
-function importData(e){ const file=e.target.files[0]; if(!file) return; const rd=new FileReader(); rd.onload=async()=>{ try{ const obj=JSON.parse(rd.result); const arr=Array.isArray(obj)?obj:obj.pessoas; if(!Array.isArray(arr)) throw 0; pessoas=arr.map(normalizePerson); if(obj.turnos) turnos=normalizeTurnos(obj.turnos); if(obj.escalas&&typeof obj.escalas==='object') escalas=obj.escalas; if(Array.isArray(obj.igrejas)) igrejas=obj.igrejas.map(normalizeIgreja); if(obj.producao) producao=normalizeProducao(obj.producao); if(obj.escalasProd&&typeof obj.escalasProd==='object') escalasProd=obj.escalasProd; if(obj.escalasSemana&&typeof obj.escalasSemana==='object') escalasSemana=obj.escalasSemana; if(obj.vigilia) vigilia=normalizeVigilia(obj.vigilia); if(obj.impedimentos&&typeof obj.impedimentos==='object') impedimentos=obj.impedimentos; rascunho=null; rascSem=null; vigRasc=null; await persist(); renderAll(); updatePrompts(); if(!$('#view-config').classList.contains('hidden')) renderConfig(); if(!$('#view-igrejas').classList.contains('hidden')) renderIgrejas(); toast('Backup restaurado'); }catch(err){ toast('Arquivo inválido'); } e.target.value=''; }; rd.readAsText(file); }
+/* ---------- Áreas (aba Áreas): cada área é simples (marca ou não) ou de múltipla escolha (tem opções) ---------- */
+const AREAS_PADRAO=[
+  {id:'jornalismo',nome:'Jornalismo',uso:'todos',opcoes:[]},
+  {id:'fotografia',nome:'Fotografia',uso:'todos',opcoes:[]},
+  {id:'design',nome:'Design',uso:'todos',opcoes:[]},
+  {id:'postagem',nome:'Postagem',uso:'igrejas',opcoes:[]},
+  {id:'av',nome:'Áudio Visual',uso:'todos',opcoes:[{id:'gravar',nome:'Gravar'},{id:'editar',nome:'Editar'}]}
+];
+const USOS=[['todos','Equipe e igrejas'],['equipe','Só a equipe'],['igrejas','Só as igrejas']];
+let areasCfg=[];
+const auid=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function normalizeAreas(a){
+  if(!Array.isArray(a)) return JSON.parse(JSON.stringify(AREAS_PADRAO));
+  return a.filter(x=>x&&x.id).map(x=>({id:String(x.id), nome:String(x.nome||''), uso:['equipe','igrejas'].includes(x.uso)?x.uso:'todos',
+    opcoes:(Array.isArray(x.opcoes)?x.opcoes:[]).filter(o=>o&&o.id).map(o=>({id:String(o.id), nome:String(o.nome||'')}))}));
+}
+/* o que a pessoa marcou: área simples = true/false; área com opções = lista dos ids das opções.
+   O formato antigo do Áudio Visual ('nao','gravar','editar','ambos') vira lista aqui. */
+function normAreasP(a){ const o={}; for(const k in (a||{})){ const v=a[k]; o[k]=Array.isArray(v)?v.slice():v; }
+  if(typeof o.av==='string') o.av = o.av==='ambos'?['gravar','editar']:(o.av==='gravar'||o.av==='editar')?[o.av]:[];
+  return o; }
+const clonaAreas=normAreasP;
+const areasEq=()=>areasCfg.filter(a=>a.uso!=='igrejas');
+const areasIg=()=>areasCfg.filter(a=>a.uso!=='equipe');
+function temArea(p,ar){ const v=(p.areas||{})[ar.id]; return ar.opcoes.length ? (Array.isArray(v)&&ar.opcoes.some(o=>v.includes(o.id))) : (Array.isArray(v)?v.length>0:!!v); }
+function opcoesDe(p,ar){ const v=(p.areas||{})[ar.id]; return Array.isArray(v)?ar.opcoes.filter(o=>v.includes(o.id)):[]; }
+function areasText(p,ig){ return (ig?areasIg():areasEq()).filter(ar=>temArea(p,ar)).map(ar=>ar.opcoes.length ? ar.nome+' ('+opcoesDe(p,ar).map(o=>o.nome.toLowerCase()).join(' e ')+')' : ar.nome); }
+
+/* bloco de áreas das janelas de pessoa (equipe e igreja) */
+const marcada=v=>Array.isArray(v)?v.length>0:!!v;
+function pintarAreasForm(sel,vals,lista){
+  const simples=lista.filter(a=>!a.opcoes.length), multi=lista.filter(a=>a.opcoes.length);
+  $(sel).innerHTML=(lista.length?'':'<p class="hint" style="margin:0">Nenhuma área cadastrada. Crie na aba “Áreas”.</p>')+
+    (simples.length?'<div class="checklist">'+simples.map(a=>'<div class="chk'+(marcada(vals[a.id])?' on':'')+'" data-area="'+esc(a.id)+'">'+CBOX+esc(a.nome)+'</div>').join('')+'</div>':'')+
+    multi.map(a=>{ const v=Array.isArray(vals[a.id])?vals[a.id]:[];
+      return '<div class="avrow"><span class="avlbl">'+esc(a.nome)+':</span><div class="avseg opseg">'+a.opcoes.map(o=>'<button type="button" class="avopt'+(v.includes(o.id)?' on':'')+'" data-area="'+esc(a.id)+'" data-op="'+esc(o.id)+'">'+esc(o.nome)+'</button>').join('')+'</div></div>'; }).join('');
+}
+function bindAreasForm(sel,pegar,lista){
+  $(sel).onclick=e=>{ const el=e.target.closest('[data-area]'); if(!el) return; const vals=pegar(), k=el.dataset.area;
+    if(el.dataset.op){ const v=Array.isArray(vals[k])?vals[k]:[], i=v.indexOf(el.dataset.op); if(i>=0) v.splice(i,1); else v.push(el.dataset.op); vals[k]=v; }
+    else vals[k]=!marcada(vals[k]);
+    pintarAreasForm(sel,vals,lista()); };
+}
+function pintarFiltros(){
+  const box=$('#filters'); if(!box) return; const l=areasEq();
+  for(const f of Array.from(filters.set)) if(f!=='aprendizado' && !l.some(a=>a.id===f)) filters.set.delete(f);
+  box.innerHTML=l.map(a=>'<button class="chip-toggle'+(filters.set.has(a.id)?' on':'')+'" data-filter="'+esc(a.id)+'">'+esc(a.nome)+'</button>').join('')+
+    '<button class="chip-toggle learn'+(filters.set.has('aprendizado')?' on':'')+'" data-filter="aprendizado">Em aprendizado</button>';
+  $$('#filters .chip-toggle').forEach(c=>c.onclick=()=>{ const f=c.dataset.filter; if(filters.set.has(f)) filters.set.delete(f); else filters.set.add(f); c.classList.toggle('on',filters.set.has(f)); renderPeople(); });
+}
+function matchesFilter(p){
+  if(filters.q && !(p.nome||'').toLowerCase().includes(filters.q)) return false;
+  for(const f of filters.set){ if(f==='aprendizado'){ if(!p.aprendizado) return false; } else { const ar=areasCfg.find(a=>a.id===f); if(ar && !temArea(p,ar)) return false; } }
+  return true;
+}
+
+/* aba Áreas */
+function renderAreas(){
+  const view=$('#view-areas'), can=canEdit();
+  if(!areasCfg.length){ view.innerHTML=emptyState('Nenhuma área cadastrada', can?'Clique em “Adicionar área”.':'As áreas aparecerão aqui.'); return; }
+  const mem=todosMembros();
+  view.innerHTML='<div class="grid">'+areasCfg.map(ar=>{
+    const eq=ar.uso==='igrejas'?[]:pessoas.filter(p=>temArea(p,ar)).sort((a,b)=>a.nome.localeCompare(b.nome)), ig=ar.uso==='equipe'?[]:mem.filter(m=>temArea(m,ar));
+    return '<div class="pcard acard'+(can?' clic':'')+'"'+(can?' tabindex="0" role="button" onclick="editArea(\''+esc(ar.id)+'\')"':'')+'>'+
+      '<div class="head"><span class="dico area">'+IC2.area+'</span><div class="tinfo"><div class="pname">'+esc(ar.nome||'Sem nome')+'</div><div class="dsub">'+(ar.opcoes.length?'Múltipla escolha':'Simples')+(ar.uso==='todos'?'':(ar.uso==='equipe'?' · só a equipe':' · só as igrejas'))+'</div></div>'+
+      '<span class="num" title="Pessoas nesta área">'+(eq.length+ig.length)+'</span>'+(can?LAPIS:'')+'</div>'+
+      (ar.opcoes.length?'<div class="tags">'+ar.opcoes.map(o=>'<span class="tg">'+esc(o.nome)+'</span>').join('')+'</div>':'')+
+      (eq.length?'<div class="pchips">'+eq.map(p=>'<span class="pchip">'+avatar(p.nome,'xs',p.id)+esc(p.nome)+(ar.opcoes.length?'<small>'+esc(opcoesDe(p,ar).map(o=>o.nome.toLowerCase()).join(' e '))+'</small>':'')+'</span>').join('')+'</div>':(ar.uso==='igrejas'?'':'<div class="who-vazio">Ninguém da equipe marcado</div>'))+
+      (ig.length?'<div class="dsub">Nas igrejas: '+ig.length+' pessoa'+(ig.length===1?'':'s')+'</div>':'')+'</div>';
+  }).join('')+'</div>';
+}
+let aEdit=null, aRasc=null;
+function abrirArea(ar){
+  aEdit=ar?ar.id:null;
+  aRasc=ar?{uso:ar.uso, multi:ar.opcoes.length>0, opcoes:ar.opcoes.map(o=>({id:o.id,nome:o.nome}))}:{uso:'todos', multi:false, opcoes:[]};
+  $('#aTit').textContent=ar?'Editar área':'Nova área'; $('#aNome').value=ar?ar.nome:''; $('#aDel').classList.toggle('hidden',!ar);
+  pintarArea(); abrirOv('areaOverlay'); if(!ar) setTimeout(()=>$('#aNome').focus(),50);
+}
+function pintarArea(){
+  $('#aUso').innerHTML=USOS.map(u=>'<button type="button" class="avopt'+(aRasc.uso===u[0]?' on':'')+'" data-uso="'+u[0]+'">'+u[1]+'</button>').join('');
+  $('#aMulti').classList.toggle('on',aRasc.multi); $('#aOpcBox').classList.toggle('hidden',!aRasc.multi);
+  $('#aOpcs').innerHTML=aRasc.opcoes.map((o,i)=>'<div class="oprow"><input type="text" data-i="'+i+'" value="'+esc(o.nome)+'" placeholder="Ex: Gravar" maxlength="40"><button type="button" class="btn danger sm" data-rm="'+i+'" aria-label="Tirar opção">✕</button></div>').join('');
+}
+function lerOpcoes(){ $$('#aOpcs input').forEach(el=>{ const o=aRasc.opcoes[+el.dataset.i]; if(o) o.nome=el.value.trim(); }); }
+async function salvarArea(){
+  lerOpcoes(); const nome=$('#aNome').value.trim(); if(!nome){ toast('Digite o nome da área'); $('#aNome').focus(); return; }
+  const ops=aRasc.multi?aRasc.opcoes.filter(o=>o.nome):[]; if(aRasc.multi&&!ops.length){ toast('Adicione pelo menos uma opção'); return; }
+  const d={nome, uso:aRasc.uso, opcoes:ops};
+  if(aEdit){ const ar=areasCfg.find(x=>x.id===aEdit); if(ar) Object.assign(ar,d); } else areasCfg.push(Object.assign({id:auid()},d));
+  await persist(); fecharOv('areaOverlay'); renderAreas(); renderAll(); updatePrompts(); toast(aEdit?'Área atualizada':'Área adicionada');
+}
+async function excluirArea(){
+  const ar=areasCfg.find(x=>x.id===aEdit); if(!ar) return;
+  const n=pessoas.filter(p=>temArea(p,ar)).length+todosMembros().filter(m=>temArea(m,ar)).length;
+  if(!confirm('Excluir a área "'+ar.nome+'"?'+(n?' '+n+' pessoa(s) estão marcadas nela.':''))) return;
+  areasCfg=areasCfg.filter(x=>x.id!==aEdit); await persist(); fecharOv('areaOverlay'); renderAreas(); renderAll(); updatePrompts(); toast('Área excluída');
+}
+window.novaArea=()=>{ if(canEdit()) abrirArea(null); };
+window.editArea=id=>{ if(!canEdit()) return; const ar=areasCfg.find(x=>x.id===id); if(ar) abrirArea(ar); };
+
+/* áreas que uma função da vigília pode pedir (saem da lista de áreas das igrejas) */
+const avCompleto=ar=>ar.id==='av'&&ar.opcoes.some(o=>o.id==='gravar')&&ar.opcoes.some(o=>o.id==='editar');
+function areasVig(){ const out=[];
+  areasIg().forEach(ar=>{
+    if(!ar.opcoes.length){ out.push([ar.id,ar.nome]); return; }
+    const av=avCompleto(ar);
+    if(av) out.push(['av',ar.nome+' – gravar e editar'],['av_gravar',ar.nome+' – só gravar'],['av_editar',ar.nome+' – só editar']);
+    else out.push([ar.id,ar.nome+' – qualquer opção']);
+    ar.opcoes.forEach(o=>{ if(!(av&&(o.id==='gravar'||o.id==='editar'))) out.push([ar.id+'::'+o.id, ar.nome+' – '+o.nome]); });
+  });
+  return out; }
+function opcoesAreaVig(sel){ const l=areasVig();
+  return l.map(a=>'<option value="'+esc(a[0])+'"'+(a[0]===sel?' selected':'')+'>'+esc(a[1])+'</option>').join('')+(l.some(a=>a[0]===sel)?'':'<option value="'+esc(sel)+'" selected>(área removida)</option>'); }
+function qualifica(m,area){ const a=m.areas||{}, lista=v=>Array.isArray(v)?v:[];
+  if(area==='qualquer') return true; // formato antigo
+  if(area==='av_gravar') return lista(a.av).includes('gravar');
+  if(area==='av_editar') return lista(a.av).includes('editar');
+  if(area==='av'){ const ar=areasCfg.find(x=>x.id==='av'); if(ar&&avCompleto(ar)) return lista(a.av).includes('gravar')&&lista(a.av).includes('editar'); } // audiovisual sozinho = gravar e editar
+  const i=String(area).indexOf('::'); if(i>0) return lista(a[area.slice(0,i)]).includes(area.slice(i+2));
+  return marcada(a[area]);
+}
+
+/* ---------- Fotos (pessoa e igreja) ----------
+   Cada foto vira um quadrado pequeno (256 px, JPEG) e fica num documento próprio na nuvem,
+   fora do documento da escala (que tem limite de 1 MB). O caminho fica dentro de escala_docs,
+   que as regras já fecham para o dono. No cadastro fica só fotoV (0 = sem foto). */
+const FOTO_COL='escala_docs/fotos/partes';
+const fotoOk=s=>typeof s==='string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
+let fotos={};
+function lerFotosCache(){ fotos={}; try{ const o=JSON.parse(LS.get('escala_fotos')||'{}'); for(const k in o) if(fotoOk(o[k])) fotos[k]=o[k]; }catch(e){} }
+function gravarFotosCache(){ LS.set('escala_fotos', JSON.stringify(fotos)); }
+async function carregarFotos(){ // devolve true se mudou alguma coisa
+  if(!canEdit() || cargaErro) return false;
+  if(!pessoas.some(p=>p.fotoV) && !igrejas.some(i=>i.fotoV)){ const tinha=Object.keys(fotos).length>0; fotos={}; LS.del('escala_fotos'); return tinha; }
+  const novo={}; let tk='';
+  do{ const r=await Docs.req(FOTO_COL+'?pageSize=60'+(tk?'&pageToken='+encodeURIComponent(tk):''));
+    (r.documents||[]).forEach(d=>{ const b=d.fields&&d.fields.b&&d.fields.b.bytesValue, u=b?'data:image/jpeg;base64,'+String(b).replace(/-/g,'+').replace(/_/g,'/'):''; if(fotoOk(u)) novo[d.name.split('/').pop()]=u; });
+    tk=r.nextPageToken||''; }while(tk);
+  const ks=Object.keys(novo), mudou=ks.length!==Object.keys(fotos).length || ks.some(k=>fotos[k]!==novo[k]);
+  fotos=novo; gravarFotosCache(); return mudou;
+}
+function repintar(){ renderAll(); const t=document.body.dataset.tab; if(t==='dias') renderDayView(); else if(t==='areas') renderAreas(); else if(t==='igrejas') renderIgrejas(); }
+function iniciarFotos(){ if(!canEdit()){ fotos={}; return; } lerFotosCache(); carregarFotos().then(m=>{ if(m) repintar(); }).catch(()=>{}); }
+function reduzirFoto(file){ return new Promise((ok,err)=>{
+  const url=URL.createObjectURL(file), img=new Image();
+  img.onload=()=>{ const L=256, c=document.createElement('canvas'); c.width=c.height=L;
+    const w=img.naturalWidth, h=img.naturalHeight, s=Math.min(w,h), g=c.getContext('2d');
+    g.fillStyle='#fff'; g.fillRect(0,0,L,L); g.drawImage(img,(w-s)/2,(h-s)/2,s,s,0,0,L,L); // corta um quadrado do meio
+    URL.revokeObjectURL(url); const u=c.toDataURL('image/jpeg',.85); fotoOk(u)?ok(u):err(new Error('foto')); };
+  img.onerror=()=>{ URL.revokeObjectURL(url); err(new Error('foto')); };
+  img.src=url; }); }
+/* seletor de foto das janelas. pref = começo dos ids no HTML (fFoto, gFoto); a escolha fica no rascunho (fotoNova / fotoTira) */
+const fotoSt={};
+function fotoPintar(pref){ const s=fotoSt[pref]; if(!s) return;
+  const src=s.rasc.fotoTira?'':(s.rasc.fotoNova||(s.id&&fotos[s.id])||''), pv=$('#'+pref+'Prev');
+  pv.innerHTML=src?'<img src="'+src+'" alt="">':IC2.camera; pv.classList.toggle('tem',!!src);
+  $('#'+pref+'Del').classList.toggle('hidden',!src); $('#'+pref+'Txt').textContent=src?'Trocar foto':'Escolher foto'; }
+function fotoAbrir(pref,rasc,id){ rasc.fotoNova=null; rasc.fotoTira=false; fotoSt[pref]={rasc,id}; $('#'+pref+'In').value=''; fotoPintar(pref); }
+function fotoBind(pref){
+  $('#'+pref+'In').onchange=async e=>{ const f=e.target.files[0], s=fotoSt[pref]; e.target.value=''; if(!f||!s) return;
+    try{ s.rasc.fotoNova=await reduzirFoto(f); s.rasc.fotoTira=false; fotoPintar(pref); }catch(_){ toast('Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.'); } };
+  $('#'+pref+'Del').onclick=()=>{ const s=fotoSt[pref]; if(!s) return; s.rasc.fotoNova=null; s.rasc.fotoTira=true; fotoPintar(pref); };
+}
+async function fotoSalvar(id,rasc,atual){ // devolve o fotoV novo
+  if(rasc.fotoNova){ const b=rasc.fotoNova.split(',')[1];
+    await tentar(()=>Docs.req(FOTO_COL+'/'+id,{method:'PATCH',body:JSON.stringify({fields:{b:{bytesValue:b}}})}),2);
+    fotos[id]=rasc.fotoNova; gravarFotosCache(); return Date.now(); }
+  if(rasc.fotoTira && atual){ await fotoApagar(id); return 0; }
+  return atual||0;
+}
+async function fotoApagar(id){ delete fotos[id]; gravarFotosCache(); try{ await Docs.req(FOTO_COL+'/'+id,{method:'DELETE'}); }catch(e){} }
+
+const TONS=[215,198,168,262,332,24,44,292];
+function avatar(nome,cls,id){
+  const c='av'+(cls?' '+cls:'');
+  if(id && fotos[id]) return '<span class="'+c+' foto" aria-hidden="true"><img src="'+fotos[id]+'" alt=""></span>';
+  let p=String(nome||'').trim().split(/\s+/).filter(Boolean);
+  if(p.length>1 && /^(obr\.?|obreir[oa]|pr\.?|pastora?)$/i.test(p[0])) p=p.slice(1); // "Obr Ester" vira "E"
+  const ini=((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase();
+  let h=0; for(const ch of String(nome||'')) h=(h*31+ch.codePointAt(0))>>>0;
+  return '<span class="'+c+'" style="--h:'+TONS[h%TONS.length]+'" aria-hidden="true">'+esc(ini)+'</span>';
+}
+
+/* ---------- botão de cada tela, na linha das abas (no celular vira botão flutuante) ---------- */
+function pintarAcoes(){
+  const t=document.body.dataset.tab; let h='';
+  const mais=(txt,fn)=>'<button class="btn primary" onclick="'+fn+'">'+IC.mais+'<span>'+txt+'</span></button>';
+  const prep=(txt,fn,ok)=>'<button class="btn stbtn '+(ok?'ok':'pend')+'" onclick="'+fn+'"><span class="d"></span><span>'+txt+'</span><span class="stchip">'+(ok?'pronto':'pendente')+'</span></button>';
+  if(canEdit()){
+    if(t==='pessoas') h=mais('Nova pessoa','novaPessoa()');
+    else if(t==='dias') h=mais('Adicionar dia','novoTurno()');
+    else if(t==='areas') h=mais('Adicionar área','novaArea()');
+    else if(t==='igrejas') h=mais('Adicionar igreja','novaIgreja()');
+    else if(t==='gerar'){ const ym=$('#genMonth').value; h=prep('Preparar mês','abrirPreparar()', !!ym && statusAnterior(ym)!=='pend'); }
+    else if(t==='semana') h=prep('Preparar semana','abrirSemCfg()', semanaPronta());
+  }
+  ['#tabAcoes','#fabAcoes'].forEach(s=>{ const box=$(s); if(box){ box.innerHTML=h; box.classList.toggle('vazio',!h); } }); // linha das abas (computador) e flutuante (celular)
+}
+/* semana pronta: tem dia com missão e a semana anterior está salva (ou ainda não existe nenhuma antes dela) */
+function semanaPronta(){ if(!producao||!diasSemanaAtivos().length) return false; const dom=semDom||domingoPadrao();
+  return !!escalasSemana[somaDias(dom,-7)] || !Object.keys(escalasSemana).some(k=>k<dom); }
+window.novaPessoa=()=>{ if(canEdit()) openModal(); };
+
+/* ---------- Pessoas: janela ---------- */
+function buildModalStatics(){
+  bindAreasForm('#areaList',()=>draft.areas,areasEq);
+  fotoBind('fFoto');
+  $('#btnDel').onclick=()=>{ if(editingId) doDelete(editingId); };
+}
+function openModal(person){
+  editingId=person?person.id:null;
+  draft = person ? {aprendizado:!!person.aprendizado, areas:clonaAreas(person.areas), disp:{...(person.disp||{})}} : {aprendizado:false, areas:{}, disp:{}};
+  $('#modalTitle').textContent=person?'Editar pessoa':'Nova pessoa';
+  $('#fNome').value=person?.nome||''; $('#fObs').value=person?.obs||'';
+  $('#swLearn').classList.toggle('on',draft.aprendizado);
+  pintarAreasForm('#areaList',draft.areas,areasEq());
+  fotoAbrir('fFoto',draft,editingId);
+  $('#btnDel').classList.toggle('hidden',!person);
+  buildPickers(); $$('#pickDias .pick').forEach(p=>p.classList.toggle('on',!!draft.disp[p.dataset.slot]));
+  abrirOv('overlay'); if(!person) setTimeout(()=>$('#fNome').focus(),50);
+}
+function closeModal(){ fecharOv('overlay'); }
+async function savePerson(){
+  const nome=$('#fNome').value.trim(); if(!nome){ toast('Digite o nome da pessoa'); $('#fNome').focus(); return; }
+  const data={nome, obs:$('#fObs').value.trim(), aprendizado:draft.aprendizado, areas:clonaAreas(draft.areas), disp:{...draft.disp}};
+  let p=editingId&&pessoas.find(x=>x.id===editingId); const nova=!p;
+  if(nova){ p=Object.assign({id:uid(), fotoV:0},data); pessoas.push(p); } else Object.assign(p,data);
+  let fotoErro=false; $('#btnSave').disabled=true;
+  try{ p.fotoV=await fotoSalvar(p.id,draft,p.fotoV); }catch(e){ fotoErro=true; }
+  await persist(); $('#btnSave').disabled=false; closeModal(); renderAll(); updatePrompts();
+  toast(fotoErro?'Salvo, mas a foto não foi enviada. Tente de novo.':(nova?'Pessoa adicionada':'Pessoa atualizada'));
+}
+async function doDelete(id){ const p=pessoas.find(x=>x.id===id); if(!p) return; if(!confirm('Excluir "'+p.nome+'" do cadastro?')) return;
+  pessoas=pessoas.filter(x=>x.id!==id); if(p.fotoV) fotoApagar(id); await persist(); closeModal(); renderAll(); updatePrompts(); toast('Pessoa excluída'); }
+
+/* ---------- Dias: um cartão por dia, com quem pode ajudar; o lápis abre a janela do dia ---------- */
+const COR_MARCA={'⬛':'#334155','🟥':'#dc2626','◻':'#94a3b8','🟦':'#2563eb','🟩':'#16a34a','⭐':'#d4a017','✅':'#0f9d58'};
+function renderDayView(){
+  const view=$('#view-dias'), can=canEdit();
+  if(!turnos.length){ view.innerHTML=emptyState('Nenhum dia cadastrado', can?'Clique em “Adicionar dia”.':'Sem dias cadastrados.'); return; }
+  const ym=$('#genMonth').value, escM=ym&&escalas[ym], vezes={};
+  if(escM&&Array.isArray(escM.slots)) escM.slots.forEach(s=>{ if(s.pessoa){ const k=s.turno+'|'+s.pessoa; vezes[k]=(vezes[k]||0)+1; } });
+  view.innerHTML='<div class="grid">'+turnos.map(t=>{
+    const people=pessoas.filter(p=>p.disp&&p.disp[t.id]).sort((a,b)=>(a.aprendizado-b.aprendizado)||a.nome.localeCompare(b.nome)), ativos=people.filter(p=>!p.aprendizado).length;
+    return '<div class="pcard tcard'+(can?' clic':'')+'" style="--c:'+(COR_MARCA[t.mark]||'#64748b')+'"'+(can?' tabindex="0" role="button" onclick="editTurno(\''+t.id+'\')"':'')+'>'+
+      '<div class="head"><span class="tmarca">'+esc(t.mark||'')+'</span><div class="tinfo"><div class="pname">'+esc(t.nome||'Sem nome')+(t.hora?' <span class="thora2">'+esc(t.hora)+'</span>':'')+'</div><div class="dsub">'+DOW[t.dow]+'</div></div>'+
+      '<span class="num" title="Pessoas na escala deste dia">'+ativos+'</span>'+(can?LAPIS:'')+'</div>'+
+      '<div class="who">'+(people.length? people.map(p=>{ const ar=areasText(p).map(x=>x.replace(/ \(.*\)$/,'')), n=vezes[t.id+'|'+p.id];
+        return '<div class="who-row'+(p.aprendizado?' learn':'')+'">'+avatar(p.nome,'xs',p.id)+'<span class="wnome">'+esc(p.nome)+'</span>'+
+          '<span class="aro">'+(p.aprendizado?'aprendizado':esc(ar.join(' · ')))+'</span>'+
+          (n?'<span class="wn" title="Vezes neste dia em '+esc(nomeMes(ym))+'">'+n+'</span>':'')+'</div>'; }).join('') : '<div class="who-vazio">Ninguém disponível ainda</div>')+
+      '</div></div>';
+  }).join('')+'</div>';
+}
+let tEdit=null, tMarca='⬛';
+function pintarMarcas(){ $('#tMarcas').innerHTML=MARKS.map(m=>'<button type="button" class="marca'+(m===tMarca?' on':'')+'" data-m="'+m+'" style="--c:'+(COR_MARCA[m]||'#64748b')+'">'+m+'</button>').join(''); }
+function abrirTurno(t){
+  tEdit=t?t.id:null; tMarca=t?(t.mark||'⬛'):'⬛';
+  $('#tTit').textContent=t?'Editar dia':'Novo dia'; $('#tNome').value=t?t.nome:''; $('#tHora').value=t?(t.hora||''):'19h';
+  $('#tDow').innerHTML=DOW.map((d,i)=>'<option value="'+i+'"'+((t?t.dow:0)===i?' selected':'')+'>'+d+'</option>').join('');
+  pintarMarcas(); $('#tDel').classList.toggle('hidden',!t); abrirOv('turnoOverlay'); if(!t) setTimeout(()=>$('#tNome').focus(),50);
+}
+function depoisDoDia(){ rascunho=null; renderDayView(); renderAll(); updatePrompts(); }
+async function salvarTurno(){
+  const nome=$('#tNome').value.trim(); if(!nome){ toast('Digite o nome do dia'); $('#tNome').focus(); return; }
+  const d={nome, dow:parseInt($('#tDow').value)||0, hora:$('#tHora').value.trim(), mark:tMarca};
+  if(tEdit){ const t=turnos.find(x=>x.id===tEdit); if(t) Object.assign(t,d); } else turnos.push(Object.assign({id:tuid()},d));
+  await persist(); fecharOv('turnoOverlay'); depoisDoDia(); toast(tEdit?'Dia atualizado':'Dia adicionado');
+}
+async function excluirTurno(){
+  const t=turnos.find(x=>x.id===tEdit); if(!t) return; const n=pessoas.filter(p=>p.disp&&p.disp[t.id]).length;
+  if(!confirm('Excluir o dia "'+t.nome+'"?'+(n?' '+n+' pessoa(s) estão marcadas nele.':'')+' Ele sai das próximas escalas.')) return;
+  turnos=turnos.filter(x=>x.id!==tEdit); await persist(); fecharOv('turnoOverlay'); depoisDoDia(); toast('Dia excluído');
+}
+window.novoTurno=()=>{ if(canEdit()) abrirTurno(null); };
+window.editTurno=id=>{ if(!canEdit()) return; const t=turnos.find(x=>x.id===id); if(t) abrirTurno(t); };
+
+/* ---------- Preparar mês e Preparar semana: abrem em janela ---------- */
+window.abrirPreparar=()=>{ if(!canEdit()) return; const ym=$('#genMonth').value; if(!ym){ toast('Escolha o mês primeiro'); return; }
+  $('#prepTit').textContent='Preparar '+nomeMes(ym); renderPreparar(); abrirOv('prepOverlay'); };
+function fecharPreparar(){ fecharOv('prepOverlay'); renderEscala(); }
+function autoAltura(el){ el.style.height='auto'; el.style.height=(el.scrollHeight+2)+'px'; }
+function renderSemCfg(){
+  const dom=semDom||domingoPadrao(), ds=diasSemanaAtivos(), ant=escalasSemana[somaDias(dom,-7)];
+  $('#semCfgBox').innerHTML=
+    '<div class="cfg-card"><div class="prep-head"><h4>1. Semana anterior ('+ddmm(somaDias(dom,-7))+' a '+ddmm(somaDias(dom,-2))+')</h4>'+(ant?'<span class="stpill ok">✓ Salva</span>':'<span class="stpill pend">● Não está no app</span>')+'</div>'+
+      '<p class="hint" style="margin:6px 0 0">'+(ant?'O app olha essa escala para não repetir a mesma igreja no mesmo dia e para dividir de forma justa.':'A escala dessa semana não foi salva no app, então ele não tem como evitar que a igreja repita o dia. Salvando a escala de cada semana, a seguinte já leva isso em conta.')+'</p></div>'+
+    '<div class="cfg-card"><h4>2. Dias e missão de cada dia</h4><p class="hint" style="margin:6px 0 0">Marque os dias que têm missão (de domingo a sexta) e escreva a missão de cada um. Ao gerar, ela entra na escala e dá para mudar só naquela semana.</p>'+
+      '<div class="prod-pick" id="prodPick">'+ORDEM_SEMANA.map(w=>'<div class="pick'+(producao.dias.some(d=>d.dow===w)?' on':'')+'" data-dow="'+w+'">'+CBOX+DOW[w]+'</div>').join('')+'</div>'+
+      (ds.length?'<div class="sem-dias">'+ds.map(d=>'<label class="field">'+EMO_DIA[d.dow]+' '+DOW[d.dow]+'<textarea class="sem-func" data-dow="'+d.dow+'" rows="2" placeholder="Missão deste dia">'+esc(d.funcao)+'</textarea></label>').join('')+'</div>':'')+'</div>'+
+    '<div class="cfg-card"><h4>3. Recado do final do texto</h4><label class="field" style="margin-top:8px">Prazo de entrega e avisos<textarea id="semRodape" rows="3">'+esc(producao.rodape)+'</textarea></label></div>';
+  $$('#prodPick .pick').forEach(el=>el.onclick=async()=>{ const w=+el.dataset.dow;
+    if(producao.dias.some(d=>d.dow===w)) producao.dias=producao.dias.filter(d=>d.dow!==w); else producao.dias.push({dow:w, funcao:FUNCAO_PADRAO[w]||''});
+    renderSemCfg(); await persist(); });
+  $$('#semCfgBox .sem-func').forEach(el=>el.onchange=async()=>{ const d=producao.dias.find(x=>x.dow===+el.dataset.dow); if(d){ d.funcao=el.value.trim(); await persist(); toast('Missão salva'); } });
+  $('#semRodape').onchange=async()=>{ producao.rodape=$('#semRodape').value.trim(); await persist(); toast('Recado salvo'); };
+  $$('#semCfgBox textarea').forEach(el=>{ autoAltura(el); el.oninput=()=>autoAltura(el); }); // a caixa cresce com o texto, sem barrinha
+}
+window.abrirSemCfg=()=>{ if(!canEdit()) return; abrirOv('semOverlay'); renderSemCfg(); };
+function fecharSemCfg(){ fecharOv('semOverlay'); if(subIgreja==='semana') renderSemana(); }
+
+/* ---------- Igrejas: cartões que resumem; a janela é onde se configura ---------- */
+function membroCard(i,m,can){
+  const ar=areasText(m,true);
+  const datas=[m.dataCpm?'CPM desde '+fmtData(m.dataCpm):'', (m.papel!=='cpm'&&m.dataMidia)?'Mídia desde '+fmtData(m.dataMidia):''].filter(Boolean).join(' · ');
+  return '<div class="mcard'+(m.papel==='cpm'?' cpm':'')+(can?' clic':'')+'"'+(can?' tabindex="0" role="button" onclick="editMembro(\''+i.id+'\',\''+m.id+'\')"':'')+'><div class="mhead2">'+avatar(m.nome,'sm')+'<div class="pname" style="font-size:.95rem;flex:1;min-width:0">'+esc(m.nome)+'</div>'+(can?LAPIS:'')+'</div>'+
+    '<div class="tags"><span class="tg '+(m.papel==='cpm'?'cpm':'midia')+'">'+(m.papel==='cpm'?'CPM':'Mídia')+'</span>'+ar.map(a=>'<span class="tg">'+esc(a)+'</span>').join('')+'</div>'+
+    (datas?'<div class="mdates">'+datas+'</div>':'')+(m.obs?'<div class="obs">'+esc(m.obs)+'</div>':'')+'</div>';
+}
+const ordemMembros=i=>i.pessoas.slice().sort((a,b)=>(a.papel===b.papel?0:a.papel==='cpm'?1:-1)||a.nome.localeCompare(b.nome));
+function renderListaIgrejas(){
+  const box=$('#subBox'), can=canEdit();
+  const nInd=igrejas.filter(i=>i.tipo!=='pequena').length, nPeq=igrejas.length-nInd;
+  let html='<p class="cfg-note"><strong>Independente</strong> faz a missão do dia sozinha. <strong>Pequena</strong> faz em dupla com outra pequena (o app junta as duplas e vai variando). Clique na igreja para ver e cadastrar os mídias e os CPMs dela.</p>';
+  if(!igrejas.length) html+=emptyState('Nenhuma igreja cadastrada', can?'Clique em “Adicionar igreja”.':'As igrejas aparecerão aqui.');
+  else html+='<div class="grid">'+igrejas.map(i=>{
+    const nM=i.pessoas.filter(m=>m.papel!=='cpm').length, nC=i.pessoas.length-nM, ord=ordemMembros(i);
+    return '<div class="pcard igc'+(can?' clic':'')+'"'+(can?' tabindex="0" role="button" onclick="abrirIgreja(\''+i.id+'\')"':'')+'>'+
+      '<div class="head">'+avatar(i.nome,'ig',i.id)+'<div class="tinfo"><div class="pname">'+esc(i.nome||'Sem nome')+'</div><div class="dsub">'+(i.tipo==='pequena'?'Faz a missão em dupla':'Faz a missão sozinha')+'</div></div>'+
+      '<span class="num" title="Pessoas cadastradas">'+i.pessoas.length+'</span>'+(can?LAPIS:'')+'</div>'+
+      '<div class="tags"><span class="tg midia">'+nM+' mídia'+(nM===1?'':'s')+'</span><span class="tg cpm">'+nC+' CPM'+(nC===1?'':'s')+'</span>'+(i.tipo==='pequena'?'<span class="tg learn">pequena</span>':'<span class="tg">independente</span>')+'</div>'+
+      (ord.length?'<div class="pchips">'+ord.slice(0,8).map(m=>'<span class="pchip'+(m.papel==='cpm'?' cpm':'')+'">'+esc(m.nome)+'</span>').join('')+(ord.length>8?'<span class="pchip">+'+(ord.length-8)+'</span>':'')+'</div>':'<div class="who-vazio">Ninguém cadastrado ainda</div>')+'</div>';
+  }).join('')+'</div>';
+  if(igrejas.length) html+='<p class="cfg-note" style="margin-top:18px">'+nInd+' independente(s) e '+nPeq+' pequena(s).'+(nPeq%2===1&&nPeq>1?' Como o número de pequenas é ímpar, a cada dupla uma delas fica de fora e entra na próxima.':'')+(nPeq===1?' Só há uma igreja pequena: ela faz sozinha até ter outra para formar dupla.':'')+'</p>';
+  box.innerHTML=html;
+}
+let gEdit=null, gRasc=null;
+function abrirIgreja(id){
+  if(!canEdit()) return; const i=id?igrejas.find(x=>x.id===id):null; if(id&&!i) return;
+  gEdit=i?i.id:null; gRasc={tipo:i?i.tipo:'independente'};
+  $('#gTit').textContent=i?'Igreja':'Nova igreja'; $('#gNome').value=i?i.nome:''; fotoAbrir('gFoto',gRasc,gEdit);
+  $('#gDel').classList.toggle('hidden',!i); $('#gPessoasBox').classList.toggle('hidden',!i); $('#gSave').textContent=i?'Salvar':'Adicionar igreja';
+  pintarIgrejaModal(); abrirOv('igrejaOverlay'); if(!i) setTimeout(()=>$('#gNome').focus(),50);
+}
+function pintarIgrejaModal(){
+  if(!gRasc) return;
+  $('#gTipo').innerHTML=[['independente','Independente (faz sozinha)'],['pequena','Pequena (faz em dupla)']].map(t=>'<button type="button" class="avopt'+(gRasc.tipo===t[0]?' on':'')+'" data-tipo="'+t[0]+'">'+t[1]+'</button>').join('');
+  const i=gEdit&&igrejas.find(x=>x.id===gEdit); if(!i) return;
+  const ord=ordemMembros(i); $('#gCont').textContent='('+i.pessoas.length+')';
+  $('#gPessoas').innerHTML=ord.length?ord.map(m=>membroCard(i,m,true)).join(''):'<div class="who-vazio">Ninguém cadastrado nesta igreja ainda.</div>';
+}
+async function salvarIgreja(){
+  const nome=$('#gNome').value.trim(); if(!nome){ toast('Digite o nome da igreja'); $('#gNome').focus(); return; }
+  let i=gEdit&&igrejas.find(x=>x.id===gEdit); const nova=!i;
+  if(nova){ i={id:iuid(), nome, tipo:gRasc.tipo, fotoV:0, pessoas:[]}; igrejas.push(i); } else { i.nome=nome; i.tipo=gRasc.tipo; }
+  let fotoErro=false; $('#gSave').disabled=true;
+  try{ i.fotoV=await fotoSalvar(i.id,gRasc,i.fotoV); }catch(e){ fotoErro=true; }
+  await persist(); $('#gSave').disabled=false; rascSem=null; renderAll(); renderIgrejas();
+  if(nova){ abrirIgreja(i.id); toast(fotoErro?'Igreja adicionada, mas a foto não foi enviada.':'Igreja adicionada. Agora cadastre as pessoas.'); }
+  else { fecharOv('igrejaOverlay'); toast(fotoErro?'Salvo, mas a foto não foi enviada. Tente de novo.':'Igreja atualizada'); }
+}
+async function excluirIgreja(){
+  const i=igrejas.find(x=>x.id===gEdit); if(!i) return;
+  if(!confirm('Excluir "'+(i.nome||'igreja sem nome')+'"'+(i.pessoas.length?' e as '+i.pessoas.length+' pessoa(s) cadastradas nela':'')+'?')) return;
+  igrejas=igrejas.filter(x=>x.id!==i.id); if(i.fotoV) fotoApagar(i.id); await persist(); fecharOv('igrejaOverlay'); renderAll(); renderIgrejas(); toast('Igreja excluída');
+}
+window.abrirIgreja=abrirIgreja;
+window.novaIgreja=()=>abrirIgreja(null);
+window.novoMembro=igId=>{ if(canEdit()) abrirMembro(igId,null); };
+window.editMembro=(igId,id)=>{ if(!canEdit()) return; const i=igrejas.find(x=>x.id===igId); const m=i&&i.pessoas.find(x=>x.id===id); if(m) abrirMembro(igId,m); };
+
+let mEdit=null, mDraft=null;
+function depoisDoMembro(){ fecharOv('igOverlay'); renderIgrejas(); pintarIgrejaModal(); }
+function buildMembroModal(){
+  $('#papelSeg').innerHTML='<button type="button" class="avopt" data-papel="midia">Mídia</button><button type="button" class="avopt" data-papel="cpm">CPM (em formação)</button>';
+  bindAreasForm('#mAreaList',()=>mDraft.areas,areasIg);
+  $$('#papelSeg .avopt').forEach(el=>el.onclick=()=>{ mDraft.papel=el.dataset.papel; pintarMembro(); });
+  const fechar=()=>fecharOv('igOverlay');
+  $('#mClose').onclick=$('#mCancel').onclick=fechar;
+  $('#igOverlay').onclick=e=>{ if(e.target.id==='igOverlay') fechar(); };
+  $('#mSave').onclick=salvarMembro; $('#mDel').onclick=excluirMembro;
+}
+function pintarMembro(){
+  $$('#papelSeg .avopt').forEach(b=>b.classList.toggle('on',b.dataset.papel===mDraft.papel));
+  $('#wrapDataMidia').classList.toggle('hidden',mDraft.papel==='cpm');
+}
+function abrirMembro(igId,m){
+  mEdit={ig:igId, id:m?m.id:null};
+  mDraft={papel:m?m.papel:'midia', areas:clonaAreas(m?m.areas:{})};
+  $('#mTitle').textContent=m?'Editar pessoa':'Nova pessoa da igreja';
+  $('#mIgreja').innerHTML=igrejas.map(i=>'<option value="'+i.id+'"'+(i.id===igId?' selected':'')+'>'+esc(i.nome||'Sem nome')+'</option>').join('');
+  $('#mNome').value=m?m.nome:''; $('#mObs').value=m?m.obs:''; $('#mDataCpm').value=m?m.dataCpm:''; $('#mDataMidia').value=m?m.dataMidia:'';
+  pintarAreasForm('#mAreaList',mDraft.areas,areasIg()); $('#mDel').classList.toggle('hidden',!m);
+  pintarMembro(); abrirOv('igOverlay'); if(!m) setTimeout(()=>$('#mNome').focus(),50);
+}
+async function salvarMembro(){
+  const nome=$('#mNome').value.trim(); if(!nome){ toast('Digite o nome da pessoa'); $('#mNome').focus(); return; }
+  const destino=igrejas.find(i=>i.id===$('#mIgreja').value), origem=igrejas.find(i=>i.id===mEdit.ig); if(!destino) return;
+  const dados={nome, papel:mDraft.papel, areas:clonaAreas(mDraft.areas), obs:$('#mObs').value.trim(), dataCpm:$('#mDataCpm').value, dataMidia:$('#mDataMidia').value};
+  if(mEdit.id && origem){ const m=origem.pessoas.find(x=>x.id===mEdit.id); if(m){ Object.assign(m,dados); if(destino!==origem){ origem.pessoas=origem.pessoas.filter(x=>x.id!==m.id); destino.pessoas.push(m); } } }
+  else destino.pessoas.push(Object.assign({id:mid()},dados));
+  await persist(); depoisDoMembro(); toast(mEdit.id?'Pessoa atualizada':'Pessoa cadastrada');
+}
+async function excluirMembro(){
+  const i=igrejas.find(x=>x.id===mEdit.ig), m=i&&i.pessoas.find(x=>x.id===mEdit.id); if(!m||!confirm('Excluir "'+m.nome+'" da igreja '+(i.nome||'')+'?')) return;
+  i.pessoas=i.pessoas.filter(x=>x.id!==m.id); await persist(); depoisDoMembro(); toast('Pessoa excluída');
+}
+
+/* ---------- Configurações: backup, conta e banco de dados ---------- */
+function renderConfig(){
+  const con='https://console.firebase.google.com/project/'+FB_PROJECT_ID+'/firestore/databases/-default-/';
+  $('#view-config').innerHTML=
+    '<div class="cfg-card"><h4>Backup em arquivo</h4><p>Baixe um arquivo com tudo (pessoas, dias, áreas, escalas, igrejas e vigílias) e guarde no Drive. É uma garantia extra além da nuvem. As fotos e os documentos ficam só na nuvem.</p>'+
+      '<div class="cfg-btns"><button class="btn" onclick="exportData()">Baixar backup (.json)</button><button class="btn" onclick="document.getElementById(\'fileImport\').click()">Restaurar backup</button></div></div>'+
+    '<div class="cfg-card"><h4>Conta</h4><p>Você entrou como <strong>'+esc(Auth.email())+'</strong>. Só esta conta abre o app.</p><div class="cfg-btns"><button class="btn" onclick="pedirSair()">'+IC2.sair+'Sair</button></div></div>'+
+    '<div class="cfg-card"><h4>Banco de dados</h4><p>Os dados ficam no Firebase, no projeto <strong>'+esc(FB_PROJECT_ID)+'</strong>, fechados para a sua conta.</p>'+
+      '<div class="cfg-btns"><a class="btn" href="'+con+'data" target="_blank" rel="noopener">Abrir o banco de dados</a><a class="btn" href="'+con+'security/rules" target="_blank" rel="noopener">Regras de acesso</a></div></div>';
+}
+window.pedirSair=()=>{ if(confirm('Sair da conta? O app fica bloqueado até você entrar de novo.')) sair(); };
+
+function bindV3(){
+  const fora=(id,fechar)=>{ $('#'+id).onclick=e=>{ if(e.target.id===id) fechar(); }; };
+  const fT=()=>fecharOv('turnoOverlay'), fA=()=>fecharOv('areaOverlay'), fG=()=>fecharOv('igrejaOverlay');
+  $('#tClose').onclick=$('#tCancel').onclick=fT; fora('turnoOverlay',fT); $('#tSave').onclick=salvarTurno; $('#tDel').onclick=excluirTurno;
+  $('#tMarcas').onclick=e=>{ const b=e.target.closest('[data-m]'); if(b){ tMarca=b.dataset.m; pintarMarcas(); } };
+  $('#aClose').onclick=$('#aCancel').onclick=fA; fora('areaOverlay',fA); $('#aSave').onclick=salvarArea; $('#aDel').onclick=excluirArea;
+  $('#aMulti .box').innerHTML=$('#swLearn .box').innerHTML;
+  $('#aUso').onclick=e=>{ const b=e.target.closest('[data-uso]'); if(b){ lerOpcoes(); aRasc.uso=b.dataset.uso; pintarArea(); } };
+  $('#aMulti').onclick=()=>{ lerOpcoes(); aRasc.multi=!aRasc.multi; if(aRasc.multi&&!aRasc.opcoes.length) aRasc.opcoes.push({id:auid(),nome:''}); pintarArea(); };
+  $('#aOpcAdd').onclick=()=>{ lerOpcoes(); aRasc.opcoes.push({id:auid(),nome:''}); pintarArea(); const ins=$$('#aOpcs input'); ins[ins.length-1].focus(); };
+  $('#aOpcs').onclick=e=>{ const b=e.target.closest('[data-rm]'); if(b){ lerOpcoes(); aRasc.opcoes.splice(+b.dataset.rm,1); pintarArea(); } };
+  $('#gClose').onclick=$('#gCancel').onclick=fG; fora('igrejaOverlay',fG); $('#gSave').onclick=salvarIgreja; $('#gDel').onclick=excluirIgreja;
+  $('#gAddM').onclick=()=>{ if(gEdit) abrirMembro(gEdit,null); };
+  $('#gTipo').onclick=e=>{ const b=e.target.closest('[data-tipo]'); if(b){ gRasc.tipo=b.dataset.tipo; pintarIgrejaModal(); } };
+  fotoBind('gFoto');
+  $('#prepClose').onclick=$('#prepOk').onclick=fecharPreparar; fora('prepOverlay',fecharPreparar);
+  $('#semClose').onclick=$('#semOk').onclick=fecharSemCfg; fora('semOverlay',fecharSemCfg);
+  document.addEventListener('keydown',e=>{ const el=e.target; // cartão clicável também abre com Enter ou espaço
+    if((e.key==='Enter'||e.key===' ') && el.classList && el.classList.contains('clic')){ e.preventDefault(); el.click(); } });
+}
+
+window.exportData=()=>{ const blob=new Blob([JSON.stringify({app:'escala-obra',v:10,pessoas,turnos,areas:areasCfg,escalas,igrejas,producao,escalasProd,escalasSemana,vigilia,impedimentos},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='escala-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); toast('Backup baixado'); };
+function importData(e){ const file=e.target.files[0]; if(!file) return; const rd=new FileReader(); rd.onload=async()=>{ try{ const obj=JSON.parse(rd.result); const arr=Array.isArray(obj)?obj:obj.pessoas; if(!Array.isArray(arr)) throw 0; pessoas=arr.map(normalizePerson); if(obj.turnos) turnos=normalizeTurnos(obj.turnos); if(Array.isArray(obj.areas)) areasCfg=normalizeAreas(obj.areas); if(obj.escalas&&typeof obj.escalas==='object') escalas=obj.escalas; if(Array.isArray(obj.igrejas)) igrejas=obj.igrejas.map(normalizeIgreja); if(obj.producao) producao=normalizeProducao(obj.producao); if(obj.escalasProd&&typeof obj.escalasProd==='object') escalasProd=obj.escalasProd; if(obj.escalasSemana&&typeof obj.escalasSemana==='object') escalasSemana=obj.escalasSemana; if(obj.vigilia) vigilia=normalizeVigilia(obj.vigilia); if(obj.impedimentos&&typeof obj.impedimentos==='object') impedimentos=obj.impedimentos; rascunho=null; rascSem=null; vigRasc=null; await persist(); pintarFiltros(); repintar(); updatePrompts(); if(!$('#view-config').classList.contains('hidden')) renderConfig(); if(!$('#view-igrejas').classList.contains('hidden')) renderIgrejas(); toast('Backup restaurado'); }catch(err){ toast('Arquivo inválido'); } e.target.value=''; }; rd.readAsText(file); }
 
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function emptyState(t,s){ return '<div class="empty" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="18" cy="9" r="2.5"/><path d="M17 14c3 .3 5 2.4 5 6"/></svg><h3>'+t+'</h3><div>'+s+'</div></div>'; }
