@@ -107,7 +107,7 @@
   .who-row.learn{background:var(--amber-soft); color:var(--amber)}
   .who-row .aro{margin-left:auto; font-size:.72rem; color:var(--muted); font-weight:600}
   .section-label{font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 12px}
-  .overlay{position:fixed; inset:0; background:var(--overlay); backdrop-filter:blur(2px); display:none; align-items:flex-start; justify-content:center; padding:30px 16px; z-index:50; overflow:auto}
+  .overlay{position:fixed; inset:0; background:var(--overlay); display:none; align-items:flex-start; justify-content:center; padding:30px 16px; z-index:50; overflow:auto}
   .overlay.show{display:flex}
   .modal{background:var(--card); border-radius:18px; width:100%; max-width:560px; box-shadow:0 20px 60px rgba(0,0,0,.3); animation:pop .18s ease}
   @keyframes pop{from{transform:translateY(8px) scale(.99); opacity:0} to{transform:none; opacity:1}}
@@ -286,7 +286,6 @@
 
   /* abas */
   .tabbar{position:sticky; top:0; z-index:30; background:var(--bg); border-bottom:1px solid var(--line)}
-  @supports (backdrop-filter:blur(8px)){ .tabbar{background:color-mix(in srgb,var(--bg) 84%,transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)} }
   .tabs{max-width:1240px; margin:0 auto; padding:10px 22px; border:0; gap:4px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; position:relative}
   .tabs::-webkit-scrollbar{display:none}
   .tab{border-radius:999px; padding:9px 16px; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; flex:none; font-size:.9rem; font-weight:700; transition:background .15s,color .15s}
@@ -312,8 +311,8 @@
   .chip-toggle{padding:8px 15px; font-size:.84rem; font-weight:700; transition:.15s}
   .chip-toggle:hover{border-color:var(--line-hover); color:var(--ink)}
   .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px}
-  .pcard{padding:18px; gap:12px; transition:transform .15s,box-shadow .15s,border-color .15s}
-  .pcard:hover{transform:translateY(-2px); box-shadow:var(--shadow-lg); border-color:var(--line-hover)}
+  .pcard{padding:18px; gap:12px; transition:border-color .15s}
+  .pcard:hover{border-color:var(--line-hover)}
   .pcard.learning{border-color:var(--line); box-shadow:inset 4px 0 0 var(--amber),var(--shadow)}
   .pcard.learning:hover{box-shadow:inset 4px 0 0 var(--amber),var(--shadow-lg)}
   .pcard .head{justify-content:flex-start; gap:13px}
@@ -337,7 +336,6 @@
   .toast{border-radius:14px; padding:13px 20px; font-size:.9rem; font-weight:700}
 
   /* janelas */
-  .overlay{backdrop-filter:blur(3px)}
   .modal{border-radius:20px; display:flex; flex-direction:column; max-height:calc(100vh - 60px); max-height:calc(100dvh - 60px)}
   .modal .mhead{padding:18px 22px; gap:12px; flex:none} .modal .mhead h3{font-size:1.15rem; font-weight:800; letter-spacing:-.015em}
   .modal .mbody{overflow-y:auto; overscroll-behavior:contain} .modal .mbody > *{flex-shrink:0}
@@ -444,10 +442,13 @@
   .dico.area{background:var(--plum-soft); color:var(--plum)}
 
   /* Dias */
-  .tcard{box-shadow:inset 0 4px 0 var(--c),var(--shadow)} .tcard:hover{box-shadow:inset 0 4px 0 var(--c),var(--shadow-lg)}
+  .tcard{box-shadow:inset 0 4px 0 var(--c),var(--shadow)}
   .tmarca{width:46px; height:46px; border-radius:13px; flex:none; display:grid; place-items:center; font-size:1.2rem; background:color-mix(in srgb,var(--c) 14%,var(--card))}
   .thora2{display:inline-block; vertical-align:middle; margin-left:2px; font-size:.76rem; font-weight:800; letter-spacing:0; padding:2px 8px; border-radius:8px; background:var(--plum-soft); color:var(--plum); white-space:nowrap}
-  .pcard .who{display:flex; flex-direction:column; gap:4px; max-height:236px; overflow-y:auto; margin:0 -4px; padding:0 4px}
+  .pcard .who{display:flex; flex-direction:column; gap:4px}
+  .tcard:not(.aberto) .who-row.extra{display:none}
+  .who-mais{appearance:none; border:1px dashed var(--line-hover); background:transparent; color:var(--muted); font:inherit; font-size:.82rem; font-weight:700; padding:6px 8px; border-radius:10px; cursor:pointer; text-align:center}
+  .who-mais:hover{color:var(--ink); border-color:var(--ink)}
   .pcard{min-width:0}
   .pcard .who-row{padding:5px 8px; font-size:.86rem; gap:8px; min-width:0}
   .wnome{font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 1 auto; min-width:40%}
@@ -1760,7 +1761,7 @@ const PAGINAS={
    Quem pode ler e gravar é decidido pelas regras do Firestore; DOCS_PUBLICO só mostra ou esconde a aba. */
 const DOCS_PUBLICO=false; // false: só quem edita vê a aba Documentos
 const FB_RAIZ='https://firestore.googleapis.com/v1/projects/'+FB_PROJECT_ID+'/databases/(default)/documents/';
-const DOCS_COL='escala_docs', DOC_PARTE=700*1024, DOC_MAX=15*1024*1024;
+const DOCS_COL='escala_docs', DOC_PARTE=700*1024, DOC_MAX=20*1024*1024;
 const podeVerDocs=()=>DOCS_PUBLICO||canEdit();
 const did=()=>'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const svgI=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
@@ -2214,6 +2215,8 @@ async function doDelete(id){ const p=pessoas.find(x=>x.id===id); if(!p) return; 
 
 /* ---------- Dias: um cartão por dia, com quem pode ajudar; o lápis abre a janela do dia ---------- */
 const COR_MARCA={'⬛':'#334155','🟥':'#dc2626','◻':'#94a3b8','🟦':'#2563eb','🟩':'#16a34a','⭐':'#d4a017','✅':'#0f9d58'};
+const WHO_MAX=6; // no cartão do dia aparecem 6 pessoas; o resto abre no botão
+window.verMaisDia=(ev,b,n)=>{ ev.stopPropagation(); const c=b.closest('.tcard'), ab=c.classList.toggle('aberto'); b.textContent=ab?'Mostrar menos':'+ '+n+' pessoas'; };
 function renderDayView(){
   const view=$('#view-dias'), can=canEdit();
   if(!turnos.length){ view.innerHTML=emptyState('Nenhum dia cadastrado', can?'Clique em “Adicionar dia”.':'Sem dias cadastrados.'); return; }
@@ -2224,10 +2227,10 @@ function renderDayView(){
     return '<div class="pcard tcard'+(can?' clic':'')+'" style="--c:'+(COR_MARCA[t.mark]||'#64748b')+'"'+(can?' tabindex="0" role="button" onclick="editTurno(\''+t.id+'\')"':'')+'>'+
       '<div class="head"><span class="tmarca">'+esc(t.mark||'')+'</span><div class="tinfo"><div class="pname">'+esc(t.nome||'Sem nome')+(t.hora?' <span class="thora2">'+esc(t.hora)+'</span>':'')+'</div><div class="dsub">'+DOW[t.dow]+'</div></div>'+
       '<span class="num" title="Pessoas na escala deste dia">'+ativos+'</span>'+(can?LAPIS:'')+'</div>'+
-      '<div class="who">'+(people.length? people.map(p=>{ const ar=areasText(p).map(x=>x.replace(/ \(.*\)$/,'')), n=vezes[t.id+'|'+p.id];
-        return '<div class="who-row'+(p.aprendizado?' learn':'')+'">'+avatar(p.nome,'xs',p.id)+'<span class="wnome">'+esc(p.nome)+'</span>'+
+      '<div class="who">'+(people.length? people.map((p,ix)=>{ const ar=areasText(p).map(x=>x.replace(/ \(.*\)$/,'')), n=vezes[t.id+'|'+p.id];
+        return '<div class="who-row'+(p.aprendizado?' learn':'')+(ix>=WHO_MAX?' extra':'')+'">'+avatar(p.nome,'xs',p.id)+'<span class="wnome">'+esc(p.nome)+'</span>'+
           '<span class="aro">'+(p.aprendizado?'aprendizado':esc(ar.join(' · ')))+'</span>'+
-          (n?'<span class="wn" title="Vezes neste dia em '+esc(nomeMes(ym))+'">'+n+'</span>':'')+'</div>'; }).join('') : '<div class="who-vazio">Ninguém disponível ainda</div>')+
+          (n?'<span class="wn" title="Vezes neste dia em '+esc(nomeMes(ym))+'">'+n+'</span>':'')+'</div>'; }).join('')+(people.length>WHO_MAX?'<button type="button" class="who-mais" onclick="verMaisDia(event,this,'+(people.length-WHO_MAX)+')">+ '+(people.length-WHO_MAX)+' pessoas</button>':'') : '<div class="who-vazio">Ninguém disponível ainda</div>')+
       '</div></div>';
   }).join('')+'</div>';
 }
